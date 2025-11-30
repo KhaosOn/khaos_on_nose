@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Realtor</title>
+    <link rel="stylesheet" href="topbar.css">
+    <link rel="stylesheet" href="sidebar-parchment.css">
+    <link rel="stylesheet" href="lands/lands.css">
+    <link rel="stylesheet" href="epic-sidebar.css">
+</head>
+<body>
+    <!-- Topbar -->
+    <!-- Removed direct ticker injection. Sidebar will handle ticker. -->
+    <!-- Sidebar -->
+    <div id="sidebar">
+        <!-- ...existing sidebar code... -->
+    </div>
+    <!-- Main Content -->
+    <main id="main-content">
+        <h1>Welcome to the Realtor</h1>
+        <p>Here you can view and purchase available lands.</p>
+        <div id="landGrid"></div>
+    </main>
+        <script src="sidebar-mode.js"></script>
+        <script src="sidebar-theme-toggle.js"></script>
+    <!-- <script src="sidebar-shared.js"></script> -->
+        <script src="lands/lands.js"></script>
+        <script>
+            // Wait for lands.js to load, then render a default district
+            document.addEventListener('DOMContentLoaded', function() {
+                // Use the first available district from PRESETS, or fallback
+                var did = window.PRESETS ? Object.keys(window.PRESETS)[0] : null;
+                if (did && typeof window.renderDistrict === 'function') {
+                    window.renderDistrict(did);
+                } else {
+                    document.getElementById('landGrid').innerHTML = '<div class="empty">No district available.</div>';
+                }
+            });
+        </script>
+</body>
+</html>

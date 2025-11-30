@@ -1,0 +1,15 @@
+// Realtor tile visual for gaming look
+// This is a placeholder. Replace with your own cool gaming visual!
+<svg width="48" height="48" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="4" y="20" width="40" height="24" rx="6" fill="#1e293b" stroke="#fbbf24" stroke-width="3"/>
+  <rect x="12" y="8" width="24" height="20" rx="4" fill="#38bdf8" stroke="#0ea5e9" stroke-width="3"/>
+  <rect x="18" y="16" width="12" height="8" rx="2" fill="#fbbf24" stroke="#f59e42" stroke-width="2"/>
+  <circle cx="24" cy="34" r="4" fill="#16a34a" stroke="#fff" stroke-width="2"/>
+  <rect x="22" y="36" width="4" height="6" rx="1" fill="#fff"/>
+  <rect x="10" y="36" width="6" height="4" rx="1" fill="#fbbf24"/>
+  <rect x="32" y="36" width="6" height="4" rx="1" fill="#fbbf24"/>
+  <rect x="20" y="26" width="8" height="4" rx="1" fill="#fff"/>
+  <rect x="14" y="12" width="4" height="4" rx="1" fill="#fff"/>
+  <rect x="30" y="12" width="4" height="4" rx="1" fill="#fff"/>
+  <rect x="22" y="10" width="4" height="4" rx="1" fill="#fff"/>
+</svg>

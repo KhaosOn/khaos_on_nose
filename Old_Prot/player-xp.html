@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Player's XP</title>
+  <link rel="stylesheet" href="worldmap.css">
+  <link rel="stylesheet" href="epic-sidebar.css">
+  <link rel="stylesheet" href="sidebar-parchment.css">
+  <link rel="stylesheet" href="topbar-leaderboard.css">
+  <link rel="stylesheet" href="city2.css">
+  <script src="topbar-leaderboard.js" defer></script>
+  <script src="sidebar-shared.js" defer></script>
+  <script src="worldmap-ui.js" defer></script>
+  <script src="sidebar-theme-toggle.js" defer></script>
+  <script src="sidebar-mode.js" defer></script>
+  <style>
+    .xp-container { max-width: 700px; margin: 32px auto; background: #101828cc; border-radius: 16px; box-shadow: 0 8px 32px #000a; padding: 32px; }
+    .xp-title { font-family: 'Cinzel',serif; font-size: 2rem; color: #fbbf24; margin-bottom: 18px; }
+    .xp-stats { display: flex; gap: 32px; margin-bottom: 24px; }
+    .xp-stat { background: #23293a; border-radius: 12px; padding: 18px 24px; box-shadow: 0 2px 8px #0ea5e9; display: flex; flex-direction: column; align-items: center; min-width: 140px; }
+    .xp-label { font-size: 1.2rem; color: #38bdf8; font-weight: bold; margin-bottom: 8px; }
+    .xp-value { font-size: 1.5rem; color: #fff; font-weight: bold; margin-bottom: 8px; }
+    .xp-btns { display: flex; gap: 8px; }
+    .xp-btn { background: #38bdf8; color: #18181b; border: none; border-radius: 8px; padding: 6px 16px; font-weight: bold; cursor: pointer; font-size: 1.1rem; }
+    .xp-desc { color: #cbd5e1; font-size: 1rem; margin-top: 8px; text-align: center; }
+    .xp-hp { color: #16a34a; font-weight: bold; font-size: 1.1rem; margin-top: 8px; }
+  </style>
+</head>
+<body class="has-fixed-topbar">
+  <div class="topbar"></div>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main">
+      <div class="xp-container">
+        <div class="xp-title">Player's XP & Level Up</div>
+        <div class="xp-stats">
+          <div class="xp-stat">
+            <div class="xp-label">Endurance</div>
+            <div class="xp-value" id="endurancePoints">0</div>
+            <div class="xp-btns">
+              <button class="xp-btn" onclick="addPoint('endurance')">+</button>
+            </div>
+            <div class="xp-desc">Each point increases max endurance (green bar).<br>5 points = 5 HPs</div>
+            <div class="xp-hp" id="enduranceHP">Total HP: 100</div>
+          </div>
+          <div class="xp-stat">
+            <div class="xp-label">Strength</div>
+            <div class="xp-value" id="strengthPoints">0</div>
+            <div class="xp-btns">
+              <button class="xp-btn" onclick="addPoint('strength')">+</button>
+            </div>
+            <div class="xp-desc">Each point lets you carry more resources.</div>
+          </div>
+        </div>
+        <div style="margin-top:18px;color:#fbbf24;font-size:1.1rem;">Each level, you can place 5 points into Endurance or Strength.</div>
+        <div style="margin-top:8px;color:#38bdf8;">Example: Add points and see HP and carry capacity update.</div>
+      </div>
+      <div id="worldmap-stats-bar" style="position:fixed;top:50%;right:0;transform:translateY(-50%);"></div>
+    </div>
+  </div>
+  <script>
+    let levelPoints = 5;
+    let endurancePoints = 0;
+    let strengthPoints = 0;
+    // Load endurancePoints from sessionStorage if available
+    if (sessionStorage.getItem('endurancePoints')) {
+      endurancePoints = parseInt(sessionStorage.getItem('endurancePoints'), 10) || 0;
+    }
+    if (sessionStorage.getItem('strengthPoints')) {
+      strengthPoints = parseInt(sessionStorage.getItem('strengthPoints'), 10) || 0;
+    }
+    function updateEnduranceBar() {
+      // Update the number under the green bar everywhere
+      if (window.playerStats) {
+        playerStats.maxEndurance = 100 + endurancePoints;
+        playerStats.endurance = Math.min(playerStats.endurance, playerStats.maxEndurance);
+        // Save to sessionStorage for persistence
+        sessionStorage.setItem('endurancePoints', endurancePoints);
+      }
+      // Update the stats bar if present
+      if (window.renderStatsBar) renderStatsBar();
+    }
+    function addPoint(stat) {
+      if (stat === 'endurance') {
+        if (endurancePoints >= 50) {
+          document.getElementById('endurancePoints').textContent = '50 (MAX)';
+          alert('Endurance is at maximum (50).');
+          return;
+        }
+        endurancePoints++;
+        document.getElementById('endurancePoints').textContent = endurancePoints + (endurancePoints === 50 ? ' (MAX)' : '');
+        document.getElementById('enduranceHP').textContent = 'Total HP: ' + (100 + endurancePoints);
+        sessionStorage.setItem('endurancePoints', endurancePoints);
+        if (window.renderStatsBar) window.renderStatsBar();
+        window.dispatchEvent(new StorageEvent('storage', { key: 'endurancePoints' }));
+      } else if (stat === 'strength') {
+        if (strengthPoints >= 50) {
+          document.getElementById('strengthPoints').textContent = '50 (MAX)';
+          alert('Strength is at maximum (50).');
+          return;
+        }
+        strengthPoints++;
+        document.getElementById('strengthPoints').textContent = strengthPoints + (strengthPoints === 50 ? ' (MAX)' : '');
+        sessionStorage.setItem('strengthPoints', strengthPoints);
+      }
+    }
+    function refreshAllStats() {
+    // Remove and reset all sessionStorage keys for stats
+    sessionStorage.setItem('endurancePoints', '0');
+    sessionStorage.setItem('strengthPoints', '0');
+    sessionStorage.setItem('currentEndurance', '100');
+    if (typeof playerStats !== 'undefined') {
+        playerStats.endurance = 100;
+        playerStats.maxEndurance = 100;
+    }
+    // Update XP page values if present
+    if (document.getElementById('endurancePoints')) document.getElementById('endurancePoints').textContent = '0';
+    if (document.getElementById('strengthPoints')) document.getElementById('strengthPoints').textContent = '0';
+    if (document.getElementById('enduranceHP')) document.getElementById('enduranceHP').textContent = 'Total HP: 100';
+    if (window.renderStatsBar) window.renderStatsBar();
+    // Reload the page to ensure all UI resets
+    location.reload();
+}
+    function attachRefreshButtonAll() {
+        const btn = document.querySelector('.wow-refresh-btn');
+        if (btn) {
+            btn.addEventListener('click', function() {
+                refreshAllStats();
+            });
+        }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+  document.getElementById('endurancePoints').textContent = endurancePoints + (endurancePoints === 50 ? ' (MAX)' : '');
+  document.getElementById('strengthPoints').textContent = strengthPoints + (strengthPoints === 50 ? ' (MAX)' : '');
+      document.getElementById('enduranceHP').textContent = 'Total HP: ' + (100 + endurancePoints);
+      updateEnduranceBar();
+      if (window.injectSidebar) injectSidebar();
+      if (window.injectTopbarLeaderboard) injectTopbarLeaderboard();
+      attachRefreshButtonAll();
+    });
+  </script>
+</body>
+</html>

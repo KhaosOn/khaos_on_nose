@@ -1,0 +1,5 @@
+/* Copied from Bookkeeper to match sidebar parchment visuals (toggle disabled by theme script) */
+:root{--parchment-bg:#f4ecd4;--parchment-edge-dark:#6b4a22;--ink:#3c2f25;--ink-accent:#8b4b12}
+body.theme-parchment .sidebar{width:280px!important;background:linear-gradient(145deg,var(--parchment-bg) 0%,#efe3c3 60%,var(--parchment-bg) 100%)!important;border-right:4px solid var(--parchment-edge-dark)!important;box-shadow:6px 0 16px rgba(0,0,0,.45),inset 0 0 0 2px rgba(255,255,255,.4);font-family:'Cinzel',serif;color:var(--ink)}
+body.theme-parchment .sidebar a{background:linear-gradient(90deg,rgba(255,255,255,.55),rgba(255,255,255,.15))!important;border:1px solid rgba(107,74,34,.4)!important;color:var(--ink)!important;font-family:'Cinzel',serif!important;font-weight:600!important;letter-spacing:.5px;box-shadow:0 2px 4px rgba(0,0,0,.18);text-shadow:0 1px 0 rgba(255,255,255,.4)}
+body.theme-parchment .sidebar a.active{background:linear-gradient(90deg,#f9e4b5,#efd9a4)!important;border-color:rgba(139,75,18,.7)!important;color:var(--ink-accent)!important}

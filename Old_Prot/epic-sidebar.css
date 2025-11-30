@@ -1,0 +1,6 @@
+
+.sidebar{width:220px;background:linear-gradient(180deg,#101828,#0f1629);padding-top:20px;display:flex;flex-direction:column}
+.sidebar a{padding:12px 20px;text-decoration:none;color:#cbd5e1;display:flex;align-items:center;gap:8px;transition:background .3s;border-left:3px solid transparent}
+.sidebar a:hover,.sidebar a.active{background:#1e293b;color:#fff;border-left:3px solid #fbbf24}
+.main{flex:1;padding:20px;overflow-y:auto}
+.content{display:flex;flex:1;min-height:0}

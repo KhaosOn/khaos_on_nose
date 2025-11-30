@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Inventory System</title>
+    <link rel="stylesheet" href="inventory.css">
+    <link rel="stylesheet" href="epic-sidebar.css">
+    <link rel="stylesheet" href="sidebar-parchment.css">
+    <link rel="stylesheet" href="topbar-leaderboard.css">
+    <script src="topbar-leaderboard.js" defer></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel='stylesheet'>
+    <script src="sidebar-shared.js" defer></script>
+        <style>
+            body { margin: 0; font-family: 'Inter', sans-serif; background: linear-gradient(180deg, #0a0f1f 0%, #0f1629 100%); color: #fff; display: flex; flex-direction: column; min-height: 100vh; }
+            .resource-box { display:flex; align-items:center; gap:6px; font-size:14px; color:#e2e8f0; padding:6px 12px; border:1px solid #fff; border-radius:6px; }
+            .resource-gold i { color:#facc15; } .resource-gems i{ color:#38bdf8; } .resource-energy i{ color:#f97316; }
+            .content { display:flex; flex:1; min-height:0; }
+            .sidebar { width:220px; background: linear-gradient(180deg, #101828, #0f1629); padding-top:20px; display:flex; flex-direction:column; }
+            .sidebar a { padding:12px 20px; text-decoration:none; color:#cbd5e1; display:flex; align-items:center; gap:8px; transition:background .3s; border-left:3px solid transparent; }
+            .sidebar a:hover, .sidebar a.active { background:#1e293b; color:#fff; border-left:3px solid #fbbf24; }
+            .main { flex:1; padding:20px; overflow-y:auto; }
+            .header { font-size:28px; font-weight:600; color:#fbbf24; font-family:'Cinzel', serif; }
+        </style>
+</head>
+<body class="inv-shell has-fixed-topbar">
+        <!-- Topbar will be included here -->
+        <div id="topbar-leaderboard-container"></div>
+        <script>
+            fetch('topbar-leaderboard.html')
+                .then(res => res.text())
+                .then(html => {
+                    document.getElementById('topbar-leaderboard-container').innerHTML = html;
+                });
+        </script>
+
+    <div class="content">
+        <!-- Sidebar (injected) -->
+        <div class="sidebar"></div>
+
+        <!-- Main -->
+        <div class="main" style="padding-left:0px;">
+            <div class="header">Character Inventory</div>
+            <div class="wrap" style="margin-left:-10px;">
+                <div class="ui" style="margin-left:-10px;">
+            <!-- Equipment Panel -->
+            <div class="equip panel">
+                <div class="character">Character Equipment</div>
+                <div class="equip-layout">
+                    <div class="g-helmet">
+                        <div class="slot helmet empty-placeholder" data-slot="helmet" tabindex="0" title="Helmet">
+                            <span class="placeholder-icon">🪖</span>
+                        </div>
+                    </div>
+                    <div class="g-neck">
+                        <div class="slot neck empty-placeholder" data-slot="neck" tabindex="0" title="Amulet">
+                            <span class="placeholder-icon">📿</span>
+                        </div>
+                    </div>
+                    <div class="g-r1">
+                        <div class="slot ring empty-placeholder" data-slot="ring1" tabindex="0" title="Ring">
+                            <span class="placeholder-icon">💍</span>
+                        </div>
+                    </div>
+                    <div class="g-r2">
+                        <div class="slot ring empty-placeholder" data-slot="ring2" tabindex="0" title="Ring">
+                            <span class="placeholder-icon">💍</span>
+                        </div>
+                    </div>
+                    <div class="g-torso">
+                        <div class="slot torso empty-placeholder" data-slot="torso" tabindex="0" title="Chest Armor">
+                            <span class="placeholder-icon">👕</span>
+                        </div>
+                    </div>
+                    <div class="g-bracers">
+                        <div class="slot small empty-placeholder" data-slot="bracers" tabindex="0" title="Bracers">
+                            <span class="placeholder-icon">🤲</span>
+                        </div>
+                    </div>
+                    <div class="g-gloves">
+                        <div class="slot small empty-placeholder" data-slot="gloves" tabindex="0" title="Gloves">
+                            <span class="placeholder-icon">🧤</span>
+                        </div>
+                    </div>
+                    <div class="g-weapon">
+                        <div class="slot weapon empty-placeholder" data-slot="weapon" tabindex="0" title="Weapon">
+                            <span class="placeholder-icon">⚔️</span>
+                        </div>
+                    </div>
+                    <div class="g-belt">
+                        <div class="slot small empty-placeholder" data-slot="belt" tabindex="0" title="Belt">
+                            <span class="placeholder-icon">🔗</span>
+                        </div>
+                    </div>
+                    <div class="g-legs">
+                        <div class="slot legs empty-placeholder" data-slot="legs" tabindex="0" title="Leg Armor">
+                            <span class="placeholder-icon">👖</span>
+                        </div>
+                    </div>
+                    <div class="g-shield">
+                        <div class="slot shield empty-placeholder" data-slot="shield" tabindex="0" title="Shield">
+                            <span class="placeholder-icon">🛡️</span>
+                        </div>
+                    </div>
+                    <div class="g-boots">
+                        <div class="slot small empty-placeholder" data-slot="boots" tabindex="0" title="Boots">
+                            <span class="placeholder-icon">👢</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Stats Panel -->
+            <div class="panel stats-panel">
+                <div class="inv-header">
+                    <div class="inv-title">Character Stats</div>
+                </div>
+                <div class="stats-body">
+                    <div class="stats-group">Primary Attributes</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Strength</span>
+                        <span class="stat-value" id="stat-strength">10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dexterity</span>
+                        <span class="stat-value" id="stat-dexterity">10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Intelligence</span>
+                        <span class="stat-value" id="stat-intelligence">10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Vitality</span>
+                        <span class="stat-value" id="stat-vitality">10</span>
+                    </div>
+
+                    <div class="stats-group">Combat</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Attack Power</span>
+                        <span class="stat-value" id="stat-attack">15</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Critical Chance</span>
+                        <span class="stat-value" id="stat-crit-chance">5%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Critical Damage</span>
+                        <span class="stat-value" id="stat-crit-damage">150%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Attack Speed</span>
+                        <span class="stat-value" id="stat-attack-speed">1.0</span>
+                    </div>
+
+                    <div class="stats-group">Magic</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Mana</span>
+                        <span class="stat-value" id="stat-mana">100</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Mana Regeneration</span>
+                        <span class="stat-value" id="stat-mana-regen">5/sec</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Spell Power</span>
+                        <span class="stat-value" id="stat-spell-power">12</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Defense Panel -->
+            <div class="panel defense-panel">
+                <div class="inv-header">
+                    <div class="inv-title">Defense Stats</div>
+                </div>
+                <div class="defense-body">
+                    <div class="stats-group">Health & Defense</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Health</span>
+                        <span class="stat-value" id="stat-health">100</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Health Regeneration</span>
+                        <span class="stat-value" id="stat-health-regen">2/sec</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Armor</span>
+                        <span class="stat-value" id="stat-armor">10</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Block Chance</span>
+                        <span class="stat-value" id="stat-block-chance">0%</span>
+                    </div>
+
+                    <div class="stats-group">Resistances</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Fire Resistance</span>
+                        <span class="stat-value" id="stat-fire-res">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Cold Resistance</span>
+                        <span class="stat-value" id="stat-cold-res">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Lightning Resistance</span>
+                        <span class="stat-value" id="stat-lightning-res">0%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Poison Resistance</span>
+                        <span class="stat-value" id="stat-poison-res">0%</span>
+                    </div>
+
+                    <div class="stats-group">Movement</div>
+                    <div class="stat-row">
+                        <span class="stat-label">Movement Speed</span>
+                        <span class="stat-value" id="stat-move-speed">100%</span>
+                    </div>
+                    <div class="stat-row">
+                        <span class="stat-label">Dodge Chance</span>
+                        <span class="stat-value" id="stat-dodge">0%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Inventory Panel -->
+            <div class="panel" id="inventoryPanel">
+                <div class="inv-header">
+                    <div class="inv-title">Inventory</div>
+                    <div class="inv-sub">20 slots</div>
+                </div>
+                <div class="inventory-grid" id="inventoryGrid" style="width:100%; max-width:380px; grid-template-columns:repeat(6,52px); gap:0px 12px; margin-bottom:12px;">
+                    <!-- Inventory slots will be generated by JavaScript -->
+                </div>
+                <div class="inv-info">
+                    <span class="muted">Drag items to equip or move around</span>
+                </div>
+            </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+            <script src="inventory.js"></script>
+            <script src="sidebar-theme-toggle.js" defer></script>
+            <script src="sidebar-mode.js" defer></script>
+</body>
+</html>

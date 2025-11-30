@@ -1,0 +1,166 @@
+:root{
+  --bg:#0c0f1a;
+  --panel:#0f1724;
+  --slot:#111827;
+  --slot-border:#374151;
+  --highlight:#f6c84c;
+  --beige:#E6D9C3;
+}
+html,body{height:100%;margin:0;font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial;color:#e6eef8;background:var(--bg);}
+.wrap{
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:28px;
+  box-sizing:border-box;
+}
+.ui{
+  display:flex;
+  gap:20px;
+  width:1100px;
+  max-width:calc(100% - 40px);
+}
+/* Inventory view overrides for full-width fit */
+.inv-shell .ui{width:100%;max-width:100%;align-items:stretch;}
+.inv-shell .ui .panel.stats-panel,
+.inv-shell .ui .panel.defense-panel,
+.inv-shell .ui #inventoryPanel{flex:1 1 0;}
+.inv-shell .ui .panel{display:flex;flex-direction:column;}
+.stats-body,.defense-body{flex:1 1 auto;overflow:auto;padding-right:4px;}
+#inventoryPanel{display:flex;flex-direction:column;}
+#inventoryPanel .inventory-grid{flex:1 1 auto;}
+#inventoryPanel .inv-info{margin-top:8px;}
+/* Reworked stat layout: each pair is a single flex row for guaranteed one-line fit */
+/* Powers panel grid uses its own layout; legacy stat panel styles retained for potential reuse */
+.stats-body, .defense-body{display:flex;flex-direction:column;gap:4px;}
+/* Power tiles */
+.powers-panel .power-tile:hover{border-color:#64748b;}
+.powers-panel .power-tile{transition:border-color .25s,box-shadow .25s;}
+.powers-panel .power-tile .power-value{font-weight:600;letter-spacing:.5px;}
+.stat-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:2px 4px;border-radius:4px;}
+.stat-row:nth-child(odd){background:rgba(255,255,255,0.02);} /* subtle zebra */
+.stats-group{margin-top:8px;font-size:13px;letter-spacing:.75px;color:#facc15;text-transform:uppercase;padding-top:4px;border-top:1px solid rgba(255,255,255,0.08);font-family:'Cinzel',serif;font-weight:700;}
+.stats-group:first-child{margin-top:0;border-top:none;padding-top:0;}
+.stat-label{font-size:13px;color:#e2e8f0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.stat-value{font-size:13px;color:#fbbf24;white-space:nowrap;flex-shrink:0;margin-left:12px;}
+/* Stat change highlight */
+.stat-value.changed{color:#86efac !important;animation:statFlash 1.6s ease-out 1;}
+@keyframes statFlash{0%{background:rgba(134,239,172,0.15);}40%{background:rgba(134,239,172,0.08);}100%{background:transparent;}}
+/* If panel narrows drastically, allow labels to truncate but keep value visible */
+.stat-row{min-width:0;}
+.stat-row .stat-label{flex:1 1 auto;min-width:0;}
+.panel{
+  background:var(--panel);
+  padding:18px;
+  border-radius:12px;
+  box-shadow:0 6px 22px rgba(0,0,0,0.6);
+  border:1px solid rgba(255,255,255,0.03);
+}
+.inv-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px}
+.inv-title{font-size:18px;color:#F9C74F;font-family:serif}
+.inv-sub{color:#9aa6b2;font-size:13px}
+.inventory-grid{display:grid;grid-template-columns:repeat(5,56px);gap:8px;/* 5 columns -> 4 rows for 20 slots */width:calc(5*56px + 4*8px)}
+.slot{width:56px;height:56px;background:var(--slot);border-radius:8px;border:2px solid #ffffff;display:flex;align-items:center;justify-content:center;position:relative;user-select:none;box-sizing:border-box;overflow:visible;padding:0;margin:0;}
+.slot.empty-placeholder{filter:grayscale(60%);opacity:.55}
+.slot.small{width:44px;height:44px;border-radius:999px}
+.slot.torso{width:72px;height:96px;border-radius:8px;flex-direction:column}
+.slot.helmet{width:72px;height:72px;border-radius:8px;flex-direction:column}
+.slot.legs{width:72px;height:80px;border-radius:8px}
+.slot.weapon,.slot.shield{width:96px;height:96px;border-radius:10px}
+.slot.ring{width:44px;height:44px;border-radius:999px}
+.slot.neck{width:48px;height:48px;border-radius:999px}
+.slot img{max-width:95%;max-height:95%;display:block;/* pointer events enabled for drag */}
+/* Provide extra inset for circular small/ring slots so border remains visually distinct */
+.slot.ring img,.slot.small img{max-width:72%;max-height:72%;}
+/* Ensure fallback emoji also respects inset */
+.slot .emoji-fallback{font-size:24px}
+.slot .qty{position:absolute;top:3px;left:4px;background:transparent;color:#f8fafc;padding:0;font-size:11px;font-weight:600;line-height:1;text-shadow:0 1px 2px rgba(0,0,0,0.65);}
+.equip{width:300px;max-width:300px;flex:0 0 300px;padding:16px;display:flex;flex-direction:column;gap:10px}
+/* Allow tighter layout so stats/defense/inventory can share one row */
+.inv-shell .ui .equip.panel{flex:0 0 300px;}
+@media (max-width:1400px){
+  .equip{width:280px;max-width:280px;flex:0 0 280px;}
+}
+.character{text-align:center;color:#e6eef8;margin-bottom:6px}
+.equip-layout{display:grid;grid-template-columns:72px 92px 72px;/* Adjusted rows for equal necklace spacing */grid-template-rows:72px 56px 96px 40px 92px 80px;gap:8px;justify-content:center;align-items:center;justify-items:center;position:relative;padding:8px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border-radius:10px}
+.g-helmet{grid-column:2/3;grid-row:1/2;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center}
+.g-neck{grid-column:2/3;grid-row:2/3;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center}
+.g-r1{grid-column:1/2;grid-row:2/3;justify-self:end}
+.g-r2{grid-column:3/4;grid-row:2/3;justify-self:start}
+.g-torso{grid-column:2/3;grid-row:3/4;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center}
+.g-bracers{grid-column:1/2;grid-row:3/4;align-self:flex-start;justify-self:center}
+.g-gloves{grid-column:3/4;grid-row:3/4;align-self:flex-start;justify-self:center}
+.g-weapon{grid-column:1/2;grid-row:5/6;justify-self:end}
+.g-belt{grid-column:2/3;grid-row:4/5;justify-self:center;align-self:center}
+.g-legs{grid-column:2/3;grid-row:5/6;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center}
+.g-shield{grid-column:3/4;grid-row:5/6;justify-self:start}
+.g-boots{grid-column:2/3;grid-row:6/7;display:flex;align-items:center;justify-content:center;justify-self:center;align-self:center}
+.placeholder-icon{font-size:26px;opacity:.55;filter:none;line-height:1;transition:opacity .25s ease}
+.tooltip{position:absolute;top:calc(100% + 6px);left:50%;transform:translateX(-50%);min-width:140px;max-width:280px;background:rgba(6,9,14,0.97);color:#e7eef8;padding:6px 7px 6px 7px;border-radius:6px;font-size:12px;border:1px solid rgba(255,255,255,0.05);display:none;white-space:normal;line-height:1.15;z-index:9999;box-shadow:0 4px 14px -4px rgba(0,0,0,0.55)}
+.slot:hover .tooltip{display:block}
+/* Allow keyboard focus to reveal tooltip as well for accessibility */
+.slot:focus-within .tooltip{display:block}
+.tooltip .t-name{font-weight:600;font-size:13px;display:block;margin-bottom:2px;line-height:1.1}
+.tooltip .t-req{color:#94a3b8;font-size:11px;margin-top:4px}
+.tooltip .t-req .bad{color:#ef4444}
+.tooltip .t-rarity{font-size:10px;letter-spacing:.5px;opacity:.7;margin-bottom:1px;text-transform:uppercase}
+.tooltip .stats{margin:2px 0 2px;padding:3px 0;border-top:1px solid rgba(255,255,255,0.08);border-bottom:1px solid rgba(255,255,255,0.08)}
+.tooltip .stat{display:flex;justify-content:space-between;font-size:11px;line-height:1.15;margin:1px 0}
+.tooltip .affixes{margin-top:3px}
+.tooltip .affix{font-size:11px;color:#38bdf8;margin:1px 0;line-height:1.15}
+.tooltip .affix.rare{color:#facc15}
+.tooltip .affix.epic{color:#c084fc}
+.tooltip .affix.legend{color:#fb923c}
+.tooltip .value-positive{color:#4ade80}
+.tooltip .value-negative{color:#f87171}
+.tooltip .sep{height:1px;background:linear-gradient(90deg,transparent,#334155,transparent);margin:6px 0}
+/* Distinguish equipment slots visually */
+.equip-layout .slot{border:2px solid #ffffff;background:linear-gradient(145deg,#1b2432,#111a24);position:relative}
+.equip-layout .slot.empty-placeholder{background:linear-gradient(145deg,#17212e,#0f1620);}
+.equip-layout .slot:not(.empty-placeholder){box-shadow:0 0 0 2px rgba(255,255,255,0.08),0 4px 10px -2px rgba(0,0,0,0.6);}
+.equip-layout .slot:focus-visible{outline:2px solid #ffffff;outline-offset:2px}
+.equip-layout .slot:hover{border-color:#ffffff;}
+
+/* Provide a subtle inner ring / clarity cue */
+.equip-layout .slot::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,0.18);border-radius:6px;pointer-events:none;}
+.equip-layout .slot.ring::after,.equip-layout .slot.small::after{border-radius:999px}
+/* Thin divider line used to visually separate stat groups more subtly than a header */
+.thin-divider{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,0.18),transparent);margin:4px 0 6px;border:none;}
+
+/* (Removed slot label watermark text to rely solely on icons) */
+/* .equip-layout .slot.empty-placeholder::before{content:attr(title); ... } */
+
+/* When item is present, make placeholder icon disappear smoothly */
+.equip-layout .slot:not(.empty-placeholder) .placeholder-icon{opacity:0}
+
+/* Inventory slots keep original darker look */
+.inventory-grid .slot{border:2px solid #ffffff;background:linear-gradient(145deg,#1b2432,#111a24);position:relative}
+.inventory-grid .slot::after{content:"";position:absolute;inset:5px;border:1px solid rgba(255,255,255,0.18);border-radius:6px;pointer-events:none}
+
+/* Stronger outline around actual item graphic for clarity */
+.item-wrapper img{filter:drop-shadow(0 0 2px rgba(255,255,255,0.4));}
+.item-wrapper.loading{border:1px solid rgba(255,255,255,0.15)}
+.rarity-common{border-left:4px solid #9aa6b2}
+.rarity-magic{border-left:4px solid #3b82f6}
+.rarity-rare{border-left:4px solid #f6c84c}
+.rarity-epic{border-left:4px solid #8b5cf6}
+.rarity-legend{border-left:4px solid #fb923c}
+.muted{color:#9aa6b2;font-size:13px}
+.statline{font-size:13px;color:#dbeafe;margin-bottom:6px}
+.center-col{display:flex;flex-direction:column;align-items:center;gap:4px}
+.slot.highlight{box-shadow:0 0 0 3px rgba(246,200,76,0.12);border-color:var(--highlight)}
+.slot.pointer-hover{box-shadow:0 0 0 3px rgba(255,255,255,0.35),0 0 12px -2px rgba(255,255,255,0.55);}
+.slot.drag-target-valid{box-shadow:0 0 0 3px rgba(72,187,120,0.5),0 0 10px -2px rgba(72,187,120,0.8);}
+.slot.drag-target-invalid{box-shadow:0 0 0 3px rgba(239,68,68,0.45);}
+.inv-info{margin-top:10px;color:#9aa6b2;font-size:13px}
+@media (max-width:880px){.ui{flex-direction:column;align-items:center}}
+
+/* Item wrapper + loading + fallback (ported) */
+.item-wrapper{position:relative;width:100%;height:100%;display:flex;align-items:center;justify-content:center}
+.item-wrapper.loading{background:#1a2332;border-radius:6px;animation:itemPulse 1.1s ease-in-out infinite}
+@keyframes itemPulse{0%{opacity:.35}50%{opacity:.7}100%{opacity:.35}}
+.emoji-fallback{font-size:26px;line-height:1;filter:none;opacity:.9}
+/* Bag capacity overlay */
+.item-wrapper.is-bag .bag-cap{position:absolute;bottom:3px;right:4px;font-size:10px;font-weight:600;color:#fbbf24;background:rgba(17,24,39,0.6);padding:2px 4px;border-radius:5px;line-height:1;letter-spacing:.5px;backdrop-filter:blur(2px);border:1px solid rgba(251,191,36,0.25);z-index:10;}
+.item-wrapper.is-bag:hover .bag-cap{background:rgba(17,24,39,0.85);} 

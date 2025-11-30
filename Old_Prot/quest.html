@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quest Menu</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="epic-sidebar.css">
+  <link rel="stylesheet" href="sidebar-parchment.css">
+  <link rel="stylesheet" href="topbar-leaderboard.css">
+  <script src="topbar-leaderboard.js" defer></script>
+  <script src="marketplace-wallstreet.js" defer></script>
+  <script src="sidebar-shared.js" defer></script>
+  <script src="sidebar-theme-toggle.js" defer></script>
+  <script src="sidebar-mode.js" defer></script>
+  <style>
+    body{margin:0;font-family:'Inter',sans-serif;background:linear-gradient(180deg,#0a0f1f 0%,#0f1629 100%);color:#fff;display:flex;flex-direction:column;height:100vh}
+  </style>
+</head>
+<body class="has-fixed-topbar">
+  <!-- Topbar will be included here -->
+  <div id="topbar-leaderboard-container"></div>
+  <script>
+    fetch('topbar-leaderboard.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('topbar-leaderboard-container').innerHTML = html;
+      });
+  </script>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main">
+      <h1 class="header">Quest Menu</h1>
+      <div class="section-title">Your Quests</div>
+      <div id="questList" style="margin-top:18px;">
+        <!-- Quest items will be listed here -->
+        <div style="color:#94a3b8;font-size:1.1em;">No quests available yet.</div>
+      </div>
+      <!-- Servers section injected by sidebar-shared.js -->
+    </div>
+  </div>
+</body>
+</html>

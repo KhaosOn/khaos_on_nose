@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>District Lands</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700;900&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./lands.css" />
+  <link rel="stylesheet" href="../topbar-leaderboard.css" />
+  <script src="../topbar-leaderboard.js" defer></script>
+  <link rel="stylesheet" href="../epic-sidebar.css" />
+  <link rel="stylesheet" href="../sidebar-parchment.css" />
+  <script src="../worldmap-ui.js"></script>
+  <script src="../sidebar-shared.js" defer></script>
+  <script src="../sidebar-theme-toggle.js" defer></script>
+  <script src="../sidebar-mode.js" defer></script>
+  <script defer src="./lands.js"></script>
+  <style>
+    .controls-grid button.selected, .move-controls button.selected {
+      box-shadow: 0 0 0 4px #ef4444, 0 0 16px 4px #ef444499;
+      border: 2px solid #ef4444;
+      z-index: 2;
+      position: relative;
+    }
+  </style>
+</head>
+<body class="has-fixed-topbar">
+  <!-- Topbar will be included here -->
+  <div id="topbar-leaderboard-container"></div>
+  <script>
+    fetch('../topbar-leaderboard.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('topbar-leaderboard-container').innerHTML = html;
+      });
+  </script>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main">
+      <div id="realtorBookModal" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(20,20,30,0.85);z-index:5000;align-items:center;justify-content:center;"></div>
+      <div class="panel hero">
+        <div class="district-banner">
+          <div class="crest"><i class='bx bxs-castle'></i></div>
+          <div class="titles">
+            <div class="eyebrow">District</div>
+            <div class="district-name" id="districtHeader"></div>
+          </div>
+        </div>
+      </div>
+
+  <div class="panels-row" style="display: flex; flex-direction: row; justify-content: space-between; align-items: flex-start; margin-top: 20px;">
+      <div class="controls">
+        <div class="controls-group" style="display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:flex-start;">
+          <div class="controls-grid" style="display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,auto);gap:18px;align-items:center;justify-items:stretch;width:100%;max-width:540px;">
+            <button class="mode-btn" id="modeManageBtn" title="Switch to Sell" style="width:100%;background:#22c55e;color:#fff;"><i class='bx bx-credit-card'></i>Sell</button>
+            <button class="btn btn-lg" id="listBlockBtn" style="background:#22c55e;color:#fff;width:100%;"><i class='bx bx-badge-check'></i> Sell Selected Tiles</button>
+            <span style="display:inline-flex;align-items:center;gap:8px;justify-content:center;" class="price-inline">
+              <span class="price-ico"><i class='bx bx-diamond'></i></span>
+              <input type="number" id="blockPrice" class="input price-input" min="1" step="1" value="100" style="width:80px;" />
+            </span>
+            <button class="mode-btn" id="modePurchaseBtn" title="Switch to Purchase" style="width:100%;background:#fb923c;color:#222;"><i class='bx bx-cart'></i> Purchase</button>
+            <button class="btn btn-lg" id="buyBlockBtn" style="background:#fb923c;color:#222;width:100%;"><i class='bx bx-purchase-tag'></i> Buy Selected</button>
+          </div>
+        </div>
+      </div>
+      <div class="move-controls" style="display:flex;flex-direction:column;align-items:flex-end;gap:14px;min-width:180px;position:relative;right:180px;">
+        <button class="mode-btn btn-lg" id="modeTravelBtn" title="Move your player and preview ETA" style="background:#38bdf8;color:#fff;width:160px;"><i class='bx bx-run'></i> Move mode</button>
+        <button class="btn btn-lg" id="confirmMoveBtn" title="Confirm moving to selected destination" disabled style="background:#38bdf8;color:#fff;width:160px;"><i class='bx bx-walk'></i> Confirm Move</button>
+      </div>
+    </div>
+      <div class="panel" style="margin-top:12px;">
+        <div id="landGrid" class="land-grid"></div>
+      </div>
+
+      <!-- Simple confirm modal -->
+      <div id="moveConfirmModal" class="overlay-backdrop" style="display:none;">
+        <div class="overlay game-modal aoe-modal">
+          <div class="overlay-header">
+            <h3><i class='bx bx-walk'></i> Confirm Move</h3>
+            <button class="overlay-close" aria-label="Close">×</button>
+          </div>
+          <div class="overlay-body">
+            <div id="moveSummary" class="move-summary"></div>
+          </div>
+          <div class="overlay-footer">
+            <button id="cancelMove" class="btn-secondary btn-lg">Back</button>
+            <button id="doMove" class="btn-primary btn-lg">Move</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+<script>
+var openBtn = document.getElementById('openRealtorBookBtn');
+if (openBtn) {
+  openBtn.onclick = function() {
+    const modal = document.getElementById('realtorBookModal');
+    let book = [];
+    try { book = JSON.parse(localStorage.getItem('realtor.book')||'[]'); } catch { book = []; }
+    let html = `<div style='background:#222;border:4px solid #fbbf24;border-radius:18px;box-shadow:0 0 32px #000b;padding:32px 40px;min-width:320px;max-width:90vw;text-align:center;position:relative;'>`;
+    html += `<h2 style='font-family:Inter,sans-serif;font-size:1.5rem;color:#fbbf24;margin-bottom:18px;'>Realtor Book</h2>`;
+    if (!book.length) {
+      html += `<div style='color:#f87171;font-weight:700;'>No lands registered for sale.</div>`;
+    } else {
+      html += `<table style='width:100%;margin-bottom:18px;border-collapse:collapse;'>`;
+      html += `<tr style='color:#38bdf8;font-weight:bold;'><td>Land</td><td>Desired Price</td></tr>`;
+      book.forEach(entry => {
+        html += `<tr style='color:#fff;'><td>${entry.land}</td><td>${entry.price}</td></tr>`;
+      });
+      html += `</table>`;
+    }
+    html += `<button id='closeRealtorBookBtn' style='background:#fbbf24;color:#222;font-weight:bold;font-size:1.1rem;padding:10px 28px;border-radius:8px;border:none;box-shadow:0 2px 8px #000b;cursor:pointer;'>Close</button>`;
+    html += `</div>`;
+    modal.innerHTML = html;
+    modal.style.display = 'flex';
+    document.getElementById('closeRealtorBookBtn').onclick = function() { modal.style.display = 'none'; };
+  };
+}
+
+// Add selection logic for controls-grid buttons and move mode
+document.addEventListener('DOMContentLoaded', function() {
+  const buySellBtn = document.getElementById('modeManageBtn');
+  const purchaseBtn = document.getElementById('modePurchaseBtn');
+  const moveModeBtn = document.getElementById('modeTravelBtn');
+  function clearSelected() {
+    buySellBtn.classList.remove('selected');
+    purchaseBtn.classList.remove('selected');
+    moveModeBtn.classList.remove('selected');
+  }
+  if (buySellBtn) {
+    buySellBtn.addEventListener('click', function() {
+      clearSelected();
+      buySellBtn.classList.add('selected');
+    });
+  }
+  if (purchaseBtn) {
+    purchaseBtn.addEventListener('click', function() {
+      clearSelected();
+      purchaseBtn.classList.add('selected');
+    });
+  }
+  if (moveModeBtn) {
+    moveModeBtn.addEventListener('click', function() {
+      clearSelected();
+      moveModeBtn.classList.add('selected');
+    });
+  }
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,123 @@
+/* World of Warcraft Style Topbar Leaderboard Menu */
+.wow-topbar {
+  width: 100%;
+  background: linear-gradient(90deg, #232323 80%, #6b4f1d 100%);
+  color: #ffd700;
+  font-family: 'Cinzel', serif;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 24px;
+  height: 56px;
+  box-shadow: 0 2px 8px #000a;
+  position: relative;
+  z-index: 100;
+}
+.wow-logo {
+  font-size: 22px;
+  font-weight: bold;
+  margin-right: 18px;
+  color: #ffd700;
+  letter-spacing: 2px;
+}
+.wow-topbar-left {
+  display: flex;
+  align-items: center;
+}
+.wow-refresh-btn, .wow-change-character-btn {
+  background: #3a2c0f;
+  color: #ffd700;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 14px;
+  margin-right: 10px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  text-decoration: none;
+}
+.wow-refresh-btn:hover, .wow-change-character-btn:hover {
+  background: #6b4f1d;
+}
+.wow-topbar-right {
+  display: flex;
+  align-items: center;
+}
+.wow-leaderboard-dropdown {
+  position: relative;
+}
+.wow-leaderboard-btn {
+  background: #3a2c0f;
+  color: #ffd700;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 18px;
+  font-size: 15px;
+  font-family: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+.wow-leaderboard-btn:hover {
+  background: #6b4f1d;
+}
+.wow-caret {
+  margin-left: 6px;
+  font-size: 13px;
+}
+.wow-leaderboard-menu {
+  display: none;
+  position: absolute;
+  top: 110%;
+  right: 0;
+  background: #111827;
+  border: 2px solid #ffd700;
+  border-radius: 8px;
+  min-width: 220px;
+  box-shadow: 0 4px 16px #000a;
+  padding: 12px 0;
+  z-index: 200;
+}
+.wow-leaderboard-dropdown.open .wow-leaderboard-menu {
+  display: block;
+}
+.wow-leaderboard-title {
+  font-size: 16px;
+  font-weight: bold;
+  color: #ffd700;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.wow-leaderboard-list {
+  list-style: none;
+  margin: 0;
+  padding: 0 18px;
+}
+.wow-leaderboard-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 6px 0;
+  font-size: 15px;
+  color: #fff;
+}
+.wow-leaderboard-list .rank {
+  color: #ffd700;
+  font-weight: bold;
+  width: 24px;
+}
+.wow-leaderboard-list .player {
+  flex: 1;
+  margin-left: 8px;
+}
+.wow-leaderboard-list .score {
+  color: #ffd700;
+  font-weight: bold;
+  margin-left: 8px;
+}

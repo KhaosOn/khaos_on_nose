@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Realm Traders</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel='stylesheet'>
+  <link rel="stylesheet" href="worldmap.css">
+  <link rel="stylesheet" href="epic-sidebar.css">
+  <link rel="stylesheet" href="sidebar-parchment.css">
+  <link rel="stylesheet" href="topbar-leaderboard.css">
+  <script src="topbar-leaderboard.js" defer></script>
+  <script src="marketplace-wallstreet.js" defer></script>
+  <script src="sidebar-shared.js" defer></script>
+  <script src="sidebar-theme-toggle.js" defer></script>
+  <script src="sidebar-mode.js" defer></script>
+  <style>
+    body{margin:0;font-family:'Inter',sans-serif;background:linear-gradient(180deg,#0a0f1f 0%,#0f1629 100%);color:#fff;display:flex;flex-direction:column;height:100vh;overflow-x:hidden;max-width:100vw;}
+    /* Button style matching game */
+    .btn{margin-top:0;padding:10px 12px;background:#fbbf24;color:#000;border:none;border-radius:6px;font-weight:700;cursor:pointer;transition:background .25s,transform .18s,box-shadow .25s}
+    .btn:hover{background:#f59e0b;transform:translateY(-1px);box-shadow:0 0 12px rgba(251,191,36,.7)}
+  </style>
+</head>
+<body class="has-fixed-topbar">
+  <!-- Topbar: Realm Traders with leaderboard and character selection -->
+  <div class="topbar" style="width:100%;max-width:100vw;box-sizing:border-box;background:linear-gradient(90deg,#101828 0%,#0f1629 100%);color:#fff;font-family:'Cinzel',serif;display:flex;justify-content:space-between;align-items:center;padding:0 24px;height:56px;box-shadow:0 2px 8px #000a;position:relative;z-index:100;">
+    <div style="display:flex;align-items:center;">
+      <div class="logo" style="font-size:22px;font-weight:bold;color:#fff;letter-spacing:2px;margin-right:18px;text-shadow:0 2px 8px #0ea5e9,0 0 2px #6366f1;"><i class='bx bxs-castle'></i> Realm Traders</div>
+      <a href="character-select.html" class="wow-change-character-btn" style="background:#1e293b;color:#fff;border:none;border-radius:6px;padding:6px 14px;margin-right:10px;font-size:15px;font-family:inherit;cursor:pointer;transition:background 0.2s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;box-shadow:0 2px 8px #0f172a;">
+        <i class="bx bx-user"></i> Change Character
+      </a>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <div class="wow-leaderboard-dropdown" style="position:relative;">
+        <button class="wow-leaderboard-btn" style="background:#1e293b;color:#fff;border:none;border-radius:6px;padding:6px 18px;font-size:15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s;position:relative;z-index:201;box-shadow:0 2px 8px #0f172a;">
+          <i class="bx bx-trophy"></i> Leaderboard <span class="wow-caret" style="margin-left:6px;font-size:13px;">▼</span>
+        </button>
+  <div class="wow-leaderboard-menu" style="display:none;position:absolute;top:110%;left:50%;transform:translateX(-50%);border:2px solid #fbbf24;border-radius:8px;min-width:220px;box-shadow:0 4px 16px #0ea5e9;padding:12px 0;z-index:200;">
+          <div class="wow-leaderboard-title" style="font-size:16px;font-weight:bold;color:#ffd700;text-align:center;margin-bottom:8px;">Top 20 Players</div>
+          <ul class="wow-leaderboard-list" style="list-style:none;margin:0;padding:0 18px;max-height:400px;overflow-y:auto;">
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">1</span> <span class="player" style="flex:1;margin-left:8px;">Arthas</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">9999</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">2</span> <span class="player" style="flex:1;margin-left:8px;">Jaina</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">9500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">3</span> <span class="player" style="flex:1;margin-left:8px;">Thrall</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">9000</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">4</span> <span class="player" style="flex:1;margin-left:8px;">Sylvanas</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">8500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">5</span> <span class="player" style="flex:1;margin-left:8px;">Anduin</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">8000</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">6</span> <span class="player" style="flex:1;margin-left:8px;">Illidan</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7800</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">7</span> <span class="player" style="flex:1;margin-left:8px;">Malfurion</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7700</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">8</span> <span class="player" style="flex:1;margin-left:8px;">Tyrande</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7600</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">9</span> <span class="player" style="flex:1;margin-left:8px;">Grommash</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">10</span> <span class="player" style="flex:1;margin-left:8px;">Velen</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7400</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">11</span> <span class="player" style="flex:1;margin-left:8px;">Rexxar</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7300</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">12</span> <span class="player" style="flex:1;margin-left:8px;">Kael'thas</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7200</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">13</span> <span class="player" style="flex:1;margin-left:8px;">Uther</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7100</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">14</span> <span class="player" style="flex:1;margin-left:8px;">Bolvar</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7000</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">15</span> <span class="player" style="flex:1;margin-left:8px;">Magni</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6900</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">16</span> <span class="player" style="flex:1;margin-left:8px;">Valeera</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6800</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">17</span> <span class="player" style="flex:1;margin-left:8px;">Chen</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6700</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">18</span> <span class="player" style="flex:1;margin-left:8px;">Liadrin</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6600</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">19</span> <span class="player" style="flex:1;margin-left:8px;">Muradin</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">20</span> <span class="player" style="flex:1;margin-left:8px;">Gazlowe</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6400</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="sidebar">
+      <a href="bank.html" class="sidebar-link" style="display:flex;align-items:center;gap:8px;font-family:'Press Start 2P','Cinzel',serif;font-size:1.1rem;">
+        <span style="font-size:1.3em;vertical-align:middle;">💰</span> Bank
+      </a>
+    </div>
+    <div class="main">  
+      <h1 class="header">World Map</h1>
+      <div class="cards game-stats" id="worldStatsPanel">
+        <div class="stat-card" data-accent="gold">
+          <div class="stat-icon"><i class='bx bx-map-alt'></i></div>
+          <div class="stat-meta">
+            <div class="stat-label">Total Lands</div>
+            <div class="stat-value" id="statTotalParcels">1,080</div>
+          </div>
+          <div class="stat-border-glow"></div>
+        </div>
+        <div class="stat-card" data-accent="blue">
+          <div class="stat-icon"><i class='bx bx-box'></i></div>
+          <div class="stat-meta">
+            <div class="stat-label">Available Lands</div>
+            <div class="stat-value" id="statAvailable">649</div>
+          </div>
+          <div class="stat-border-glow"></div>
+        </div>
+        <div class="stat-card" data-accent="emerald">
+          <div class="stat-icon"><i class='bx bx-coin'></i></div>
+          <div class="stat-meta">
+            <div class="stat-label">Avg Price</div>
+            <div class="stat-value" id="statAvgPrice">1,200</div>
+          </div>
+          <div class="stat-border-glow"></div>
+        </div>
+        <div class="stat-card" data-accent="purple">
+          <div class="stat-icon"><i class='bx bx-dollar-circle'></i></div>
+          <div class="stat-meta">
+            <div class="stat-label">Total Value</div>
+            <div class="stat-value" id="statTotalValue">1.3M</div>
+          </div>
+          <div class="stat-border-glow"></div>
+        </div>
+        <div class="stat-card" data-accent="teal">
+          <div class="stat-icon"><i class='bx bx-group'></i></div>
+          <div class="stat-meta">
+            <div class="stat-label">Players</div>
+            <div class="stat-value" id="statPlayers">7,549</div>
+          </div>
+          <div class="stat-border-glow"></div>
+        </div>
+      </div>
+
+      <div class="world-map-wrapper">
+        <div class="world-map-aspect" id="mapContainer">
+          <img class="world-map-image" alt="Realm World Map" src="assets/map.png" style="width: 100%; height: auto; border-radius: 16px; box-shadow: 0 8px 32px rgba(0,0,0,0.6);">
+          
+          <!-- Player Character -->
+          <div class="player-character" id="playerCharacter">
+            <div class="character-sprite">🧙‍♂️</div>
+            <div class="character-name">You</div>
+          </div>
+          
+          <!-- Other Players -->
+          <div class="other-player" id="otherPlayer1" style="left:20%; top:30%;">
+            <div class="character-sprite">🧙‍♀️</div>
+            <div class="character-name">Player 1</div>
+          </div>
+          <div class="other-player" id="otherPlayer2" style="left:91.1%; top:45.3%;">
+            <div class="character-sprite">⚔️</div>
+            <div class="character-name">Player 2</div>
+          </div>
+          
+          <!-- Travel Path SVG -->
+          <svg id="pathSvg" style="position:absolute; top:0; left:0; width:100%; height:100%; pointer-events:none; z-index:10;"></svg>
+          
+          <!-- Travel Timer -->
+          <div id="travelTimer" style="position:absolute; display:none; background:rgba(0,0,0,0.8); color:#fbbf24; padding:2px 5px; border-radius:3px; font-size:12px; z-index:20;"></div>
+          
+          <!-- Marketplace Locations -->
+           <div class="marketplace-location" id="marketplace1" style="position:absolute;top:45%;left:32.5%;" data-name="Central Marketplace">
+            <div class="marketplace-sign">🏪</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">Central Marketplace<br><small>Click to enter</small></div>
+          </div>
+
+          <div class="marketplace-location" id="marketplace2" style="position:absolute;top:55%;left:67%;" data-name="Desert Trading Post">
+            <div class="marketplace-sign">🏺</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">Desert Trading Post<br><small>Click to enter</small></div>
+          </div>
+          
+           <div class="marketplace-location" id="city2" style="position:absolute;top:48%;left:46%;" data-name="City2">
+            <div class="marketplace-sign">🏰</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">Castle Market<br><small>Click to enter</small></div>
+          </div>
+          
+          <!-- Movement Instructions -->
+          <div class="movement-instructions">
+            <div class="instruction-text">Click anywhere to move your character</div>
+          </div>
+
+           <!-- City/Castle/Building Icons (all at one spot, spaced horizontally INSIDE the map container) -->
+           <!-- City/Castle/Building Icons (individually positioned for manual adjustment) -->
+           <div class="marketplace-location" id="city11" style="position:absolute;top:63%;left:45.5%;" data-name="City11">
+             <div class="marketplace-sign">🏤</div>
+             <div class="marketplace-glow"></div>
+             <div class="location-tooltip">City11<br><small>City</small></div>
+           </div>
+           <div class="marketplace-location" id="city3" style="position:absolute;top:46.5%;left:62.5%;" data-name="City3">
+             <div class="marketplace-sign">🏰</div>
+             <div class="marketplace-glow"></div>
+             <div class="location-tooltip">City3<br><small>Castle</small></div>
+           </div>
+           <div class="marketplace-location" id="city4" style="position:absolute;top:63%;left:23.5%;" data-name="City4">
+             <div class="marketplace-sign">🏛️</div>
+             <div class="marketplace-glow"></div>
+             <div class="location-tooltip">City4<br><small>Capital</small></div>
+           </div>
+           <div class="marketplace-location" id="city5" style="position:absolute;top:26.5%;left:73.8%;" data-name="City5">
+             <div class="marketplace-sign">🏨</div>
+             <div class="marketplace-glow"></div>
+             <div class="location-tooltip">City5<br><small>City</small></div>
+           </div>
+           <div class="marketplace-location" id="city6" style="position:absolute;top:76%;left:56%;" data-name="Beginner's Town">
+             <div class="marketplace-sign">🏟️</div>
+             <div class="marketplace-glow"></div>
+             <div class="location-tooltip">Beginner's Town<br><small>City</small></div>
+           </div>
+           <div class="marketplace-location" id="city8" style="position:absolute;top:32%;left:50%;" data-name="City8">
+             <div class="marketplace-sign">🏢</div>
+             <div class="marketplace-glow"></div>
+             <div class="location-tooltip">City 8<br><small>City</small></div>
+           </div>
+          <!-- 10 new cities -->
+          <div class="marketplace-location" id="city12" style="position:absolute;top:29%;left:39%;" data-name="City12">
+            <div class="marketplace-sign">🏔️</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City12<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city13" style="position:absolute;top:40%;left:75.5%;" data-name="City13">
+            <div class="marketplace-sign">🏦</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City13<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city14" style="position:absolute;top:45%;left:52.5%;" data-name="City14">
+            <div class="marketplace-sign">🏦</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City14<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city15" style="position:absolute;top:31%;left:68%;" data-name="City15">
+            <div class="marketplace-sign">🏭</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City15<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city16" style="position:absolute;top:50%;left:27%;" data-name="City16">
+            <div class="marketplace-sign">🏛️</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City16<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city17" style="position:absolute;top:61%;left:72%;" data-name="City17">
+            <div class="marketplace-sign">🏢</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City17<br><small>City</small></div>
+          </div>
+         
+          <div class="marketplace-location" id="city19" style="position:absolute;top:75%;left:80%;" data-name="City19">
+            <div class="marketplace-sign">🏚️</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City19<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city20" style="position:absolute;top:47%;left:81.5%;" data-name="City20">
+            <div class="marketplace-sign">⚓</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City20<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city21" style="position:absolute;top:67%;left:57%;" data-name="City21">
+            <div class="marketplace-sign">🏘️</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City21<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city22" style="position:absolute;top:80%;left:17.5%;" data-name="City22">
+            <div class="marketplace-sign">🌲</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City22<br><small>City</small></div>
+          </div>
+          <div class="marketplace-location" id="city23" style="position:absolute;top:79%;left:38.5%;" data-name="city23">
+            <div class="marketplace-sign">⚓</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City23<br><small>City</small></div>
+          </div>
+           <div class="marketplace-location" id="city24" style="position:absolute;top:79%;left:38.5%;" data-name="city24">
+            <div class="marketplace-sign">🏭</div>
+            <div class="marketplace-glow"></div>
+            <div class="location-tooltip">City24<br><small>City</small></div>
+            
+          </div>
+        </div>
+      </div>
+
+
+      <div class="explore-section" style="margin-top:18px;">
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:12px;">
+          <h3 style="margin:0;">Districts</h3>
+          <div style="display:flex; gap:8px;">
+            <button class="btn" id="toggleEditMode" style="width:auto; padding:8px 12px;"><i class='bx bx-edit-alt'></i> Enter Edit Mode</button>
+            <button class="btn" id="addDistrictBtn" style="width:auto; padding:8px 12px;"><i class='bx bx-plus'></i> Add District</button>
+            <button class="btn" id="resetDefaultsBtn" style="width:auto; padding:8px 12px;"><i class='bx bx-reset'></i> Reset Defaults</button>
+          </div>
+        </div>
+        <div id="districtsContainer" class="districts-grid"></div>
+      </div>
+
+      <div class="tier-system-inline" aria-label="Tier System">
+        <div class="tier-inline-item" data-tier="1"><span class="tier-badge t1">Tier 1</span><span class="tier-inline-desc">Starting areas, basic resources</span></div>
+        <div class="tier-inline-item" data-tier="2"><span class="tier-badge t2">Tier 2</span><span class="tier-inline-desc">+25% price, better resources</span></div>
+        <div class="tier-inline-item" data-tier="3"><span class="tier-badge t3">Tier 3</span><span class="tier-inline-desc">Premium areas, rare materials</span></div>
+        <div class="tier-inline-item" data-tier="4"><span class="tier-badge t4">Tier 4</span><span class="tier-inline-desc">Legendary, mythical resources</span></div>
+      </div>
+    </div>
+  </div>
+  <script src="worldmap.js"></script>
+  <script src="worldmap-ui.js"></script>
+  <script>
+    function scrollToDistricts() {
+      const el = document.getElementById('districtsContainer');
+      if (el) {
+        el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        setTimeout(scrollToDistricts, 100);
+      }
+    }
+    if (location.hash === '#districts') {
+      scrollToDistricts();
+    }
+    window.addEventListener('hashchange', () => {
+      if (location.hash === '#districts') {
+        scrollToDistricts();
+      }
+    });
+  </script>
+</body>
+</html>

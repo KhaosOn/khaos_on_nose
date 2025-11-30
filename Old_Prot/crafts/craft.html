@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Crafting</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="../lands/lands.css" />
+  <link rel="stylesheet" href="../topbar.css" />
+  <link rel="stylesheet" href="../epic-sidebar.css" />
+  <link rel="stylesheet" href="../sidebar-parchment.css" />
+  <link rel="stylesheet" href="../inventory.css" />
+  <style>
+    .panel-row {
+      display: flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      gap: 32px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: fit-content !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      flex-wrap: nowrap !important;
+    }
+    #districtTileGrid, #inventoryPanel {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      width: auto !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      flex: 0 0 auto !important;
+      display: block !important;
+    }
+    #districtTileGrid, #inventoryPanel {
+      display: inline-block !important;
+      vertical-align: top !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    body { background: #101828; color: #e2e8f0; font-family: Inter, sans-serif; }
+  .main { max-width: none; width: auto !important; margin: 120px 0 0 0; box-sizing: border-box; }
+    .panel { background: #101828; border-radius: 12px; padding: 18px 24px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+    .header { font-size: 2em; color: #38bdf8; margin-bottom: 18px; }
+  </style>
+</head>
+<body class="has-fixed-topbar">
+  <div class="topbar">
+    <div class="logo"><i class='bx bx-map'></i></div>
+  </div>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main" style="padding-left:0; margin-left:0;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <!-- Removed blue Crafting header -->
+      </div>
+      <div class="panel-row" style="display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:32px;padding:0;margin:0;width:auto;max-width:unset;flex-wrap:nowrap;">
+        <div id="craftingPanel" style="min-width:320px;max-width:340px;background:#1e233b;border-radius:12px;padding:24px 18px;margin-right:18px;box-shadow:0 2px 12px rgba(0,0,0,0.18);">
+          <div class="craft-title" style="font-size:1.7em;font-weight:700;color:#fbbf24;margin-bottom:18px;text-align:center;">Crafting</div>
+          <div class="craft-dropdown-row" style="display:flex;gap:16px;align-items:flex-end;margin-bottom:16px;">
+            <div style="flex:1;display:flex;flex-direction:column;">
+              <label for="craft-category">Category:</label>
+              <select id="craft-category">
+                <option value="Cooking">🍳 Cooking</option>
+                <option value="Blacksmithing">📄 Blacksmithing</option>
+                <option value="Leatherwork">👜 Leatherwork</option>
+                <option value="Jewelry">💍 Jewelry</option>
+                <option value="Tools">🛠️ Tools</option>
+                <option value="Paperwork">📄 Paperwork</option>
+              </select>
+            </div>
+            <div style="flex:1;display:flex;flex-direction:column;">
+              <label for="craft-recipe">Recipe/Item:</label>
+              <select id="craft-recipe"></select>
+            </div>
+          </div>
+          <div id="craft-details-panel" style="margin-top:12px;">
+            <div id="craft-details" class="craft-details-panel" style="background:#e0f2fe;border-radius:10px;padding:18px 16px;min-width:220px;max-width:320px;color:#222;box-shadow:0 2px 12px rgba(0,0,0,0.10);cursor:pointer;transition:box-shadow 0.2s;">
+            </div>
+          </div>
+        </div>
+        <div id="districtTileGrid" style="margin:0;padding:0;border:none;flex:0 0 auto;width:auto;max-width:none;"></div>
+  <div style="display:flex;flex-direction:column;align-items:flex-start;min-width:320px;max-width:340px;margin-left:18px;margin-top:-7px;">
+          <!-- Removed blue Shared Inventory header -->
+          <div class="panel" id="inventoryPanel" style="background:#101828;border-radius:12px;padding:12px 18px 24px 18px;box-shadow:0 2px 12px rgba(0,0,0,0.18);width:100%;">
+            <div class="inventory-grid" id="inventoryGrid" style="width:100%; max-width:340px; grid-template-columns:repeat(6,44px); gap:12px; margin-bottom:8px;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="../inventory.js"></script>
+  <script src="../sidebar-shared.js" defer></script>
+  <script src="../sidebar-theme-toggle.js" defer></script>
+  <script>
+    // Crafting data
+    const craftData = {
+      Cooking: [
+        { name: 'Pizza', emoji: '🍳', reqs: 'Pepperoni, Cheese, Dough', desc: 'A delicious pizza to restore health.' },
+        { name: 'Stew', emoji: '🥘', reqs: 'Meat, Carrot, Potato', desc: 'Hearty stew for stamina.' }
+      ],
+      Blacksmithing: [
+        { name: 'Iron Sword', emoji: '⚔️', reqs: '2 Iron, 1 Wood', desc: 'A sturdy sword for combat.' },
+        { name: 'Iron Shield', emoji: '🛡️', reqs: '3 Iron, 1 Wood', desc: 'A strong shield for defense.' }
+      ],
+      Leatherwork: [
+        { name: 'Leather', emoji: '🧥', reqs: 'Animal Hide', desc: 'Basic leather material for crafting.' },
+        { name: 'Leather Strips', emoji: '🎗️', reqs: 'Leather', desc: 'Thin strips of leather for advanced crafts.' },
+        { name: 'Bag', emoji: '👜', reqs: '4 Cloth, 1 Leather', desc: 'Craft a bag for more inventory space.' },
+        { name: 'Armor', emoji: '🦺', reqs: '6 Leather, 2 Iron', desc: 'Protective leather armor.' }
+      ],
+      Jewelry: [
+        { name: 'Ring', emoji: '💍', reqs: '2 Gold, 1 Gem', desc: 'A magical ring with special effects.' },
+        { name: 'Necklace', emoji: '📿', reqs: '3 Gold, 2 Gem', desc: 'A necklace for stat boosts.' }
+      ],
+      Tools: [
+        { name: 'Bark', emoji: '🪵', reqs: 'Tree', desc: 'Bark material for crafting.' },
+        { name: 'Gold Nuggets', emoji: '🪙', reqs: 'Gold Ore', desc: 'Small pieces of gold for jewelry and trade.' },
+        { name: 'Metal Buckets', emoji: '🪣', reqs: 'Metal', desc: 'Buckets for carrying materials.' },
+        { name: 'Crowbar', emoji: '🛠️', reqs: '2 Wood, 1 Iron, 1 Gem', desc: 'A sturdy crowbar for utility.' },
+        { name: 'Hammer', emoji: '🔨', reqs: '2 Iron, 1 Wood', desc: 'Hammer for construction.' }
+      ],
+      Paperwork: [
+        { name: 'Horse Contract', emoji: '📝', reqs: '3 Paper, 2 Ink, 1 Gem', desc: 'Legal contract for horse ownership.' },
+        { name: 'Map', emoji: '🗺️', reqs: '2 Paper, 1 Ink', desc: 'Map for navigation.' }
+      ]
+    };
+    // Populate recipes based on selected category
+    function updateRecipeDropdown() {
+      const cat = document.getElementById('craft-category').value;
+      const recipeSelect = document.getElementById('craft-recipe');
+      recipeSelect.innerHTML = '';
+      craftData[cat].forEach(item => {
+        const opt = document.createElement('option');
+        opt.value = item.name;
+        opt.textContent = `${item.emoji} ${item.name}`;
+        recipeSelect.appendChild(opt);
+      });
+      updateRecipeDetails();
+    }
+    function updateRecipeDetails() {
+      const cat = document.getElementById('craft-category').value;
+      const recipe = document.getElementById('craft-recipe').value;
+      const detailsDiv = document.getElementById('craft-details');
+      const item = craftData[cat].find(i => i.name === recipe);
+      if (item) {
+        detailsDiv.innerHTML = `
+          <div style='font-size:1.3em;font-weight:700;margin-bottom:8px;'>${item.emoji} ${item.name}</div>
+          <div style='color:#fbbf24;font-weight:600;margin-bottom:6px;'>Requires: <span style='color:#222;font-weight:400;'>${item.reqs}</span></div>
+          <div style='color:#38bdf8;font-size:1em;'>${item.desc}</div>
+        `;
+          detailsDiv.onclick = null;
+          // Wait for inventory system before enabling crafting
+          function enableCraftingWhenReady() {
+            if(window.inventorySystem && typeof window.inventorySystem.findFirstEmptyInventorySlot === 'function' && typeof window.inventorySystem.addItemToSlot === 'function') {
+              detailsDiv.onclick = function() {
+                // Build item object for inventory
+                var craftedItem = {
+                  name: item.name,
+                  rarity: 'common',
+                  slot: getSlotType(item),
+                  icon: getItemIcon(item),
+                  emoji: item.emoji,
+                  quantity: 1,
+                  description: item.desc
+                };
+                var slotId = window.inventorySystem.findFirstEmptyInventorySlot();
+                if(slotId) {
+                  window.inventorySystem.addItemToSlot(slotId, craftedItem);
+                  if(typeof window.inventorySystem.renderAll === 'function') {
+                    window.inventorySystem.renderAll();
+                  }
+                  window.inventorySystem.showToast(item.name + ' crafted and added to inventory!');
+                } else {
+                  window.inventorySystem.showToast('Inventory full, cannot add ' + item.name + '!');
+                }
+              };
+            } else {
+              setTimeout(enableCraftingWhenReady, 100);
+            }
+          }
+          // Helper to determine slot type
+          function getSlotType(item) {
+            // Leatherwork items
+            if(item.name === 'Armor') return 'torso';
+            if(item.name === 'Bag') return 'bag_container';
+            if(item.name === 'Leather' || item.name === 'Leather Strips') return 'material';
+            // Other categories
+            if(item.name.match(/Helmet|Bracers|Boots|Legs|Belt|Gloves|Shield/i)) return 'armor';
+            if(item.name.match(/Ring|Necklace/i)) return 'ring';
+            if(item.name.match(/Hammer|Crowbar|Tool|Bucket/i)) return 'tool';
+            if(item.name.match(/Pizza|Stew/i)) return 'consumable';
+            if(item.name.match(/Map|Contract|Paper/i)) return 'paper';
+            return 'material';
+          }
+          // Helper to determine icon path
+          function getItemIcon(item) {
+            const icons = {
+              'Pizza': 'assets/resources/pizza.png',
+              'Stew': 'assets/resources/stew.png',
+              'Leather': 'assets/armors/leather.png',
+              'Leather Strips': 'assets/armors/leather_strips.png',
+              'Bag': 'assets/armors/bag.png',
+              'Armor': 'assets/armors/torso.png',
+              'Ring': 'assets/jewelry/ring.png',
+              'Necklace': 'assets/jewelry/necklace.png',
+              'Bark': 'assets/resources/bark.png',
+              'Gold Nuggets': 'assets/resources/Gold/gold_nuggets.png',
+              'Metal Buckets': 'assets/tools/metal_bucket.png',
+              'Crowbar': 'assets/tools/crowbar.png',
+              'Hammer': 'assets/tools/hammer.png',
+              'Horse Contract': 'assets/paperwork/contract.png',
+              'Map': 'assets/paperwork/map.png'
+            };
+            return icons[item.name] || 'assets/resources/unknown.png';
+          }
+          enableCraftingWhenReady();
+        detailsDiv.style.boxShadow = '0 2px 12px rgba(0,0,0,0.18)';
+      } else {
+        detailsDiv.innerHTML = '';
+        detailsDiv.onclick = null;
+        detailsDiv.style.boxShadow = 'none';
+      }
+    }
+    document.addEventListener('DOMContentLoaded', function() {
+      document.getElementById('craft-category').addEventListener('change', updateRecipeDropdown);
+      document.getElementById('craft-recipe').addEventListener('change', updateRecipeDetails);
+      updateRecipeDropdown();
+    });
+  </script>
+</body>
+</html>

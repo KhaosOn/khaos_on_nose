@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bank</title>
+  <link rel="stylesheet" href="topbar.css" />
+  <link rel="stylesheet" href="epic-sidebar.css" />
+  <link rel="stylesheet" href="sidebar-parchment.css" />
+  <style>
+    .main { max-width: none; width: auto !important; margin: 120px 0 0 0; box-sizing: border-box; }
+    body { background: #101828; color: #e2e8f0; font-family: Inter, sans-serif; }
+  </style>
+</head>
+<body class="has-fixed-topbar">
+  <!-- Fixed Topbar: Realm Traders with leaderboard and character selection -->
+  <div class="topbar" style="width:100%;max-width:100vw;box-sizing:border-box;background:linear-gradient(90deg,#101828 0%,#0f1629 100%);color:#fff;font-family:'Cinzel',serif;display:flex;justify-content:space-between;align-items:center;padding:0 24px;height:56px;box-shadow:0 2px 8px #000a;position:relative;z-index:100;">
+    <div style="display:flex;align-items:center;">
+      <div class="logo" style="font-size:22px;font-weight:bold;color:#fff;letter-spacing:2px;margin-right:18px;text-shadow:0 2px 8px #0ea5e9,0 0 2px #6366f1;"><i class='bx bxs-castle'></i> Realm Traders</div>
+      <!-- White refresh button removed -->
+      <a href="character-select.html" class="wow-change-character-btn" style="background:#1e293b;color:#fff;border:none;border-radius:6px;padding:6px 14px;margin-right:10px;font-size:15px;font-family:inherit;cursor:pointer;transition:background 0.2s;display:inline-flex;align-items:center;gap:6px;text-decoration:none;box-shadow:0 2px 8px #0f172a;">
+        <i class="bx bx-user"></i> Change Character
+      </a>
+    </div>
+    <div style="display:flex;align-items:center;">
+      <div class="wow-leaderboard-dropdown" style="position:relative;">
+        <button class="wow-leaderboard-btn" style="background:#1e293b;color:#fff;border:none;border-radius:6px;padding:6px 18px;font-size:15px;font-family:inherit;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:background 0.2s;position:relative;z-index:201;box-shadow:0 2px 8px #0f172a;">
+          <i class="bx bx-trophy"></i> Leaderboard <span class="wow-caret" style="margin-left:6px;font-size:13px;">▼</span>
+        </button>
+        <div class="wow-leaderboard-menu" style="display:none;position:absolute;top:110%;left:50%;transform:translateX(-50%);border:2px solid #fbbf24;border-radius:8px;min-width:220px;box-shadow:0 4px 16px #0ea5e9;padding:12px 0;z-index:200;">
+          <div class="wow-leaderboard-title" style="font-size:16px;font-weight:bold;color:#ffd700;text-align:center;margin-bottom:8px;">Top 20 Players</div>
+          <ul class="wow-leaderboard-list" style="list-style:none;margin:0;padding:0 18px;max-height:400px;overflow-y:auto;">
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">1</span> <span class="player" style="flex:1;margin-left:8px;">Arthas</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">9999</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">2</span> <span class="player" style="flex:1;margin-left:8px;">Jaina</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">9500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">3</span> <span class="player" style="flex:1;margin-left:8px;">Thrall</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">9000</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">4</span> <span class="player" style="flex:1;margin-left:8px;">Sylvanas</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">8500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">5</span> <span class="player" style="flex:1;margin-left:8px;">Anduin</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">8000</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">6</span> <span class="player" style="flex:1;margin-left:8px;">Illidan</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7800</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">7</span> <span class="player" style="flex:1;margin-left:8px;">Malfurion</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7700</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">8</span> <span class="player" style="flex:1;margin-left:8px;">Tyrande</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7600</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">9</span> <span class="player" style="flex:1;margin-left:8px;">Grommash</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">10</span> <span class="player" style="flex:1;margin-left:8px;">Velen</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7400</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">11</span> <span class="player" style="flex:1;margin-left:8px;">Rexxar</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7300</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">12</span> <span class="player" style="flex:1;margin-left:8px;">Kael'thas</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7200</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">13</span> <span class="player" style="flex:1;margin-left:8px;">Uther</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7100</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">14</span> <span class="player" style="flex:1;margin-left:8px;">Bolvar</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">7000</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">15</span> <span class="player" style="flex:1;margin-left:8px;">Magni</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6900</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">16</span> <span class="player" style="flex:1;margin-left:8px;">Valeera</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6800</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">17</span> <span class="player" style="flex:1;margin-left:8px;">Chen</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6700</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">18</span> <span class="player" style="flex:1;margin-left:8px;">Liadrin</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6600</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">19</span> <span class="player" style="flex:1;margin-left:8px;">Muradin</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6500</span></li>
+            <li style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;font-size:15px;color:#fff;"><span class="rank" style="color:#ffd700;font-weight:bold;width:24px;">20</span> <span class="player" style="flex:1;margin-left:8px;">Gazlowe</span> <span class="score" style="color:#ffd700;font-weight:bold;margin-left:8px;">6400</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main" style="padding-left:0; margin-left:0;">
+      <!-- Shared inventory panel removed -->
+    </div>
+  </div>
+  <!-- Shared stats bar -->
+  <div id="worldStatsPanel"></div>
+  <!-- Removed inventory.js, bank.js -->
+  <script src="sidebar-shared.js" defer></script>
+  <script src="sidebar-theme-toggle.js" defer></script>
+  <script src="sidebar-mode.js" defer></script>
+  <script src="topbar-leaderboard.js" defer></script>
+  <script src="worldmap-ui.js" defer></script>
+</body>
+</html>

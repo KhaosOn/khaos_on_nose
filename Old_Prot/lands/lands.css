@@ -1,0 +1,430 @@
+/* Realtor tile golden plate style */
+.land-tile.realtor-tile {
+	background: linear-gradient(135deg, #fffbe6 0%, #fbbf24 60%, #a3a3a3 100%) !important;
+	border: 2.5px solid #fbbf24;
+	box-shadow: 0 0 18px 2px #fbbf24cc, 0 0 0 2px #fffbe6;
+	position: relative;
+}
+.land-tile .golden-plate {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+		height: 40%;
+		width: 40%;
+		position: absolute;
+		top: 30%;
+		left: 30%;
+	z-index: 2;
+}
+.land-tile .golden-text {
+		font-family: 'Orbitron', 'Inter', 'Segoe UI', Arial, sans-serif;
+		font-size: 1.25em;
+		font-weight: 900;
+		color: #18140a !important;
+		letter-spacing: 2px;
+		text-shadow: none !important;
+		background: none !important;
+		-webkit-background-clip: initial !important;
+		-webkit-text-fill-color: initial !important;
+		background-clip: initial !important;
+}
+/* Modern Realtor tile background for empty-frame Realtor tiles */
+.land-grid .land-tile.empty-frame {
+	background: #0b1220 !important;
+}
+.land-grid .land-tile.empty-frame .sign.realtor {
+	background: linear-gradient(135deg, #23272f 0%, #fbbf24 35%, #fffbe6 60%, #a3a3a3 100%);
+	color: #111;
+	font-weight: 900;
+	font-size: 1.3em;
+	letter-spacing: 2px;
+	padding: 0;
+	border-radius: 16px;
+	box-shadow: 0 0 24px 0 #23272f88, 0 0 12px #fbbf24cc, 0 0 0 2px #fffbe6;
+	text-shadow: 0 2px 16px #fffbe6, 0 0 2px #fbbf24, 0 0 8px #23272f, 0 0 2px #fff;
+	border: 2px solid #fffbe6;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	height: 80%;
+	width: 80%;
+	position: absolute;
+	top: 10%;
+	left: 10%;
+	transform: none;
+	box-sizing: border-box;
+	text-align: center;
+	font-family: 'Orbitron', 'Inter', 'Segoe UI', Arial, sans-serif;
+	transition: color 0.2s, text-shadow 0.2s, box-shadow 0.2s;
+	outline: 2px solid #fffbe6;
+}
+
+/* Double green effect for bought tiles that were selected */
+.land-grid .land-tile.sold.double-green {
+	outline: 4px double #22c55e;
+	background: linear-gradient(135deg, #22c55e 40%, #bbf7d0 100%);
+	box-shadow: 0 0 16px 2px #22c55e99, 0 0 0 2px #22c55e99;
+}
+/* 3x3 grid for owned tiles in My Lands */
+.my-3x3-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 2px;
+	margin-top: 6px;
+}
+.my-3x3-cell {
+	background: #1e293b;
+	border-radius: 3px;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 18px;
+	min-width: 18px;
+	font-size: 16px;
+}
+.tile-icon {
+	font-size: 16px;
+}
+/* My Lands 3x3 grid styles */
+.my-land-district {
+	margin-bottom: 24px;
+	background: #101828;
+	border-radius: 10px;
+	padding: 12px;
+	border: 1px solid #1e293b;
+}
+.district-title {
+	font-size: 18px;
+	font-weight: 700;
+	color: #fbbf24;
+	margin-bottom: 10px;
+}
+
+.my-land-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: 3px;
+	padding: 3px;
+	border-radius: 10px;
+	/* background removed */
+	/* border removed */
+	position: relative;
+	margin-bottom: 8px;
+}
+.my-land-tile {
+	position: relative;
+	aspect-ratio: 1;
+	border: 1px solid #334155;
+	border-radius: 6px;
+	background: #0b1220;
+	cursor: pointer;
+	overflow: hidden;
+	z-index: 0;
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	justify-content: center;
+	min-width: 0;
+	min-height: 0;
+}
+.my-land-tile .num {
+	font-size: 10px;
+	color: #94a3b8;
+	font-weight: 700;
+	position: absolute;
+	top: 2px;
+	right: 2px;
+	background: rgba(0,0,0,0.3);
+	padding: 0 2px;
+	border-radius: 2px;
+}
+.my-land-tile .meta {
+	font-size: 9px;
+	color: #38bdf8;
+	position: absolute;
+	bottom: 2px;
+	left: 2px;
+	background: rgba(0,0,0,0.3);
+	padding: 0 2px;
+	border-radius: 2px;
+}
+.my-land-tile .tile-icon {
+	font-size: 14px;
+	position: absolute;
+	top: 8px;
+	left: 50%;
+	transform: translateX(-50%);
+}
+.my-land-tile .actions {
+	display: none;
+}
+.my-land-tile:hover .actions {
+	display: flex;
+	gap: 2px;
+	position: absolute;
+	bottom: 2px;
+	right: 2px;
+}
+.my-land-tile .btn-sell, .my-land-tile .btn-x {
+	font-size: 9px;
+	padding: 0 4px;
+	border-radius: 2px;
+	border: none;
+	cursor: pointer;
+}
+.my-land-tile .btn-sell {
+	background: #fbbf24;
+	color: #0b1220;
+}
+.my-land-tile .btn-x {
+	background: #ef4444;
+	color: #fff;
+}
+@import url('../epic-sidebar.css');
+:root{--ink:#0b1320;--ink-accent:#fbbf24}
+body{margin:0;background:#0f172a;color:#e2e8f0;font-family:'Inter',sans-serif}
+.header{font-size:24px;color:#fbbf24;margin:0}
+.panel{background:#101828;border:1px solid #1e293b;padding:8px 10px;border-radius:10px;min-height:unset;box-sizing:border-box;}
+.manage-header{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.panels-row{display:grid;grid-template-columns:0.67fr 0.67fr 1fr;gap:12px;align-items:start;}
+/* Ensure move and manage panels have equal height and correct horizontal size */
+.panel.move-controls, .panel.manage-controls {
+							height: 100%;
+							display: flex;
+							flex-direction: column;
+							justify-content: flex-start;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+@media(max-width:1100px){.panels-row{grid-template-columns:1fr}}
+.panel.hero{display:flex;flex-direction:column;gap:12px}
+.district-banner{display:flex;align-items:center;gap:12px;padding:8px 10px;border:1px solid #1f2937;border-radius:10px;background:linear-gradient(180deg,rgba(2,6,23,0.6),rgba(2,6,23,0.2))}
+.district-banner .crest{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;background:#0b1220;border:1px solid #1f2937;color:#fbbf24;font-size:22px;box-shadow:inset 0 0 12px rgba(251,191,36,0.15)}
+.district-banner .titles{display:flex;flex-direction:column;line-height:1}
+.district-banner .eyebrow{font-size:11px;letter-spacing:.08em;color:#94a3b8;text-transform:uppercase}
+.district-banner .district-name{font-family:'Cinzel',serif;font-size:22px;color:#e2e8f0;letter-spacing:.02em;text-shadow:0 2px 12px rgba(0,0,0,0.4)}
+.panel-2col{display:grid;grid-template-columns:49% 51%;gap:12px}
+.panel-2col .col{background:transparent}
+@media(max-width:1000px){.panel-2col{grid-template-columns:1fr}}
+.controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.controls-grid{display:grid;grid-template-columns:1fr;gap:8px}
+.section-title{display:flex;align-items:center;gap:8px;font-weight:800;color:#fbbf24;font-size:14px}
+.section-title .spacer{flex:1}
+.input{background:#1e293b;border:1px solid #334155;color:#f1f5f9;padding:6px 8px;border-radius:6px}
+.input-lg{padding:8px 10px;font-size:14px;border-radius:8px}
+.btn{background:#fbbf24;color:#000;padding:6px 10px;border:none;border-radius:6px;cursor:pointer;font-weight:700}
+.btn-primary{ background:#fbbf24; color:#111827; border:none; border-radius:8px; padding:8px 12px; font-weight:800; cursor:pointer }
+.btn-secondary{ background:#0b1220; color:#e2e8f0; border:1px solid #334155; border-radius:8px; padding:8px 12px; cursor:pointer }
+.btn-row{display:flex;flex-wrap:nowrap;gap:8px;align-items:center;overflow-x:auto}
+.btn-row .btn{white-space:nowrap}
+.btn-lg{padding:8px 12px;font-size:14px;border-radius:8px}
+.btn.secondary{background:#1e293b;color:#e2e8f0;border:1px solid #334155}
+.small{font-size:12px;color:#94a3b8}
+.mode-toggle{display:inline-flex;gap:6px;margin-right:10px}
+.mode-btn{background:#1e293b;color:#e2e8f0;border:1px solid #334155;padding:6px 10px;border-radius:999px;cursor:pointer;font-weight:700}
+.mode-btn.active{background:#38bdf8;color:#0b1320;border-color:#1f334d;box-shadow:0 0 0 2px rgba(56,189,248,0.2)}
+/* Manage panel tools */
+.panel-tools{display:flex;justify-content:flex-end;margin-bottom:6px}
+/* Inline price */
+.price-inline{display:inline-flex;align-items:center;gap:6px;margin-top:-2px}
+.price-ico{color:#38bdf8;display:inline-flex;align-items:center;font-size:18px}
+.price-input{width:110px}
+/* Form fields */
+.field-row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.field{display:flex;flex-direction:column;gap:6px;min-width:200px}
+.field .label{font-size:12px;color:#94a3b8;font-weight:700}
+.land-grid{display:grid;grid-template-columns:repeat(11,1fr);gap:3px;padding:3px;border-radius:10px;background:linear-gradient(180deg,#5a4a2a,#4b3c21);border:1px solid #3b2f1a;position:relative}
+.land-grid .land-tile{position:relative;aspect-ratio:1;border:1px solid #334155;border-radius:6px;background:#0b1220;cursor:pointer;overflow:hidden;z-index:0}
+.land-grid .land-tile.for-sale {
+	outline: 3px solid #22c55e;
+	background: linear-gradient(135deg, #22c55e 40%, #bbf7d0 100%);
+	box-shadow: 0 0 12px 2px #22c55e55;
+}
+.land-grid .land-tile.block-sel {
+	outline: 4px solid var(--sel-color, #38bdf8);
+	box-shadow:
+		0 0 24px 6px #38bdf8cc,
+		0 0 0 4px #38bdf8aa,
+		0 0 32px 8px #60a5fa88,
+		0 0 60px 12px #38bdf822;
+	background: linear-gradient(135deg, #38bdf8 30%, #60a5fa 100%);
+	transition: box-shadow 0.2s, outline 0.2s, background 0.2s;
+	z-index: 2;
+}
+/* Marketplace tiles no longer highlighted individually; outline surrounds the whole cluster */
+.land-grid .land-tile.marketplace{outline:none;background:#0b1220}
+/* Overlay outline for the 3x3 marketplace cluster */
+.marketplace-outline{position:absolute;border:3px solid #fbbf24;border-radius:12px;pointer-events:none;box-shadow:0 0 0 3px rgba(251,191,36,0.18), 0 10px 25px rgba(0,0,0,0.35);box-sizing:border-box}
+.marketplace-outline.selected{box-shadow:0 0 0 3px rgba(251,191,36,0.3), 0 0 20px rgba(251,191,36,0.35)}
+.land-grid .land-tile.sold{
+	outline: 3px solid #ef4444;
+	background:rgba(239,68,68,0.18);
+	border-color:#ef4444;
+	box-shadow:0 0 16px 2px #ef4444cc,0 0 0 2px #ef4444cc;
+}
+.land-grid .land-tile .sign{position:absolute;top:6px;left:6px;display:flex;align-items:center;gap:4px;background:#5b3a1d;color:#fff3c4;border:2px solid #3f2a14;border-radius:6px;padding:1px 5px;box-shadow:0 2px 0 0 #3f2a14;font-weight:700;font-size:11px;line-height:1.1}
+.land-grid .land-tile .sign.market{background:#113049;border-color:#1f334d;color:#dbeafe}
+.land-grid .land-tile .price{position:absolute;bottom:3px;right:3px;background:#0b1220;color:#38bdf8;border:1px solid #1f334d;border-radius:999px;padding:2px 8px;font-size:10px;line-height:1.1;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;box-shadow:0 6px 12px rgba(0,0,0,0.35)}
+.land-grid .land-tile .price .gem{margin-right:2px}
+.land-grid .land-tile .price.bundle{
+	font-weight:800;
+	background:#0b1220;
+	color:#38bdf8;
+	border-color:#1f334d;
+	left:50%;
+	right:auto;
+	bottom:3px;
+	transform:translateX(-50%);
+	display:inline-flex;
+	align-items:center;
+	gap:4px;
+	white-space:nowrap;
+	font-size:9px;
+	padding:1px 6px;
+}
+.land-grid .land-tile .price.bundle .gem{margin-right:4px}
+.land-grid .land-tile .price.bundle .bundle-note{font-weight:700;opacity:.8;color:#94a3b8;margin-left:6px}
+.land-grid .land-tile .num{position:absolute;top:4px;right:4px;font-size:10px;color:#94a3b8;background:rgba(0,0,0,0.3);padding:0 4px;border-radius:4px;border:1px solid rgba(255,255,255,0.1)}
+.land-grid .land-tile .tile-icon.pig{position:absolute;top:6px;left:50%;transform:translateX(-50%);font-size:14px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.5));z-index:2}
+.micro-grid{position:absolute;inset:4px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr;gap:2px;background:#0b1220;border:1px solid #1f2937;border-radius:4px;pointer-events:none;z-index:0}
+.micro-grid .micro-cell{
+	background:#0f172a;
+	min-width:0;
+	min-height:0;
+	aspect-ratio:3/1;
+	border:1px solid #1e293b;
+	border-radius:6px;
+	display:flex;
+	align-items:center;
+	justify-content:center;
+	font-size:1.2em;
+	height: 100%;
+	width: 100%;
+	margin: 0;
+}
+.micro-grid .micro-cell.pig{display:flex;align-items:center;justify-content:center;font-size:12px;line-height:1}
+
+/* Ensure overlays sit above the micro grid */
+.land-grid .land-tile .sign{z-index:2}
+.land-grid .land-tile .price{z-index:2}
+.land-grid .land-tile .num{z-index:2}
+.list .item{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid #1e293b;background:#0f172a;border-radius:8px}
+.responsive-fit{grid-template-columns:repeat(6,56px)}
+
+/* Travel info and pawn */
+.travel-info{color:#cbd5e1}
+.land-grid .land-tile .pawn{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 30% 30%, #34d399, #065f46);border:2px solid #064e3b;box-shadow:0 0 8px rgba(52,211,153,0.5);z-index:2}
+.land-grid .land-tile .pawn::after{content:"";position:absolute;top:100%;left:50%;transform:translateX(-50%);width:10px;height:5px;background:rgba(0,0,0,0.4);filter:blur(2px);border-radius:50%}
+
+/* Travel target clickable area (does not toggle selection) */
+.land-grid .land-tile .travel-target{position:absolute;inset:auto;top:50%;left:50%;transform:translate(-50%,-50%);width:26px;height:26px;border-radius:50%;border:2px solid #1f334d;background:rgba(30,58,138,0.35);display:flex;align-items:center;justify-content:center;color:#38bdf8;cursor:pointer;z-index:3;box-shadow:0 2px 10px rgba(0,0,0,0.5)}
+.land-grid .land-tile .travel-target:hover{background:rgba(56,189,248,0.25);border-color:#38bdf8;box-shadow:0 0 0 2px rgba(56,189,248,0.2), 0 6px 18px rgba(0,0,0,0.55)}
+.land-grid .land-tile .travel-target i{font-size:16px;line-height:1}
+
+/* Mode-based visibility */
+body.mode-manage .land-grid .land-tile .travel-target{display:none}
+/* Hide travel target on the tile that currently holds the pawn */
+.land-grid .land-tile.has-pawn .travel-target{display:none}
+body.mode-travel .manage-controls{opacity:.5;pointer-events:none;filter:grayscale(0.2)}
+/* Keep the mode switch button clickable in travel mode */
+body.mode-travel .manage-controls #modeManageBtn{pointer-events:auto;opacity:1;filter:none}
+
+/* Visual path highlights */
+.land-grid .land-tile.travel-path{box-shadow:inset 0 0 0 2px rgba(56,189,248,0.45), 0 0 12px rgba(56,189,248,0.25)}
+.land-grid .land-tile.travel-dest{outline:2px solid #38bdf8;animation:pulseDest 1.6s ease-in-out infinite}
+@keyframes pulseDest{0%{outline-color:#38bdf8;box-shadow:0 0 0 0 rgba(56,189,248,0.35)}70%{box-shadow:0 0 0 10px rgba(56,189,248,0)}100%{outline-color:#1f334d;box-shadow:0 0 0 0 rgba(56,189,248,0)}}
+.land-grid .land-tile .eta-badge{position:absolute;top:6px;left:50%;transform:translateX(-50%);background:#0b1220;color:#e2e8f0;border:1px solid #1f334d;border-radius:999px;padding:2px 8px;font-size:10px;display:flex;align-items:center;gap:6px;z-index:3;box-shadow:0 6px 16px rgba(0,0,0,0.5)}
+.land-grid .land-tile .eta-badge .ico{color:#38bdf8}
+.land-grid .land-tile .eta-badge .sep{opacity:.6}
+
+/* Travel HUD card */
+.travel-hud{display:flex;flex-direction:column;gap:8px}
+.travel-hud .hud-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.travel-hud.transit{gap:6px}
+.travel-hud.transit .hud-row.head{justify-content:space-between;background:#0b1220;border:1px solid #1f334d;border-radius:8px;padding:6px 8px}
+.travel-hud.transit .hud-row.head .ico{color:#38bdf8}
+.travel-hud.transit .hud-row.head .lbl{font-weight:800;color:#e2e8f0}
+.travel-hud.transit .hud-row.head .time{font-weight:800;color:#93c5fd}
+.travel-hud .chip{display:inline-flex;align-items:center;gap:6px;padding:3px 8px;border-radius:999px;background:#0f172a;border:1px solid #1f334d;color:#e2e8f0;font-weight:600;font-size:12px}
+.travel-hud .chip .ico{color:#38bdf8}
+.travel-hud .arrow{color:#94a3b8}
+.travel-hud .eta-bar{height:6px;border-radius:999px;background:#0b1220;border:1px solid #1f334d;overflow:hidden}
+.travel-hud .eta-bar .fill{height:100%;background:linear-gradient(90deg,#38bdf8,#22c55e);box-shadow:0 0 10px rgba(56,189,248,0.5)}
+
+/* Lock interactions while in transit */
+body.is-transit .land-grid{pointer-events:none; filter: saturate(0.9) brightness(0.95)}
+body.is-transit #confirmMoveBtn{opacity:0.6; pointer-events:none}
+
+/* Controls footnote */
+.controls-footnote{margin-top:6px;font-size:11px;color:#94a3b8;display:flex;gap:16px}
+
+/* Endurance bar */
+.endurance-card{margin-top:8px}
+.endurance-bar{position:relative;height:18px;border-radius:999px;background:#0b1220;border:1px solid #1f334d;overflow:hidden}
+.endurance-fill{position:absolute;left:0;top:0;bottom:0;background:linear-gradient(90deg,#16a34a,#22c55e);box-shadow:0 0 10px rgba(34,197,94,0.4)}
+.endurance-text{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:#e2ffe6;text-shadow:0 1px 2px rgba(0,0,0,0.85)}
+/* Endurance per-tile requirements row */
+.endurance-reqs{display:flex;gap:8px;flex-wrap:wrap;margin-top:6px}
+.endurance-reqs .chip{display:inline-flex;align-items:center;gap:6px;padding:2px 8px;border-radius:999px;background:#0f172a;border:1px solid #1f334d;color:#e2e8f0;font-weight:700;font-size:11px}
+.endurance-reqs .chip .ico{color:#38bdf8}
+
+/* Inventory */
+.inventory-panel .section-title .stat-chip{background:#0f172a;border:1px solid #1f334d;border-radius:8px;padding:2px 8px;font-size:11px;color:#e2ffe6}
+.inventory-grid{display:grid;grid-template-columns:repeat(4,32px);gap:4px;margin-top:8px;justify-content:start}
+.inventory-item{position:relative;aspect-ratio:1/1;border:1px solid #334155;border-radius:6px;background:#0b1220;display:flex;align-items:center;justify-content:center;cursor:pointer;width:32px}
+.inventory-item .egg{font-size:14px;filter:drop-shadow(0 1px 1px rgba(0,0,0,0.5))}
+.inventory-item .qty{position:absolute;bottom:2px;right:4px;font-size:9px;background:#0b1220;border:1px solid #1f334d;border-radius:999px;padding:0 4px;color:#e2e8f0}
+
+/* Modal overlay for Confirm Move */
+.overlay-backdrop{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(0,0,0,0.6);z-index:1000}
+.overlay{width:min(520px,96vw);max-height:86vh;overflow:auto;background:#0d1425;border:1px solid #1f2937;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.65)}
+.overlay.game-modal{width:min(420px,92vw); background:linear-gradient(180deg,#122033,#0e1828); border:1px solid #2c3e57; box-shadow:inset 0 1px 1px rgba(255,255,255,0.06), 0 14px 36px rgba(0,0,0,0.55), 0 0 0 1px rgba(56,189,248,0.08)}
+.overlay.game-modal.aoe-modal{width:min(460px,94vw); background:linear-gradient(180deg,#f6e6bd,#dbc38c); border:2px solid #8b6a2b; box-shadow:0 22px 60px rgba(0,0,0,0.55), inset 0 0 0 1px rgba(255,255,255,0.35); border-radius:14px; overflow:hidden}
+.overlay.game-modal.aoe-modal .overlay-header{background:linear-gradient(180deg,#1f3b82,#102a62); border-bottom:2px solid #0f1f48; padding:12px 16px; position:relative}
+.overlay.game-modal.aoe-modal .overlay-header h3{font-family:'Cinzel',serif; letter-spacing:.04em; color:#f5f2e6; text-shadow:0 2px 0 #0c1a3c, 0 0 26px rgba(255,255,255,0.25)}
+.overlay.game-modal.aoe-modal .overlay-header h3 i{color:#d4af37; filter:drop-shadow(0 1px 0 #0c1a3c)}
+.overlay.game-modal.aoe-modal .overlay-close{border:1px solid rgba(255,255,255,0.25); color:#f1f5f9; background:rgba(255,255,255,0.08)}
+.overlay.game-modal.aoe-modal .overlay-body{background:repeating-linear-gradient(45deg, rgba(255,255,255,0.08), rgba(255,255,255,0.08) 8px, rgba(0,0,0,0.02) 8px, rgba(0,0,0,0.02) 16px), linear-gradient(180deg, rgba(255,255,255,0.5), rgba(255,255,255,0.15)); padding:14px}
+.overlay.game-modal.aoe-modal .overlay-footer{background:linear-gradient(180deg, rgba(255,255,255,0.25), rgba(0,0,0,0.05)); border-top:2px solid rgba(0,0,0,0.15)}
+
+/* AoE bevelled gold button style */
+.aoe-btn{position:relative; display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 16px; border-radius:10px; font-family:'Cinzel',serif; font-weight:800; letter-spacing:.03em; cursor:pointer; color:#1b1210; background:linear-gradient(180deg,#f9e27b,#d4a81f); border:2px solid #8b6a2b; box-shadow:inset 0 1px 0 rgba(255,255,255,0.7), 0 6px 0 #5e4517, 0 8px 16px rgba(0,0,0,0.35)}
+.aoe-btn:hover{filter:saturate(1.05); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), 0 7px 0 #5e4517, 0 10px 18px rgba(0,0,0,0.4)}
+.aoe-btn:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 0 #5e4517, 0 6px 12px rgba(0,0,0,0.35)}
+.aoe-btn.secondary{background:linear-gradient(180deg,#f3e8c8,#d6c39a); color:#1b1410; border-color:#8b6a2b}
+
+/* Apply AoE look to the move summary tiles */
+.overlay.game-modal.aoe-modal .move-summary .stat{background:linear-gradient(180deg,#f3e8c8,#e2d2a8); border:2px solid #b08b3c; box-shadow:inset 0 1px 0 rgba(255,255,255,0.6); color:#1b1410}
+.overlay.game-modal.aoe-modal .move-summary .stat .ico{background:linear-gradient(180deg,#22438e,#112a63); border:1px solid #0f1f48; color:#f5f2e6}
+.overlay.game-modal.aoe-modal .move-summary .stat .k{color:#5b4a2d; font-family:'Cinzel',serif; letter-spacing:.05em}
+.overlay.game-modal.aoe-modal .move-summary .stat .v{color:#1b1410; font-family:'Cinzel',serif}
+
+/* Footer buttons adopt AoE style when inside AoE modal */
+/* Reset native button styles minimally for inside AoE modal and then apply AoE look below */
+.overlay.game-modal.aoe-modal .overlay-footer .btn-primary,
+.overlay.game-modal.aoe-modal .overlay-footer .btn-secondary{appearance:none; -webkit-appearance:none; background:none; border:none; padding:0;}
+
+/* Use class chaining to style existing buttons without changing HTML too much */
+.overlay.game-modal.aoe-modal .overlay-footer .btn-primary{position:relative; padding:10px 16px; border-radius:10px; font-family:'Cinzel',serif; font-weight:800; letter-spacing:.03em; cursor:pointer; color:#1b1210; background:linear-gradient(180deg,#f9e27b,#d4a81f); border:2px solid #8b6a2b; box-shadow:inset 0 1px 0 rgba(255,255,255,0.7), 0 6px 0 #5e4517, 0 8px 16px rgba(0,0,0,0.35)}
+.overlay.game-modal.aoe-modal .overlay-footer .btn-primary:hover{filter:saturate(1.05); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.75), 0 7px 0 #5e4517, 0 10px 18px rgba(0,0,0,0.4)}
+.overlay.game-modal.aoe-modal .overlay-footer .btn-primary:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 4px 0 #5e4517, 0 6px 12px rgba(0,0,0,0.35)}
+.overlay.game-modal.aoe-modal .overlay-footer .btn-secondary{position:relative; padding:10px 16px; border-radius:10px; font-family:'Cinzel',serif; font-weight:800; letter-spacing:.03em; cursor:pointer; color:#1b1410; background:linear-gradient(180deg,#f3e8c8,#d6c39a); border:2px solid #8b6a2b; box-shadow:inset 0 1px 0 rgba(255,255,255,0.6), 0 6px 0 #5e4517, 0 8px 16px rgba(0,0,0,0.25)}
+.overlay.game-modal.aoe-modal .overlay-footer .btn-secondary:hover{filter:saturate(1.03); transform:translateY(-1px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.65), 0 7px 0 #5e4517, 0 10px 18px rgba(0,0,0,0.3)}
+.overlay.game-modal.aoe-modal .overlay-footer .btn-secondary:active{transform:translateY(1px); box-shadow:inset 0 1px 0 rgba(255,255,255,0.55), 0 4px 0 #5e4517, 0 6px 12px rgba(0,0,0,0.25)}
+.overlay-header{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #1f2937}
+.overlay.game-modal .overlay-header{border-bottom-color:#2c3e57}
+.overlay-header h3{margin:0;color:#e2e8f0}
+.overlay-close{background:transparent;color:#94a3b8;border:1px solid #334155;border-radius:8px;padding:4px 8px;cursor:pointer}
+.overlay-body{display:grid;gap:14px;padding:14px}
+.overlay.game-modal .overlay-body{padding:12px}
+.overlay-footer{display:flex;justify-content:flex-end;gap:8px;padding:12px 14px;border-top:1px solid #1f2937}
+.overlay.game-modal .overlay-footer{border-top-color:#2c3e57}
+
+/* Game-like move summary */
+.move-summary{display:flex;flex-direction:column;gap:10px}
+.move-summary .stat{display:flex;align-items:center;gap:10px;background:linear-gradient(180deg,#0f1c2e,#0d1726);border:1px solid #2a3a52;border-radius:10px;padding:8px}
+.move-summary .stat .ico{width:32px;height:32px;display:flex;align-items:center;justify-content:center;border-radius:8px;background:#131e30;border:1px solid #345070;color:#e2e8f0;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.05)}
+.move-summary .stat .meta{display:flex;flex-direction:column;gap:2px}
+.move-summary .stat .k{font-size:11px;color:#a5b4c2;text-transform:uppercase;letter-spacing:.06em}
+.move-summary .stat .v{font-size:15px;font-weight:800;color:#f1f5f9}

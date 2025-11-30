@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Marketplace - Wall Street</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="epic-sidebar.css" />
+<link rel="stylesheet" href="sidebar-parchment.css" />
+<link rel="stylesheet" href="topbar-leaderboard.css" />
+<script src="topbar-leaderboard.js" defer></script>
+<script src="sidebar-shared.js" defer></script>
+<script src="sidebar-theme-toggle.js" defer></script>
+<script src="sidebar-mode.js" defer></script>
+<script src="marketplace-wallstreet.js" defer></script>
+<style>
+body{margin:0;background:#0f172a;color:#e2e8f0;font-family:'Inter',sans-serif;}
+.content{display:flex;min-height:0;}
+.main{flex:1;padding:20px;overflow-y:auto;}
+.h1{margin:0;font-size:20px;font-weight:700;}
+.section-title{margin:0 0 12px;font-size:16px;font-weight:700;letter-spacing:.5px;display:flex;gap:10px;align-items:center;}
+.ws-grid{display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start;}
+@media(max-width:1100px){.ws-grid{grid-template-columns:1fr;}}
+.token-table-wrap{background:#101828;border:1px solid #1e293b;padding:14px 16px 18px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,0.35);} 
+.token-table-wrap h2{margin:0 0 10px;font-size:15px;font-weight:700;letter-spacing:.5px;color:#fbbf24;display:flex;align-items:center;gap:8px;}
+.token-table{width:100%;border-collapse:collapse;font-size:12px;}
+.token-table th,.token-table td{padding:6px 8px;text-align:right;}
+.token-table th{text-align:right;font-weight:600;font-size:11px;letter-spacing:.5px;text-transform:uppercase;color:#94a3b8;}
+.token-table td.name{text-align:left;font-weight:600;}
+.token-table td.name .tok-cell{display:flex;align-items:center;gap:8px;}
+.tok-ico{width:22px;height:22px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:14px;background:#1e293b;box-shadow:0 0 0 1px #334155,0 2px 4px rgba(0,0,0,0.4);}
+.tok-ico img{max-width:18px;max-height:18px;display:block;}
+.token-table tbody tr{background:rgba(255,255,255,0.02);} 
+.token-table tbody tr:nth-child(even){background:rgba(255,255,255,0.05);} 
+.token-table tbody tr:hover{background:rgba(251,191,36,0.07);} 
+.price-cell{font-weight:600;}
+.change-up{color:#16a34a;font-weight:600;}
+.change-down{color:#dc2626;font-weight:600;}
+.spark{display:inline-block;width:50px;height:16px;vertical-align:middle;}
+.spark canvas{width:50px;height:16px;display:block;filter:drop-shadow(0 0 3px rgba(0,0,0,0.6));}
+.trade-panel{background:#101828;border:1px solid #1e293b;padding:16px 16px 18px;border-radius:14px;box-shadow:0 4px 18px rgba(0,0,0,0.35);position:relative;}
+.trade-panel h2{margin:0 0 12px;font-size:15px;font-weight:700;color:#38bdf8;display:flex;gap:8px;align-items:center;}
+.form-row{display:flex;flex-direction:column;margin-bottom:10px;}
+.form-row label{font-size:11px;font-weight:600;letter-spacing:.5px;margin-bottom:4px;color:#94a3b8;text-transform:uppercase;}
+.form-row input, .form-row select{background:#1e293b;border:1px solid #334155;color:#f1f5f9;padding:6px 8px;border-radius:6px;font-size:13px;}
+.trade-actions{display:flex;gap:8px;margin-top:8px;}
+.trade-actions button{flex:1;padding:8px 10px;font-weight:700;border:none;border-radius:6px;cursor:pointer;font-size:13px;letter-spacing:.5px;display:flex;align-items:center;justify-content:center;gap:6px;}
+#buyBtn{background:#16a34a;color:#fff;}
+#sellBtn{background:#dc2626;color:#fff;}
+#swapBtn{background:#6366f1;color:#fff;}
+.balance-box{margin-top:14px;padding:10px 12px;border:1px solid #334155;background:#0f172a;border-radius:10px;font-size:12px;display:flex;flex-direction:column;gap:4px;}
+.balance-box .line{display:flex;justify-content:space-between;}
+.arrow{font-size:14px;}
+.tiny{font-size:11px;color:#64748b;margin-top:4px;}
+.inline-badge{display:inline-flex;align-items:center;padding:2px 6px;border-radius:14px;font-size:10px;font-weight:700;letter-spacing:.5px;background:#1e293b;color:#f1f5f9;margin-left:6px;}
+.rate-box{margin-top:10px;font-size:12px;color:#94a3b8;}
+.status{margin-top:10px;font-size:12px;font-weight:600;}
+.status.ok{color:#16a34a;}
+.status.err{color:#dc2626;}
+.badge-green{color:#16a34a;}
+.badge-red{color:#dc2626;}
+footer{margin-top:36px;font-size:11px;color:#64748b;text-align:center;padding:20px 0;}
+</style>
+</head>
+<body class="has-fixed-topbar">
+  <!-- Topbar will be included here -->
+  <div id="topbar-leaderboard-container"></div>
+  <script>
+    fetch('topbar-leaderboard.html')
+      .then(res => res.text())
+      .then(html => {
+        document.getElementById('topbar-leaderboard-container').innerHTML = html;
+      });
+  </script>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main">
+      <h1 class="h1" style="margin-top:0;display:flex;align-items:center;gap:10px;">Realm Token Exchange <span class="inline-badge">Alpha</span></h1>
+      <div class="ws-grid">
+        <div class="token-table-wrap">
+          <h2><i class='bx bx-line-chart'></i> Live Market Board</h2>
+          <table class="token-table" id="tokenTable">
+            <!-- Static header row removed, only dynamic header from JS remains -->
+            <tbody id="tokenTbody"></tbody>
+          </table>
+          <!-- Extra Slots Section -->
+          <div id="extraSlotsSection" style="margin-top:24px;"></div>
+        </div>
+        <div class="trade-panel">
+          <h2><i class='bx bx-transfer'></i> Trade Desk</h2>
+          <div class="form-row">
+            <label for="actionSelect">Action</label>
+            <select id="actionSelect">
+              <option value="buy">Buy (RT -> Token)</option>
+              <option value="sell">Sell (Token -> RT)</option>
+              <option value="swap">Swap (Token -> Token)</option>
+            </select>
+          </div>
+          <div class="form-row" id="fromTokenRow">
+            <label for="fromToken">From Token</label>
+            <select id="fromToken"></select>
+          </div>
+          <div class="form-row" id="toTokenRow">
+            <label for="toToken">To Token</label>
+            <select id="toToken"></select>
+          </div>
+          <div class="form-row">
+            <label for="amountInput">Amount</label>
+            <input type="number" id="amountInput" placeholder="Amount" min="0" step="0.0001" />
+          </div>
+          <div class="trade-actions">
+            <button id="buyBtn"><i class='bx bx-cart-add'></i> Buy</button>
+            <button id="sellBtn"><i class='bx bx-cart-download'></i> Sell</button>
+            <button id="swapBtn"><i class='bx bx-shuffle'></i> Swap</button>
+          </div>
+          <div class="rate-box" id="rateBox">Select action & amount.</div>
+          <div class="status" id="tradeStatus"></div>
+          <!-- Extra Slot Button for Token Exchange -->
+          <div style="margin-top:32px;display:flex;flex-direction:column;align-items:center;">
+            <button id="buySlotBtn" class="albion-btn" style="width:100%;margin-bottom:8px;">
+              <i class='bx bx-plus-circle'></i> Buy Extra Slot (Unlock)
+            </button>
+</style>
+<style>
+  /* Albion Online MMORPG style button */
+  .albion-btn {
+    background: linear-gradient(180deg, #ffe29e 0%, #fbbf24 60%, #b8860b 100%);
+    color: #4b3200;
+    border: 2.5px solid #b8860b;
+    border-radius: 10px;
+    font-family: 'Cinzel', serif;
+    font-size: 1.08em;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    box-shadow: 0 2px 8px rgba(251,191,36,0.18), 0 1.5px 0 #fff8 inset;
+    padding: 12px 22px;
+    text-shadow: 0 1px 0 #fff8, 0 2px 4px #b8860b44;
+    transition: all 0.18s cubic-bezier(.4,0,.2,1);
+    outline: none;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .albion-btn:hover, .albion-btn:focus {
+    background: linear-gradient(180deg, #fff3c4 0%, #fbbf24 70%, #b8860b 100%);
+    color: #a16207;
+    box-shadow: 0 4px 16px rgba(251,191,36,0.28), 0 2px 0 #fff inset;
+    border-color: #a16207;
+    transform: translateY(-2px) scale(1.03);
+  }
+</style>
+          </div>
+        </div>
+      </div>
+
+    <script>
+    // Track purchased extra slots
+    let extraSlots = 0;
+  const TOKENS = ['WOOD','GLD','STONE','PORK','OIL','WHT','EGG','BEEF','FISH','APPLE','POTATO','CORN','SALT','MILK','GRAPES','CARROT','CHICKEN','CHOC','BEANS','RICE','SILVER','COPPER','POULTRY','BTC'];
+  window.listedTokens = ['WOOD','GLD','STONE','PORK','OIL','WHT','EGG','BEEF','FISH','APPLE','POTATO','CORN','SALT','MILK','GRAPES','CARROT','CHICKEN','CHOC','BEANS','RICE','SILVER','COPPER','POULTRY','BTC'];
+    function offerBuySlot() {
+      showGameModal({
+        title: 'Buy Extra Slot',
+        message: `Unlock an extra trading slot for <span style='color:#fbbf24'>5000 RT</span>?<br><br>Allows you to list more tokens for sale in the exchange.`,
+        confirmText: 'Buy Slot',
+        cancelText: 'Cancel',
+        onConfirm: () => {
+          handleBuySlot();
+        }
+      });
+    }
+      function offerBuySlot() {
+        showGameModal({
+          title: 'Buy Extra Slot',
+          message: `Enter a token name to add as an extra slot:<br><input id='newTokenName' style='margin-top:12px;padding:8px 12px;border-radius:6px;border:1px solid #b8860b;font-size:1.1rem;width:70%;text-align:center;'>`,
+          confirmText: 'Add Token',
+          cancelText: 'Cancel',
+          onConfirm: () => {
+            const input = document.getElementById('newTokenName');
+            let token = input && input.value ? input.value.trim().toUpperCase() : '';
+            if (!token) {
+              showMarketplaceNotification('Please enter a token name.', 'error');
+              input && input.focus();
+              return false;
+            }
+            if (window.listedTokens.includes(token)) {
+              showMarketplaceNotification(token + ' is already listed!', 'error');
+              input && input.focus();
+              return false;
+            }
+            window.listedTokens = window.listedTokens.concat([token]); // add to end
+            if (window.renderTable) window.renderTable();
+            const price = Math.floor(Math.random()*9000)+1000;
+            showMarketplaceNotification(token + ' added to the Live Market Board at ' + price + 'g!', 'success');
+            // Return true to indicate success (modal will close)
+            return true;
+          }
+        });
+        // Add Enter key support for the input
+        setTimeout(() => {
+          const input = document.getElementById('newTokenName');
+          if (input) {
+            input.focus();
+            input.addEventListener('keydown', function(e) {
+              if (e.key === 'Enter') {
+                e.preventDefault();
+                const confirmBtn = document.getElementById('game-modal-confirm');
+                if (confirmBtn) confirmBtn.click();
+              }
+            });
+          }
+        }, 50);
+      }
+    function renderExtraSlots() {
+      const section = document.getElementById('extraSlotsSection');
+      if (!section) return;
+      if (extraSlots === 0) { section.innerHTML = ''; return; }
+      section.innerHTML = `<h3 style='color:#fbbf24;font-size:15px;margin-bottom:10px;'><i class='bx bx-plus-circle'></i> Your Extra Token Slots</h3>` +
+        Array.from({length: extraSlots}).map((_,i) => `
+          <div style='background:#101828;border:1px solid #334155;padding:12px 16px;border-radius:10px;margin-bottom:10px;display:flex;align-items:center;gap:12px;'>
+            <span style='font-weight:600;color:#38bdf8;'>Slot ${i+1}:</span>
+            <select class='extra-slot-select' data-slot='${i}' style='padding:6px 10px;border-radius:6px;background:#1e293b;color:#fbbf24;font-weight:600;border:1px solid #334155;'>
+              <option value=''>Select Token</option>
+              ${TOKENS.map(t=>`<option value='${t}'>${t}</option>`).join('')}
+            </select>
+            <button class='extra-slot-list-btn' data-slot='${i}' style='margin-left:8px;padding:6px 12px;border-radius:6px;background:#16a34a;color:#fff;border:none;font-weight:600;cursor:pointer;'>List</button>
+          </div>
+        `).join('');
+      // Add event listeners for List buttons
+      setTimeout(() => {
+        document.querySelectorAll('.extra-slot-list-btn').forEach(btn => {
+          btn.onclick = function() {
+            const slotIdx = btn.getAttribute('data-slot');
+            const select = document.querySelector(`.extra-slot-select[data-slot='${slotIdx}']`);
+            const token = select.value;
+            if (!token) return showMarketplaceNotification('Select a token to list.', 'error');
+            if (window.listedTokens.includes(token)) return showMarketplaceNotification(token + ' is already listed!', 'error');
+            window.listedTokens.push(token);
+            showMarketplaceNotification(token + ' added to the Live Market Board!', 'success');
+            if (window.renderTable) window.renderTable();
+          };
+        });
+      }, 100);
+    }
+    // Call on page load to show any slots
+    document.addEventListener('DOMContentLoaded', function() {
+      renderExtraSlots();
+      var buySlotBtn = document.getElementById('buySlotBtn');
+      if (buySlotBtn) {
+        buySlotBtn.addEventListener('click', offerBuySlot);
+      }
+    });
+    // Simple modal and notification (replace with your own if needed)
+    function showGameModal({ title, message, confirmText = 'OK', cancelText = 'Cancel', onConfirm, onCancel, hideCancel = false }) {
+      const oldModal = document.getElementById('game-modal');
+      if (oldModal) oldModal.remove();
+      const modal = document.createElement('div');
+      modal.id = 'game-modal';
+      modal.innerHTML = `
+        <div style="position:fixed;top:0;left:0;width:100vw;height:100vh;background:rgba(20,20,30,0.85);z-index:2000;display:flex;align-items:center;justify-content:center;">
+          <div style="background:#222;border:4px solid #fbbf24;border-radius:18px;box-shadow:0 0 32px #000b;padding:32px 40px;min-width:320px;max-width:90vw;text-align:center;position:relative;">
+            <h2 style="font-family:'Cinzel',serif;font-size:2rem;color:#fbbf24;text-shadow:0 2px 8px #000b;margin-bottom:18px;">${title}</h2>
+            <div style="font-size:1.15rem;color:#fff;margin-bottom:28px;">${message}</div>
+            <div style="display:flex;gap:18px;justify-content:center;">
+              <button id="game-modal-confirm" style="background:#fbbf24;color:#222;font-weight:bold;font-size:1.1rem;padding:10px 28px;border-radius:8px;border:none;box-shadow:0 2px 8px #000b;cursor:pointer;">${confirmText}</button>
+              ${hideCancel ? '' : `<button id=\"game-modal-cancel\" style=\"background:#444;color:#fff;font-weight:bold;font-size:1.1rem;padding:10px 28px;border-radius:8px;border:none;box-shadow:0 2px 8px #000b;cursor:pointer;\">${cancelText}</button>`}
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.appendChild(modal);
+      document.getElementById('game-modal-confirm').onclick = () => {
+        // If onConfirm returns false, do not close modal
+        if (onConfirm) {
+          const result = onConfirm();
+          if (result === false) return;
+        }
+        modal.remove();
+      };
+      if (!hideCancel) {
+        document.getElementById('game-modal-cancel').onclick = () => {
+          modal.remove();
+          if (onCancel) onCancel();
+        };
+      }
+    }
+    function showMarketplaceNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 32px;
+        right: 32px;
+        padding: 16px 28px;
+        border-radius: 12px;
+        font-weight: 700;
+        z-index: 2100;
+        box-shadow: 0 6px 18px #000b;
+        color: #fff;
+        font-size: 1.15rem;
+        border: 2px solid #fbbf24;
+        background: ${type === 'success' ? '#10b981' : type === 'error' ? '#dc2626' : '#3b82f6'};
+      `;
+      notification.innerHTML = message;
+      document.body.appendChild(notification);
+      setTimeout(() => notification.remove(), 2600);
+    }
+    </script>
+    </div>
+  </div>
+</body>
+</html>

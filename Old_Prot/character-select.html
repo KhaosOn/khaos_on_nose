@@ -1,0 +1,55 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Character Selection</title>
+    <link rel="stylesheet" href="epic-sidebar.css">
+    <link rel="stylesheet" href="sidebar-parchment.css">
+    <link rel="stylesheet" href="topbar.css">
+    <script src="sidebar-shared.js" defer></script>
+    <script src="sidebar-theme-toggle.js" defer></script>
+    <script src="sidebar-mode.js" defer></script>
+    <style>
+        .character-menu {
+            max-width: 700px;
+            margin: 40px auto;
+            background: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            padding: 32px;
+        }
+        .character-list { display: flex; flex-wrap: wrap; gap: 24px; justify-content: center; }
+        .character-card { background: #e9e9e9; border-radius: 6px; padding: 18px 24px; width: 180px; text-align: center; cursor: pointer; transition: box-shadow 0.2s; }
+        .character-card.selected { box-shadow: 0 0 0 3px #0078d7; background: #d0eaff; }
+        .character-card:hover { box-shadow: 0 0 0 2px #0078d7; }
+        .select-btn { margin-top: 32px; padding: 12px 32px; font-size: 1.1em; background: #0078d7; color: #fff; border: none; border-radius: 5px; cursor: pointer; }
+        .topbar-btn.topbar-change-character { margin-right:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#fbbf24;color:#222;font-weight:600;border-radius:6px;text-decoration:none;font-size:13px; }
+    </style>
+</head>
+<body class="has-fixed-topbar">
+    <div class="topbar">
+        <div class="logo"><i class='bx bx-user'></i> Character Selection</div>
+        <div class="resources">
+            <a href="character-select.html" class="topbar-btn topbar-change-character" style="margin-right:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;background:#fbbf24;color:#222;font-weight:600;border-radius:6px;text-decoration:none;font-size:13px;">
+                <i class='bx bx-user'></i> Change Character
+            </a>
+            <!-- Refresh button should be placed immediately to the right of this if present -->
+        </div>
+    </div>
+    <div class="content">
+        <div class="sidebar"></div>
+        <div class="main">
+            <div class="character-menu">
+                <h2>Choose Your Character</h2>
+                <div class="character-list" id="characterList">
+                    <!-- Character cards will be injected here -->
+                </div>
+                <button class="select-btn" id="selectBtn" disabled>Confirm Selection</button>
+            </div>
+        </div>
+    </div>
+    <script src="character-select.js"></script>
+</body>
+</html>

@@ -1,0 +1,1422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Land Specifications</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+  <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css" rel="stylesheet" />
+  <link rel="stylesheet" href="./lands/lands.css" />
+  <link rel="stylesheet" href="./topbar.css" />
+  <link rel="stylesheet" href="./epic-sidebar.css" />
+  <link rel="stylesheet" href="./sidebar-parchment.css" />
+  <script src="./sidebar-shared.js" defer></script>
+  <script src="./sidebar-theme-toggle.js" defer></script>
+  <link rel="stylesheet" href="./inventory.css" />
+  <style>
+    /* Force panels to be flush, no gap, no forced width */
+  .panel-row {
+    .content {
+      display: block !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+    }
+    .main {
+      display: block !important;
+      width: auto !important;
+      min-width: 0 !important;
+      max-width: none !important;
+      padding: 0 !important;
+    }
+      display: inline-flex !important;
+      flex-direction: row !important;
+      align-items: flex-start !important;
+      justify-content: flex-start !important;
+      gap: 0 !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      width: fit-content !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      flex-wrap: nowrap !important;
+    }
+    #districtTileGrid, #inventoryPanel {
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+      width: auto !important;
+      max-width: none !important;
+      min-width: 0 !important;
+      flex: 0 0 auto !important;
+      display: block !important;
+    }
+    /* Custom: force inventory and land tile panels to be flush */
+    #districtTileGrid, #inventoryPanel {
+      display: inline-block !important;
+      vertical-align: top !important;
+      margin: 0 !important;
+      padding: 0 !important;
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .panel-row {
+      display: block !important;
+      white-space: nowrap !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      max-width: none !important;
+    }
+    body { background: #101828; color: #e2e8f0; font-family: Inter, sans-serif; }
+  .main { max-width: none; width: auto !important; margin: 40px 0 0 0; box-sizing: border-box; }
+    .panel { background: #101828; border-radius: 12px; padding: 18px 24px; box-shadow: 0 4px 18px rgba(0,0,0,.18); }
+    .header { font-size: 2em; color: #38bdf8; margin-bottom: 18px; }
+    .my-land-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      width: 325px;
+      height: 325px;
+      background: #0b1220;
+      border-radius: 14px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.25);
+      padding: 0;
+      color: #fbbf24;
+      text-decoration: none;
+      transition: background 0.2s;
+      position: relative;
+      overflow: hidden;
+      z-index: 0;
+      min-width: 0;
+      min-height: 0;
+    }
+    .tile-label {
+      font-size: 1.6em;
+      color: #38bdf8;
+      margin-bottom: 16px;
+      text-align: center;
+    }
+    .micro-grid {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-template-rows: 1fr;
+  gap: 4px;
+  z-index: 1;
+    }
+    .micro-cell {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3em;
+  background: #101828;
+  border-radius: 10px;
+  min-width: 0;
+  min-height: 0;
+  aspect-ratio: 1/1;
+  pointer-events: auto;
+    }
+    .micro-cell.empty-cell {
+      background: #334155;
+      color: #fbbf24;
+      font-style: italic;
+    }
+    .micro-cell.empty-cell .micro-icon {
+      font-size: 0.55em !important;
+      line-height: 1.1;
+      color: #fbbf24;
+      font-style: italic;
+      display: inline-block;
+    }
+    .micro-cell .micro-x {
+    transition: color 0.2s, box-shadow 0.2s;
+  font-size: 1em !important;
+  font-weight: bold;
+  width: 38px;
+  height: 38px;
+  line-height: 38px;
+    text-align: center;
+    top: 8px;
+    right: 8px;
+    pointer-events: auto;
+    z-index: 10;
+    position: absolute;
+    color: #fff;
+  background: none;
+  border-radius: 0;
+  box-shadow: none;
+  border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    }
+    .micro-cell .micro-x:hover {
+      color: #ef4444;
+    }
+    .micro-cell.gathered-cell {
+      opacity: 0.5;
+  }
+
+  .cooldown-overlay {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 10;
+  border-radius: 10px;
+  background: conic-gradient(rgba(19, 141, 0, 0.85) 0% 0%, transparent 0% 100%);
+  box-shadow: 0 0 0 3px #fbbf24, 0 0 18px 2px #fbbf24cc;
+  border: 2px solid #fffbe6;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.5em;
+  color: #000000;
+  font-weight: bold;
+  text-shadow: 0 2px 8px #fffbe6, 0 0 2px #fbbf24;
+  transition: background 0.2s, color 0.2s;
+  }
+    
+  </style>
+</head>
+<body class="has-fixed-topbar" onbeforeunload="localStorage.removeItem('warehouse.state')">
+  <div class="topbar">
+    <div class="logo"><i class='bx bx-map'></i> Land Specifications</div>
+    <!-- Removed direct ticker injection. Sidebar will handle ticker. -->
+  </div>
+  <div class="content">
+    <div class="sidebar"></div>
+    <div class="main" style="padding-left:0; margin-left:0;">
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+        <div style="display:flex; align-items:center; gap:8px;">
+          <h1 class="header" style="margin:0;">Land Specifications</h1>
+        </div>
+      </div>
+  <div class="panel-row" style="display:flex;flex-direction:row;align-items:flex-start;justify-content:flex-start;gap:0;padding:0;margin:0;width:auto;max-width:unset;flex-wrap:nowrap;">
+    <div id="districtTileGrid" style="margin:0;padding:0;border:none;flex:0 0 auto;width:auto;max-width:none;"></div>
+    <div id="inventoryPanel" style="margin:0;padding:0;border:none;flex:0 0 auto;width:auto;max-width:none;">
+    <div class="inventory-grid" id="inventoryGrid" style="width:100%; max-width:340px; grid-template-columns:repeat(6,44px); gap:12px; margin-bottom:8px;">
+      <!-- Inventory slots will be generated by JavaScript -->
+    </div>
+  </div>
+      </div>
+    </div>
+  </div>
+  <script src="./inventory.js"></script>
+  <script>
+// Utility: Returns true if type is a building (not a stakable resource)
+function isBuildingType(type) {
+    if (!type) return false;
+    const buildings = ["cabin", "house", "warehouse", "barn", "mill", "factory", "castle", "hut", "shed", "stable", "forge", "workshop", "tower", "villa", "mansion", "palace", "carfactory", "shoefactory", "chairfactory", "oilpump"];
+    return buildings.some(b => type.toLowerCase().includes(b));
+}
+// Utility: Counts stakable resources (excludes buildings)
+function countStakableResources(resources) {
+    if (!Array.isArray(resources)) return 0;
+    return resources.filter(r => r && r.type && !isBuildingType(r.type)).length;
+}
+// --- Global staking state and functions ---
+window.milliardsStaking = window.milliardsStaking || {
+  interval: null,
+  activeDistrict: null,
+};
+function startGlobalStaking(districtId, updateCallback) {
+  if (window.milliardsStaking.interval) return;
+  window.milliardsStaking.activeDistrict = districtId;
+  localStorage.setItem('staking.active.' + districtId, 'true');
+  // Set last staking timestamp if not set
+  if (!localStorage.getItem('staking.lastTimestamp.' + districtId)) {
+    localStorage.setItem('staking.lastTimestamp.' + districtId, Date.now());
+  }
+  window.milliardsStaking.interval = setInterval(() => {
+    let lastTs = parseInt(localStorage.getItem('staking.lastTimestamp.' + districtId) || Date.now());
+    let nowTs = Date.now();
+    let count = parseInt(localStorage.getItem('staking.' + districtId) || '0');
+    let secondsElapsed = Math.floor((nowTs - lastTs) / 1000);
+    // Get number of main resources in tile
+    let tile = getDistrictTileData(districtId);
+    let mainResourceCount = Array.isArray(tile?.resources) ? tile.resources.filter(r => r.type !== 'Chicken').length : 1;
+    // Dynamically count only non-empty micro-cells for main resource
+    let nonEmptyMainCells = 0;
+    const microGrid = document.getElementById('microGrid');
+    if (microGrid) {
+      // Only count non-empty resource cells, not buildings
+      nonEmptyMainCells = Array.from(microGrid.children)
+        .filter(cell => {
+          const isEmpty = cell.classList.contains('empty-cell');
+          const type = cell.className.split(' ').find(cls => cls !== 'micro-cell');
+          // Fix: Only stake if not empty, not a building, and not Chicken
+          return !isEmpty && type && !isBuildingType(type) && type.toLowerCase() !== 'chicken';
+        }).length;
+    } else {
+      nonEmptyMainCells = mainResourceCount;
+    }
+    if (secondsElapsed > 0 && nonEmptyMainCells > 0) {
+      count += secondsElapsed * nonEmptyMainCells;
+      localStorage.setItem('staking.' + districtId, count);
+      localStorage.setItem('staking.lastTimestamp.' + districtId, nowTs);
+      if (typeof updateCallback === 'function') updateCallback(count);
+    }
+  }, 1000);
+}
+function stopGlobalStaking() {
+  if (window.milliardsStaking.interval) {
+    clearInterval(window.milliardsStaking.interval);
+    window.milliardsStaking.interval = null;
+    if (window.milliardsStaking.activeDistrict) {
+      localStorage.removeItem('staking.active.' + window.milliardsStaking.activeDistrict);
+      localStorage.removeItem('staking.lastTimestamp.' + window.milliardsStaking.activeDistrict);
+    }
+    window.milliardsStaking.activeDistrict = null;
+  }
+}
+// Car Factory Build Options (moved from construction-panels.js)
+window.CAR_PART_CATEGORIES = [
+  {
+    key: 'chassis', label: 'Chassis', required: true, parts: [
+      { id: 'reinforced', name: 'Wheels', icon: '�', cost: { stone: 8, iron: 10 }, desc: 'Wheel set: standard, off-road, or racing compounds.' },
+      { id: 'steel-frame', name: 'Steel Frame', icon: '🛠️', cost: { wood: 5, stone: 4, iron: 6 }, desc: 'Balanced entry frame.' },
+      { id: 'light-alloy', name: 'Light Alloy', icon: '⚙️', cost: { wood: 3, iron: 8 }, desc: 'Lighter, improves speed.' }
+    ]
+  },
+  {
+    key: 'engine', label: 'Engine', required: true, parts: [
+      { id: 'compact-engine', name: 'Compact Engine', icon: '🔩', cost: { iron: 6 }, desc: 'Reliable small engine.' },
+      { id: 'tuned-engine', name: 'Tuned Engine', icon: '🚗', cost: { iron: 9, stone: 2 }, desc: 'Extra performance.' },
+      { id: 'experimental-engine', name: 'Experimental', icon: '⚡', cost: { iron: 12, gems: 1 }, desc: 'High risk high reward.' }
+    ]
+  },
+  {
+    key: 'wheels', label: 'Wheels', required: true, parts: [
+      { id: 'basic-wheels', name: 'Basic Wheels', icon: '🛞', cost: { wood: 4, stone: 2 }, desc: 'Standard traction.' },
+      { id: 'offroad-wheels', name: 'Off-Road Wheels', icon: '🌄', cost: { wood: 6, stone: 4 }, desc: 'Better on rough terrain.' },
+      { id: 'racing-wheels', name: 'Racing Wheels', icon: '🏁', cost: { wood: 5, iron: 5 }, desc: 'Light and fast.' }
+    ]
+  },
+  {
+    key: 'body', label: 'Body', required: true, parts: [
+      { id: 'standard-body', name: 'Standard Body', icon: '🚙', cost: { wood: 6, stone: 3 }, desc: 'Balanced aesthetics.' },
+      { id: 'sport-body', name: 'Sport Body', icon: '🏎️', cost: { wood: 4, iron: 6 }, desc: 'Streamlined performance design.' },
+      { id: 'armored-body', name: 'Armored Body', icon: '🛡️', cost: { stone: 6, iron: 8 }, desc: 'Heavy protection.' }
+    ]
+  },
+  {
+    key: 'accessory', label: 'Accessory', required: false, parts: [
+      { id: 'roof-rack', name: 'Roof Rack', icon: '🧳', cost: { wood: 3 }, desc: 'Extra storage.' },
+      { id: 'flare-kit', name: 'Flare Kit', icon: '🔥', cost: { herbs: 2, iron: 1 }, desc: 'Stylish flame kit.' },
+      { id: 'gem-emblems', name: 'Gem Emblems', icon: '💠', cost: { gems: 1 }, desc: 'Luxurious highlights.' }
+    ]
+  }
+];
+
+// Shoe Factory Build Options
+window.SHOE_CATEGORIES = {
+  style: {
+    label: 'Style',
+    parts: [
+      { id: 'sneakers', name: 'Street Sneakers', icon: '👟', cost: { wood:1 } },
+      { id: 'boots', name: 'Battle Boots', icon: '🥾', cost: { stone:1 } },
+      { id: 'dress', name: 'Noble Dress Shoes', icon: '🥿', cost: { iron:1 } },
+      { id: 'stripper', name: 'Exotic Strapper Boots', icon: '👢', cost: { herbs:1, gems:1 } },
+      { id: 'cowboy', name: 'Cowboy Boots', icon: '🤠', cost: { wood:1, stone:1 } },
+      { id: 'stealth', name: 'Shadow Softsteps', icon: '🦶', cost: { herbs:1 } }
+    ]
+  },
+  material: {
+    label: 'Material',
+    parts: [
+      { id: 'leather', name: 'Tanned Leather', icon: '🧵', cost: { wood:1 } },
+      { id: 'mythril', name: 'Mythril Weave', icon: '🪙', cost: { iron:1, gems:1 } },
+      { id: 'silk', name: 'Silken Wrap', icon: '🪡', cost: { herbs:1 } }
+    ]
+  },
+  addon: {
+    label: 'Addon',
+    parts: [
+      { id: 'spikes', name: 'Spiked Soles', icon: '🛞', cost: { iron:1 } },
+      { id: 'feather', name: 'Featherlight Lining', icon: '🪶', cost: { food:1 } },
+      { id: 'glow', name: 'Arcane Glow', icon: '✨', cost: { gems:1 } }
+    ]
+  }
+};
+function getDistrictTileData(districtId) {
+  try {
+    const raw = localStorage.getItem('lands.tiles.' + districtId);
+    if (!raw) return null;
+    let tiles = JSON.parse(raw);
+    // Special case: for land #46, replace trees with horses
+    if (districtId == '46' && tiles[0]) {
+      tiles[0].icon = '🐎';
+      tiles[0].resource = 'Horse';
+    }
+    return tiles[0]; // Show the first tile for demo (can be expanded)
+  } catch(e) { return null; }
+}
+function addItemToInventory(item) {
+  try {
+    let raw = localStorage.getItem('inventory.state');
+    let data = raw ? JSON.parse(raw) : { inventory: Array(30).fill(null), equipment: {} };
+    let inv = data.inventory;
+    let slotIdx = inv.findIndex(x => !x);
+    if (slotIdx === -1) {
+      alert('Inventory is full!');
+      return false;
+    }
+    inv[slotIdx] = { name: item.name, emoji: item.icon, quantity: 1 };
+    data.inventory = inv;
+    localStorage.setItem('inventory.state', JSON.stringify(data));
+    window.dispatchEvent(new Event('storage'));
+    return true;
+  } catch(e) { return false; }
+}
+function renderDistrictTile() {
+  const params = new URLSearchParams(window.location.search);
+  const districtId = params.get('district');
+  const grid = document.getElementById('districtTileGrid');
+  if (!districtId || !grid) { grid.innerHTML = '<div class="empty">No district selected.</div>'; return; }
+  if (districtId === 'verdant-5') {
+    // ...existing code for verdant-5...
+    grid.innerHTML = `<div class='my-land-tile' id='mainLandTile'>
+      <div class='tile-label'>verdant-5</div>
+      <div class='micro-grid' id='microGrid'>
+        <div class='micro-cell Chicken' data-idx='0' style='position:relative;'>
+          <span class='micro-x' data-x='0' style='position:absolute;top:6px;right:6px;font-size:2em;color:#f87171;cursor:pointer;z-index:2;width:32px;height:32px;line-height:32px;text-align:center;' title='Remove'>&#10006;</span>
+          <span class='micro-icon' style='font-size:3em;'>🐔</span>
+        </div>
+        <div class='micro-cell Iron' data-idx='1' style='position:relative;'>
+          <span class='micro-x' data-x='1' style='position:absolute;top:6px;right:6px;font-size:2em;color:#f87171;cursor:pointer;z-index:2;width:32px;height:32px;line-height:32px;text-align:center;' title='Remove'>&#10006;</span>
+          <span class='micro-icon' style='font-size:3em;'><img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" /></span>
+        </div>
+        <div class='micro-cell Iron' data-idx='2' style='position:relative;'>
+          <span class='micro-x' data-x='2' style='position:absolute;top:6px;right:6px;font-size:2em;color:#f87171;cursor:pointer;z-index:2;width:32px;height:32px;line-height:32px;text-align:center;' title='Remove'>&#10006;</span>
+          <span class='micro-icon' style='font-size:3em;'><img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" /></span>
+        </div>
+        <div class='micro-cell Iron' data-idx='3' style='position:relative;'>
+          <span class='micro-x' data-x='3' style='position:absolute;top:6px;right:6px;font-size:2em;color:#f87171;cursor:pointer;z-index:2;width:32px;height:32px;line-height:32px;text-align:center;' title='Remove'>&#10006;</span>
+          <span class='micro-icon' style='font-size:3em;'><img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" /></span>
+        </div>
+        <div class='micro-cell Iron' data-idx='4' style='position:relative;'>
+          <span class='micro-x' data-x='4' style='position:absolute;top:6px;right:6px;font-size:2em;color:#f87171;cursor:pointer;z-index:2;width:32px;height:32px;line-height:32px;text-align:center;' title='Remove'>&#10006;</span>
+          <span class='micro-icon' style='font-size:3em;'><img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" /></span>
+        </div>
+      </div>
+    </div>`;
+    // ...existing click-to-gather logic for verdant-5...
+    setTimeout(() => {
+      const microGrid = document.getElementById('microGrid');
+      if (microGrid) {
+        Array.from(microGrid.children).forEach((cell, idx) => {
+          cell.addEventListener('click', function(e) {
+            if (e.target.classList.contains('micro-x')) return;
+            if (cell.classList.contains('gathered-cell')) return;
+            cell.classList.add('gathered-cell');
+            cell.style.opacity = '0.5';
+            cell.innerHTML += `<span style="position:absolute;bottom:8px;right:8px;font-size:1.2em;color:#38bdf8;">+1</span>`;
+            // Add item to inventory
+            if (cell.classList.contains('Chicken')) {
+              addItemToInventory({ name: 'Chicken', icon: '🐔', quantity: 1 });
+            } else if (cell.classList.contains('Iron')) {
+              addItemToInventory({ name: 'Iron', icon: '<img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" />', quantity: 1 });
+            }
+          });
+        });
+      }
+    }, 0);
+    return;
+  }
+  // For other districts, robustly initialize and display tile/resources if missing
+  let tile = getDistrictTileData(districtId);
+  if (!tile || !Array.isArray(tile.resources) || tile.resources.length !== 5) {
+    // Try to initialize using lands.js logic
+    let resource = 'Chicken';
+    let icon = '🐔';
+    if (window.PRESETS && window.PRESETS[districtId]) {
+      resource = window.PRESETS[districtId].resource || 'Chicken';
+      icon = window.PRESETS[districtId].icon || '🐔';
+    }
+    let resourcesArr = [];
+    if (resource !== 'Chicken') {
+      resourcesArr = [
+        { type: 'Chicken', icon: '🐔' },
+        { type: resource, icon: icon },
+        { type: resource, icon: icon },
+        { type: resource, icon: icon },
+        { type: resource, icon: icon }
+      ];
+    } else {
+      resourcesArr = [
+        { type: 'Chicken', icon: '🐔' },
+        { type: 'Chicken', icon: '🐔' },
+        { type: 'Chicken', icon: '🐔' },
+        { type: 'Chicken', icon: '🐔' },
+        { type: 'Chicken', icon: '🐔' }
+      ];
+    }
+    tile = {
+      id: districtId + '#1',
+      districtId,
+      resources: resourcesArr,
+      resource,
+      icon
+    };
+    // Save to localStorage for future loads
+    try {
+      localStorage.setItem('lands.tiles.' + districtId, JSON.stringify([tile]));
+    } catch(e) {}
+  }
+  // Render the tile
+  grid.innerHTML = `<div class='my-land-tile' id='mainLandTile'>
+    <div class='tile-label'>${districtId}</div>
+    <div class='micro-grid' id='microGrid'>
+      ${tile.resources.map((r, idx) => `
+        <div class='micro-cell ${r.type}' data-idx='${idx}' style='position:relative;'>
+          <span class='micro-x' data-x='${idx}' style='position:absolute;top:6px;right:6px;font-size:2em;color:#f87171;cursor:pointer;z-index:2;width:32px;height:32px;line-height:32px;text-align:center;' title='Remove'>&#10006;</span>
+          <span class='micro-icon' style='font-size:3em;'>${r.type === 'Iron' ? `<img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" />` : r.icon}</span>
+        </div>
+      `).join('')}
+    </div>
+  </div>`;
+  // Add click-to-gather logic for all resources
+  setTimeout(() => {
+    const microGrid = document.getElementById('microGrid');
+    if (microGrid) {
+      Array.from(microGrid.children).forEach((cell, idx) => {
+        cell.addEventListener('click', function(e) {
+          if (e.target.classList.contains('micro-x')) return;
+          if (cell.classList.contains('gathered-cell')) return;
+          cell.classList.add('gathered-cell');
+          cell.style.opacity = '0.5';
+          cell.innerHTML += `<span style="position:absolute;bottom:8px;right:8px;font-size:1.2em;color:#38bdf8;">+1</span>`;
+          // Add item to inventory
+          if (cell.classList.contains('Chicken')) {
+            addItemToInventory({ name: 'Chicken', icon: '🐔', quantity: 1 });
+          } else if (cell.classList.contains('Iron')) {
+            addItemToInventory({ name: 'Iron', icon: '<img src="assets/resources/Metals/iron.png" alt="Iron" style="width:1em;height:1em;object-fit:contain;vertical-align:middle;" />', quantity: 1 });
+          } else {
+            // For other resources, use their icon
+            addItemToInventory({ name: cell.classList[1], icon: cell.querySelector('.micro-icon').innerHTML, quantity: 1 });
+          }
+        });
+      });
+    }
+  }, 0);
+  return;
+  // ...existing code...
+  // Add staking panel below the land tile
+    let stakingPanel = document.createElement('div');
+    stakingPanel.id = 'stakingPanel';
+    stakingPanel.style.marginTop = '18px';
+    stakingPanel.style.textAlign = 'center';
+    stakingPanel.innerHTML = `
+      <div style="display:flex;justify-content:center;gap:32px;">
+        <div id="mainResourceStaking" style="text-align:center;">
+          <button id="beginStakingBtn" style="background:#38bdf8;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:1.2em;cursor:pointer;">Wood</button>
+          <button id="stopStakingBtn" style="display:none;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:1.2em;cursor:pointer;margin-left:10px;">Stop Staking</button>
+          <div style="margin-top:10px;font-size:1.1em;color:#fbbf24;">
+            <span id="stakedResourceCount">0</span> ${tile.resource || 'Resource'} 
+          </div>
+        </div>
+        <div id="chickenStaking" style="text-align:center;">
+          <button id="beginChickenStakingBtn" style="background:#38bdf8;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:1.2em;cursor:pointer;">Chickens</button>
+          <button id="stopChickenStakingBtn" style="display:none;background:#ef4444;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:1.2em;cursor:pointer;margin-left:10px;">Stop Staking Chickens</button>
+          <div style="margin-top:10px;font-size:1.1em;color:#fbbf24;">
+            <span id="stakedChickenCount">0</span> Total
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:18px;display:flex;justify-content:center;width:100%;">
+        <button id="refreshStakingBtn" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:10px 24px;font-size:1.1em;cursor:pointer;">Refresh (Reset Generated)</button>
+      </div>
+    `;
+    grid.appendChild(stakingPanel);
+
+    // --- Main resource staking logic ---
+    let stakingMilliardsCount = parseInt(localStorage.getItem('staking.' + districtId) || '0');
+    let lastTs = parseInt(localStorage.getItem('staking.lastTimestamp.' + districtId) || Date.now());
+    let nowTs = Date.now();
+    let secondsElapsed = Math.floor((nowTs - lastTs) / 1000);
+    if (localStorage.getItem('staking.active.' + districtId) === 'true' && secondsElapsed > 0) {
+      stakingMilliardsCount += secondsElapsed;
+      localStorage.setItem('staking.' + districtId, stakingMilliardsCount);
+      localStorage.setItem('staking.lastTimestamp.' + districtId, nowTs);
+    }
+    const stakingMilliardsResourceCount = stakingPanel.querySelector('#stakedResourceCount');
+    stakingMilliardsResourceCount.textContent = stakingMilliardsCount;
+    function updateStakingMilliardsCount(count) {
+      stakingMilliardsResourceCount.textContent = count;
+    }
+    function startStakingMilliards() {
+      startGlobalStaking(districtId, updateStakingMilliardsCount);
+      stakingPanel.querySelector('#beginStakingBtn').style.display = 'none';
+      stakingPanel.querySelector('#stopStakingBtn').style.display = '';
+    }
+    function stopStakingMilliards() {
+      stopGlobalStaking();
+      stakingPanel.querySelector('#beginStakingBtn').style.display = '';
+      stakingPanel.querySelector('#stopStakingBtn').style.display = 'none';
+      stakingPanel.querySelector('#beginStakingBtn').textContent = 'Begin Staking';
+    }
+    stakingPanel.querySelector('#beginStakingBtn').addEventListener('click', startStakingMilliards);
+    stakingPanel.querySelector('#stopStakingBtn').addEventListener('click', stopStakingMilliards);
+    if (localStorage.getItem('staking.active.' + districtId) === 'true') {
+      startGlobalStaking(districtId, updateStakingMilliardsCount);
+      stakingPanel.querySelector('#beginStakingBtn').style.display = 'none';
+      stakingPanel.querySelector('#stopStakingBtn').style.display = '';
+      updateStakingMilliardsCount(parseInt(localStorage.getItem('staking.' + districtId) || '0'));
+    }
+
+    // --- Chicken staking logic ---
+    let chickenKey = districtId + '.chicken';
+    let chickenActiveKey = districtId + '.chicken.active';
+    let chickenTsKey = districtId + '.chicken.lastTimestamp';
+    let chickenCount = parseInt(localStorage.getItem(chickenKey) || '0');
+    let chickenLastTs = parseInt(localStorage.getItem(chickenTsKey) || Date.now());
+    let chickenNowTs = Date.now();
+    let chickenSecondsElapsed = Math.floor((chickenNowTs - chickenLastTs) / 1000);
+    if (localStorage.getItem(chickenActiveKey) === 'true' && chickenSecondsElapsed > 0) {
+      chickenCount += chickenSecondsElapsed;
+      localStorage.setItem(chickenKey, chickenCount);
+      localStorage.setItem(chickenTsKey, chickenNowTs);
+    }
+    const chickenCountSpan = stakingPanel.querySelector('#stakedChickenCount');
+    chickenCountSpan.textContent = chickenCount;
+    function updateChickenCount(count) {
+      chickenCountSpan.textContent = count;
+    }
+    // Add refresh logic to reset generated items to 0
+    stakingPanel.querySelector('#refreshStakingBtn').addEventListener('click', function() {
+      // Reset main resource staking
+      localStorage.setItem('staking.' + districtId, '0');
+      localStorage.setItem('staking.lastTimestamp.' + districtId, Date.now());
+      updateStakingMilliardsCount(0);
+      // Reset chicken staking
+      localStorage.setItem(districtId + '.chicken', '0');
+      localStorage.setItem(districtId + '.chicken.lastTimestamp', Date.now());
+      updateChickenCount(0);
+    });
+    let chickenInterval = null;
+    function startChickenStaking() {
+      if (chickenInterval) return;
+      console.log('[Chicken Staking] Interval started');
+      localStorage.setItem(chickenActiveKey, 'true');
+      if (!localStorage.getItem(chickenTsKey)) {
+        localStorage.setItem(chickenTsKey, Date.now());
+      }
+      chickenInterval = setInterval(() => {
+        console.log('[Chicken Staking] Tick');
+        let lastTs = parseInt(localStorage.getItem(chickenTsKey) || Date.now());
+        let nowTs = Date.now();
+        let count = parseInt(localStorage.getItem(chickenKey) || '0');
+        let secondsElapsed = Math.floor((nowTs - lastTs) / 1000);
+        // Get number of chicken resources in tile
+        let tile = getDistrictTileData(districtId);
+        let chickenCountPerTile = Array.isArray(tile?.resources) ? tile.resources.filter(r => r.type === 'Chicken').length : 1;
+        // Dynamically count only non-empty chicken micro-cells
+        let nonEmptyChickenCells = 0;
+        const microGrid = document.getElementById('microGrid');
+        if (microGrid) {
+          // DEBUG: Log all micro-cell types and staking decision (improved)
+          Array.from(microGrid.children).forEach(cell => {
+            const isEmpty = cell.classList.contains('empty-cell');
+            const isChicken = cell.classList.contains('Chicken');
+            const classList = Array.from(cell.classList);
+            const type = classList.find(cls => cls !== 'micro-cell' && cls !== 'empty-cell');
+            const isBuilding = type && isBuildingType(type);
+            console.log('[Chicken Staking Debug]', {
+              idx: cell.dataset.idx,
+              isEmpty,
+              isChicken,
+              classList,
+              type,
+              isBuilding,
+              willStake: !isEmpty && isChicken && type && type.toLowerCase() === 'chicken' && !isBuilding
+            });
+          });
+          // Also log tile.resources for reference
+          let tile = getDistrictTileData(districtId);
+          console.log('[Tile Resources]', tile?.resources);
+          // Log summary of stakable cells
+          const stakableCells = Array.from(microGrid.children)
+            .filter(cell => {
+              const isEmpty = cell.classList.contains('empty-cell');
+              const isChicken = cell.classList.contains('Chicken');
+              const classList = Array.from(cell.classList);
+              const type = classList.find(cls => cls !== 'micro-cell' && cls !== 'empty-cell');
+              const isBuilding = type && isBuildingType(type);
+              return !isEmpty && isChicken && type && type.toLowerCase() === 'chicken' && !isBuilding;
+            });
+          console.log('[Chicken Staking Summary]', {
+            totalCells: microGrid.children.length,
+            stakableCount: stakableCells.length,
+            stakableIndices: stakableCells.map(cell => cell.dataset.idx)
+          });
+          // Only count non-empty chicken resource cells, not buildings
+          nonEmptyChickenCells = Array.from(microGrid.children)
+            .filter(cell => {
+              const isEmpty = cell.classList.contains('empty-cell');
+              const isChicken = cell.classList.contains('Chicken');
+              const type = cell.className.split(' ').find(cls => cls !== 'micro-cell');
+              // Fix: Only stake if not empty, is chicken, and not a building (type must be chicken and not a building)
+              return !isEmpty && isChicken && type && type.toLowerCase() === 'chicken' && !isBuildingType(type);
+            }).length;
+        } else {
+          nonEmptyChickenCells = chickenCountPerTile;
+        }
+        if (secondsElapsed > 0 && nonEmptyChickenCells > 0) {
+          count += secondsElapsed * nonEmptyChickenCells;
+          localStorage.setItem(chickenKey, count);
+          localStorage.setItem(chickenTsKey, nowTs);
+          updateChickenCount(count);
+        }
+      }, 1000);
+  // Remove tile if all micro-cells are empty
+  function checkAndRemoveEmptyTile() {
+    const microCells = Array.from(document.querySelectorAll('.micro-cell'));
+    const allEmpty = microCells.every(cell => cell.classList.contains('empty-cell'));
+    if (allEmpty) {
+      const grid = document.getElementById('districtTileGrid');
+      if (grid) grid.innerHTML = '<div class="empty">Tile removed (all resources depleted).</div>';
+      // Optionally, remove tile from localStorage here
+    }
+  }
+  Array.from(grid.querySelectorAll('.micro-cell')).forEach(cell => {
+    cell.querySelector('.micro-x').addEventListener('click', function() {
+      setTimeout(checkAndRemoveEmptyTile, 100); // Delay to allow class to be set
+    });
+  });
+      stakingPanel.querySelector('#beginChickenStakingBtn').style.display = 'none';
+      stakingPanel.querySelector('#stopChickenStakingBtn').style.display = '';
+    }
+    function stopChickenStaking() {
+      if (chickenInterval) {
+        clearInterval(chickenInterval);
+        chickenInterval = null;
+      }
+      localStorage.setItem(chickenActiveKey, 'false');
+      stakingPanel.querySelector('#beginChickenStakingBtn').style.display = '';
+      stakingPanel.querySelector('#stopChickenStakingBtn').style.display = 'none';
+      stakingPanel.querySelector('#beginChickenStakingBtn').textContent = 'Begin Staking Chickens';
+    }
+    stakingPanel.querySelector('#beginChickenStakingBtn').addEventListener('click', startChickenStaking);
+    stakingPanel.querySelector('#stopChickenStakingBtn').addEventListener('click', stopChickenStaking);
+    if (localStorage.getItem(chickenActiveKey) === 'true') {
+      startChickenStaking();
+      stakingPanel.querySelector('#beginChickenStakingBtn').style.display = 'none';
+      stakingPanel.querySelector('#stopChickenStakingBtn').style.display = '';
+      updateChickenCount(parseInt(localStorage.getItem(chickenKey) || '0'));
+    }
+  // Add independent event listeners for each cell
+  Array.from(grid.querySelectorAll('.micro-cell')).forEach(cell => {
+    const idx = parseInt(cell.getAttribute('data-idx'));
+    const xBtn = cell.querySelector('.micro-x');
+    const iconSpan = cell.querySelector('.micro-icon');
+    let cooldownActive = false;
+    let cooldownOverlay = document.createElement('div');
+    cooldownOverlay.className = 'cooldown-overlay';
+    cooldownOverlay.style.display = 'none';
+    cell.appendChild(cooldownOverlay);
+    xBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      iconSpan.textContent = 'Empty';
+      cell.classList.add('empty-cell');
+      xBtn.style.display = 'none';
+    });
+    function startCooldown(durationMs) {
+      cooldownActive = true;
+      cooldownOverlay.style.display = '';
+      let start = performance.now();
+      function animate(now) {
+        let elapsed = now - start;
+        let pct = Math.min(elapsed / durationMs, 1);
+        let deg = Math.floor(pct * 360);
+        // Visually vibrant overlay
+        cooldownOverlay.style.background = `conic-gradient(rgba(19, 141, 0, 0.85) 0deg ${deg}deg, transparent ${deg}deg 360deg)`;
+        // Show countdown text
+        cooldownOverlay.textContent = pct < 1 ? `${Math.ceil((durationMs-elapsed)/1000)}s` : '';
+        if (pct < 1) {
+          requestAnimationFrame(animate);
+        } else {
+          cooldownOverlay.style.display = 'none';
+          cooldownOverlay.textContent = '';
+          cooldownActive = false;
+          cell.classList.remove('gathered-cell');
+          cell.style.opacity = '';
+          // Add item to warehouse if built, otherwise to inventory
+          if (cell._pendingAdd) {
+            let warehouseRaw = localStorage.getItem('warehouse.state');
+            let warehouse = warehouseRaw ? JSON.parse(warehouseRaw) : { slots: Array(60).fill(null) };
+            let warehousePanel = document.getElementById('warehouse-panel');
+            let addedToWarehouse = false;
+            // Deposit any resource with fromLand=true to warehouse if it exists
+            if (warehousePanel && cell._pendingAdd && cell._pendingAdd.fromLand) {
+              let whIdx = warehouse.slots.findIndex(x => !x);
+              if (whIdx !== -1) {
+                warehouse.slots[whIdx] = { ...cell._pendingAdd };
+                localStorage.setItem('warehouse.state', JSON.stringify(warehouse));
+                // Update warehouse UI immediately
+                let slotDiv = warehousePanel.querySelector(`.warehouse-slot[data-slot='${whIdx}']`);
+                if (slotDiv) {
+                  slotDiv.textContent = cell._pendingAdd.emoji || '🌲';
+                  slotDiv.style.background = '#166534';
+                  slotDiv.style.color = '#fbbf24';
+                }
+                addedToWarehouse = true;
+              }
+            }
+            if (!addedToWarehouse) {
+              let raw = localStorage.getItem('inventory.state');
+              let data = raw ? JSON.parse(raw) : { inventory: Array(30).fill(null), equipment: {} };
+              let inv = data.inventory;
+              let slotIdx = inv.findIndex(x => !x);
+              if (slotIdx === -1) {
+                alert('Inventory is full!');
+                cell._pendingAdd = null;
+                return;
+              }
+              inv[slotIdx] = cell._pendingAdd;
+              data.inventory = inv;
+              localStorage.setItem('inventory.state', JSON.stringify(data));
+              window.dispatchEvent(new Event('storage'));
+              try { localStorage.setItem('inventory.sync.bump', Date.now().toString()); } catch(_){ }
+            }
+            cell._pendingAdd = null;
+          }
+        }
+      }
+      requestAnimationFrame(animate);
+    }
+    function gatherHandler(e) {
+      if (cooldownActive) return;
+      if (e.target.classList.contains('micro-x')) return;
+      if (cell.classList.contains('empty-cell')) {
+        // Show construction popup panel
+        showConstructionPanel(cell);
+        return;
+      }
+      if (!cell.classList.contains('gathered-cell') && !cell.classList.contains('empty-cell')) {
+        const icon = cell.querySelector('.micro-icon').textContent;
+        if (icon && icon !== 'Empty') {
+          cell.classList.add('gathered-cell');
+          cell.style.opacity = '0.5';
+          cell._pendingAdd = { name: tile.resource || 'Item', emoji: tile.icon || icon, quantity: 1, fromLand: true };
+          startCooldown(2000);
+        }
+      }
+    // Construction popup panel logic
+    function showConstructionPanel(cell) {
+  // Unlocks reset logic removed from here. Now runs only on page refresh.
+      // Remove any existing panel
+      let oldPanel = document.getElementById('construction-popup');
+      if (oldPanel) oldPanel.remove();
+      // Create panel
+      let panel = document.createElement('div');
+      panel.id = 'construction-popup';
+      panel.style.position = 'fixed';
+  // Stack construction panels vertically
+  let openPanels = document.querySelectorAll('.construction-popup');
+  let offset = 365 + openPanels.length * 40;
+  panel.style.top = offset + 'px';
+      panel.style.left = '50%';
+      panel.style.transform = 'translate(-50%, -50%)';
+      panel.style.background = '#1e293b';
+      panel.style.border = '3px solid #fbbf24';
+      panel.style.borderRadius = '16px';
+      panel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.45)';
+      panel.style.padding = '32px 28px 24px 28px';
+      panel.style.zIndex = '9999';
+      panel.style.minWidth = '320px';
+      // Track unlock state in localStorage
+      const unlocks = JSON.parse(localStorage.getItem('lands.unlocks') || '{}');
+      function isUnlocked(type) {
+        return unlocks[type];
+      }
+      panel.innerHTML = `
+        <div style="font-size:1.5em;font-weight:800;color:#fbbf24;margin-bottom:18px;text-align:center;justify-content:center;align-items:center;display:flex;">Choose Construction Project</div>
+        <div style="display:grid;grid-template-columns:repeat(2,1fr);gap:18px;">
+          <button class="construction-btn" data-type="Cabin" style="font-size:1.3em;padding:22px 0;background:#fbbf24;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>🛖</span> Cabin
+          </button>
+          <button class="construction-btn" data-type="House" style="font-size:1.3em;padding:22px 0;background:#fbbf24;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>🏠</span> House
+          </button>
+          <button class="construction-btn" data-type="Warehouse" style="font-size:1.3em;padding:22px 0;background:#fbbf24;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>🏬</span> Warehouse
+          </button>
+          <button class="construction-btn${isUnlocked('Car Factory') ? '' : ' locked'}" data-type="Car Factory" style="font-size:1.3em;padding:22px 0;background:#38bdf8;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>${isUnlocked('Car Factory') ? '🚗' : '🔒'}</span> Car Factory
+          </button>
+          <button class="construction-btn${isUnlocked('Shoe Factory') ? '' : ' locked'}" data-type="Shoe Factory" style="font-size:1.3em;padding:22px 0;background:#38bdf8;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>${isUnlocked('Shoe Factory') ? '👢' : '🔒'}</span> Shoe Factory
+          </button>
+          <button class="construction-btn${isUnlocked('Chair Factory') ? '' : ' locked'}" data-type="Chair Factory" style="font-size:1.3em;padding:22px 0;background:#fbbf24;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>${isUnlocked('Chair Factory') ? '🪑' : '🔒'}</span> Chair Factory
+          </button>
+          <button class="construction-btn${isUnlocked('Oil Pump') ? '' : ' locked'}" data-type="Oil Pump" style="font-size:1.3em;padding:22px 0;background:#fbbf24;color:#18140a;border-radius:12px;border:none;font-weight:700;cursor:pointer;">
+            <span style='font-size:2em;margin-right:12px;'>${isUnlocked('Oil Pump') ? '🛢️' : '🔒'}</span> Oil Pump
+          </button>
+          <button class="construction-btn disabled" disabled style="font-size:1.3em;padding:22px 0;background:#334155;color:#888;border-radius:12px;border:none;font-weight:700;cursor:not-allowed;">
+            <span style='font-size:2em;margin-right:12px;'>🔒</span> Refinery
+          </button>
+          <button class="construction-btn disabled" disabled style="font-size:1.3em;padding:22px 0;background:#334155;color:#888;border-radius:12px;border:none;font-weight:700;cursor:not-allowed;">
+            <span style='font-size:2em;margin-right:12px;'>🔒</span> Depot
+          </button>
+        </div>
+  <button id="close-construction-popup" style="margin-top:8px;margin-bottom:0;background:#334155;color:#fff;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:1em;float:right;position:relative;z-index:1001;">Cancel</button>
+      `;
+      document.body.appendChild(panel);
+      // Button logic
+      panel.querySelectorAll('.construction-btn').forEach(btn => {
+        btn.onclick = function(e) {
+          let type = btn.getAttribute('data-type');
+          // If locked, show unlock popup
+          if (!isUnlocked(type) && ['Car Factory','Shoe Factory','Chair Factory','Oil Pump'].includes(type)) {
+            e.preventDefault();
+            showUnlockPanel(type, btn);
+            return;
+          }
+          // Only build if cell is empty and not already built
+          if (["Cabin", "House", "Warehouse", "Car Factory"].includes(type)) {
+            let raw = localStorage.getItem('inventory.state');
+            let data = raw ? JSON.parse(raw) : { inventory: Array(30).fill(null), equipment: {} };
+            let inv = data.inventory;
+            let treeIdx = -1;
+            for (let i = 0; i < inv.length; i++) {
+              let x = inv[i];
+              if (x && x.quantity > 0 && (
+                (x.emoji && (x.emoji === '🌳' || x.emoji === '🌲')) ||
+                (x.name && (x.name.toLowerCase() === 'wood' || x.name.toLowerCase().includes('tree')))
+              )) {
+                treeIdx = i;
+                break;
+              }
+            }
+            if (treeIdx === -1) {
+              // Gaming popup for missing trees
+              let missingPanel = document.createElement('div');
+              missingPanel.style.position = 'fixed';
+              missingPanel.style.top = '50%';
+              missingPanel.style.left = '50%';
+              missingPanel.style.transform = 'translate(-50%, -50%)';
+              missingPanel.style.background = '#1e293b';
+              missingPanel.style.border = '3px solid #ef4444';
+              missingPanel.style.borderRadius = '16px';
+              missingPanel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.45)';
+              missingPanel.style.padding = '32px 28px 24px 28px';
+              missingPanel.style.zIndex = '10002';
+              missingPanel.style.minWidth = '320px';
+              missingPanel.innerHTML = `<div style='font-size:1.5em;font-weight:800;color:#ef4444;margin-bottom:18px;text-align:center;'>Not Enough Trees!</div><div style='font-size:1.1em;color:#e2e8f0;text-align:center;margin-bottom:18px;'>You need <span style='color:#fbbf24;font-weight:700;'>1 tree</span> to build a ${type}.</div><button id='close-missing-tree' style='background:#334155;color:#fff;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:1em;'>Close</button>`;
+              document.body.appendChild(missingPanel);
+              document.getElementById('close-missing-tree').onclick = function() { missingPanel.remove(); };
+              return;
+            }
+            inv[treeIdx].quantity -= 1;
+            if (inv[treeIdx].quantity <= 0) inv[treeIdx] = null;
+            data.inventory = inv;
+            localStorage.setItem('inventory.state', JSON.stringify(data));
+            window.dispatchEvent(new Event('storage'));
+            // VISUAL BUILD: update cell and open build options
+            let emoji = type === 'Cabin' ? '🛖' : (type === 'House' ? '🏠' : (type === 'Warehouse' ? '🏬' : (type === 'Car Factory' ? '🚗' : '?')));
+            Array.from(cell.classList).forEach(cls => {
+              if (cls !== 'micro-cell' && cls !== 'empty-cell') {
+                cell.classList.remove(cls);
+              }
+            });
+            cell.classList.add(type.replace(/\s+/g, '-'));
+            if (type === 'Warehouse') {
+              cell.querySelector('.micro-icon').textContent = emoji;
+              cell.querySelector('.micro-icon').style.filter = 'grayscale(1) brightness(0.7)';
+              cell.setAttribute('data-built', 'false');
+            } else {
+              cell.querySelector('.micro-icon').textContent = emoji;
+              cell.querySelector('.micro-icon').style.filter = '';
+              cell.setAttribute('data-built', 'true');
+            }
+            cell.classList.remove('empty-cell');
+            xBtn.style.display = '';
+            cell.setAttribute('data-project', type);
+            // Update localStorage tile data for this cell (support multiple tiles)
+            const params = new URLSearchParams(window.location.search);
+            const districtId = params.get('district');
+            let tileDataRaw = localStorage.getItem('lands.tiles.' + districtId);
+            if (tileDataRaw) {
+              let tiles = JSON.parse(tileDataRaw);
+              // Find the correct tile by id if available
+              let mainTileId = cell.closest('.my-land-tile')?.querySelector('.tile-label')?.textContent;
+              let tile = tiles.find(t => t.id == mainTileId) || tiles[0];
+              if (Array.isArray(tile.resources)) {
+                let idx = parseInt(cell.getAttribute('data-idx'));
+                if (!isNaN(idx)) {
+                  tile.resources[idx] = { type: type, icon: emoji };
+                  localStorage.setItem('lands.tiles.' + districtId, JSON.stringify(tiles));
+                }
+              }
+            }
+            panel.remove();
+            if (type === 'Car Factory') {
+              let lingeringPanel = document.getElementById('construction-popup');
+              if (lingeringPanel) {
+                console.log('[DEBUG] Removing lingering construction panel before showing Car Factory panel');
+                lingeringPanel.remove();
+              }
+              showCarFactoryPanel(cell);
+            }
+            return;
+          }
+          // For other types, keep previous logic
+          let emoji = type === 'Cabin' ? '🛖' : (type === 'House' ? '🏠' : (type === 'Warehouse' ? '🏬' : (type === 'Car Factory' ? '🚗' : '?')));
+          Array.from(cell.classList).forEach(cls => {
+            if (cls !== 'micro-cell' && cls !== 'empty-cell') {
+              cell.classList.remove(cls);
+            }
+          });
+          cell.classList.add(type.replace(/\s+/g, '-'));
+          if (type === 'Warehouse') {
+            cell.querySelector('.micro-icon').textContent = emoji;
+            cell.querySelector('.micro-icon').style.filter = 'grayscale(1) brightness(0.7)';
+            cell.setAttribute('data-built', 'false');
+          } else {
+            cell.querySelector('.micro-icon').textContent = emoji;
+            cell.querySelector('.micro-icon').style.filter = '';
+            cell.setAttribute('data-built', 'true');
+          }
+          cell.classList.remove('empty-cell');
+          xBtn.style.display = '';
+          cell.setAttribute('data-project', type);
+          if (type === 'Car Factory') {
+            panel.remove();
+            let lingeringPanel = document.getElementById('construction-popup');
+            if (lingeringPanel) {
+              console.log('[DEBUG] Removing lingering construction panel before showing Car Factory panel');
+              lingeringPanel.remove();
+            }
+            showCarFactoryPanel(cell);
+          }
+        };
+      });
+      // Unlock panel logic
+      function showUnlockPanel(type, btn) {
+        let oldUnlock = document.getElementById('unlock-popup');
+        if (oldUnlock) oldUnlock.remove();
+        let unlockPanel = document.createElement('div');
+        unlockPanel.id = 'unlock-popup';
+        unlockPanel.style.position = 'fixed';
+  // Stack unlock panels vertically
+  let openPanels = document.querySelectorAll('.unlock-popup');
+  let offset = 180 + openPanels.length * 40;
+  unlockPanel.style.top = offset + 'px';
+        unlockPanel.style.left = '50%';
+        unlockPanel.style.transform = 'translate(-50%, -50%)';
+        unlockPanel.style.background = '#1e293b';
+        unlockPanel.style.border = '3px solid #38bdf8';
+        unlockPanel.style.borderRadius = '16px';
+        unlockPanel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.45)';
+        unlockPanel.style.padding = '32px 28px 24px 28px';
+        unlockPanel.style.zIndex = '10001';
+        unlockPanel.style.minWidth = '320px';
+        // Set prices for each unlock
+        const prices = {
+          'Car Factory': 500,
+          'Shoe Factory': 400,
+          'Chair Factory': 300,
+          'Oil Pump': 350
+        };
+        unlockPanel.innerHTML = `
+          <div style="font-size:1.5em;font-weight:800;color:#38bdf8;margin-bottom:18px;text-align:center;">Unlock ${type}</div>
+          <div style="font-size:1.1em;color:#e2e8f0;text-align:center;margin-bottom:18px;">Are you sure you want to unlock <b>${type}</b>?<br>Price: <span style='color:#fbbf24;font-weight:700;'>${prices[type]} Gold</span></div>
+          <div style="display:flex;justify-content:center;gap:18px;">
+            <button id="confirm-unlock-btn" style="background:#fbbf24;color:#18140a;border:none;border-radius:8px;padding:8px 18px;font-size:1em;font-weight:700;cursor:pointer;">Pay & Unlock</button>
+            <button id="cancel-unlock-btn" style="background:#334155;color:#fff;border:none;border-radius:8px;padding:8px 18px;font-size:1em;cursor:pointer;">Cancel</button>
+          </div>
+        `;
+        document.body.appendChild(unlockPanel);
+        document.getElementById('cancel-unlock-btn').onclick = function() {
+          unlockPanel.remove();
+        };
+        document.getElementById('confirm-unlock-btn').onclick = function() {
+          // Assume player has enough gold, always unlock
+          unlocks[type] = true;
+          localStorage.setItem('lands.unlocks', JSON.stringify(unlocks));
+          unlockPanel.remove();
+          // Re-render construction panel to show unlocked button
+          panel.remove();
+          showConstructionPanel(cell);
+        };
+      }
+      document.getElementById('close-construction-popup').onclick = function() {
+        panel.remove();
+      };
+    }
+    }
+    cell.addEventListener('click', function(e) {
+      if (cell.getAttribute('data-built') === 'true') return; // Prevent opening construction panel if already built
+      gatherHandler(e);
+    });
+    // Add click handler for project icon (after construction)
+    cell.querySelector('.micro-icon').addEventListener('click', function(e) {
+      let project = cell.getAttribute('data-project');
+      if (!project) return;
+      if (project === 'Car Factory') {
+        showCarFactoryPanel(cell);
+        e.stopPropagation();
+        return;
+      }
+      if (project === 'Shoe Factory') {
+        showShoeFactoryPanel(cell);
+        e.stopPropagation();
+        return;
+      }
+      // Show requirements popup
+      showRequirementsPanel(cell, project);
+      e.stopPropagation();
+    });
+    // Car Factory build options panel
+    function showCarFactoryPanel(cell) {
+  let oldPanel = document.getElementById('carfactory-popup');
+  if (oldPanel) oldPanel.remove();
+  let oldConstructionPanel = document.getElementById('construction-popup');
+  if (oldConstructionPanel) oldConstructionPanel.remove();
+      let panel = document.createElement('div');
+      panel.id = 'carfactory-popup';
+    panel.style.position = 'fixed';
+    let openPanels = document.querySelectorAll('.carfactory-popup');
+  let offset = 320 + openPanels.length * 40;
+  panel.style.top = offset + 'px';
+    panel.style.left = '50%';
+    panel.style.transform = 'translate(-50%, -50%)';
+    panel.style.background = '#1e293b';
+    panel.style.border = '3px solid #38bdf8';
+    panel.style.borderRadius = '16px';
+    panel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.45)';
+    panel.style.padding = '32px 28px 24px 28px';
+    panel.style.zIndex = '10001';
+    panel.style.minWidth = '340px';
+    panel.style.maxHeight = '480px';
+    panel.style.overflowY = 'auto';
+      const categories = window.CAR_PART_CATEGORIES || [];
+      let html = `<div style='font-size:1.5em;font-weight:800;color:#38bdf8;margin-bottom:18px;text-align:center;'>Car Factory Build Options</div>`;
+      categories.forEach(cat => {
+        html += `<div style='margin-bottom:16px;'>
+          <div style='font-size:1.1em;font-weight:700;color:#fbbf24;margin-bottom:6px;'>${cat.label}</div>
+          <div style='display:flex;flex-wrap:wrap;gap:12px;'>`;
+        cat.parts.forEach(part => {
+          html += `<div style='background:#334155;border-radius:8px;padding:10px 14px;min-width:120px;display:flex;flex-direction:column;align-items:center;'>
+            <span style='font-size:1.7em;margin-bottom:4px;'>${part.icon || ''}</span>
+            <span style='font-weight:700;color:#e2e8f0;'>${part.name}</span>
+            <span style='font-size:0.95em;color:#38bdf8;margin-bottom:2px;'>${part.desc || ''}</span>
+            <span style='font-size:0.95em;color:#fbbf24;'>${Object.entries(part.cost||{}).map(([k,v])=>`${v} ${k}`).join(', ')}</span>
+          </div>`;
+        });
+        html += `</div></div>`;
+      });
+      html += `<button id='close-carfactory-popup' style='margin-top:18px;background:#334155;color:#fff;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:1em;float:right;'>Close</button>`;
+      panel.innerHTML = html;
+      document.body.appendChild(panel);
+      document.getElementById('close-carfactory-popup').onclick = function() {
+        panel.remove();
+      };
+    }
+
+    // Shoe Factory build options panel
+    function showShoeFactoryPanel(cell) {
+      let oldPanel = document.getElementById('shoefactory-popup');
+      if (oldPanel) oldPanel.remove();
+      let panel = document.createElement('div');
+      panel.id = 'shoefactory-popup';
+      panel.style.position = 'fixed';
+      let openPanels = document.querySelectorAll('.shoefactory-popup');
+      let offset = 120 + openPanels.length * 40;
+      panel.style.top = offset + 'px';
+      panel.style.left = '50%';
+      panel.style.transform = 'translate(-50%, -50%)';
+      panel.style.background = '#1e293b';
+      panel.style.border = '3px solid #38bdf8';
+      panel.style.borderRadius = '16px';
+      panel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.45)';
+      panel.style.padding = '32px 28px 24px 28px';
+      panel.style.zIndex = '10001';
+      panel.style.minWidth = '340px';
+      const categories = window.SHOE_CATEGORIES || {};
+      let html = `<div style='font-size:1.5em;font-weight:800;color:#38bdf8;margin-bottom:18px;text-align:center;'>Shoe Factory Build Options</div>`;
+      Object.values(categories).forEach(cat => {
+        html += `<div style='margin-bottom:16px;'>
+          <div style='font-size:1.1em;font-weight:700;color:#fbbf24;margin-bottom:6px;'>${cat.label}</div>
+          <div style='display:flex;flex-wrap:wrap;gap:12px;'>`;
+        cat.parts.forEach(part => {
+          html += `<div style='background:#334155;border-radius:8px;padding:10px 14px;min-width:120px;display:flex;flex-direction:column;align-items:center;'>
+            <span style='font-size:1.7em;margin-bottom:4px;'>${part.icon || ''}</span>
+            <span style='font-weight:700;color:#e2e8f0;'>${part.name}</span>
+            <span style='font-size:0.95em;color:#fbbf24;'>${Object.entries(part.cost||{}).map(([k,v])=>`${v} ${k}`).join(', ')}</span>
+          </div>`;
+        });
+        html += `</div></div>`;
+      });
+      html += `<button id='close-shoefactory-popup' style='margin-top:18px;background:#334155;color:#fff;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:1em;float:right;'>Close</button>`;
+      panel.innerHTML = html;
+      document.body.appendChild(panel);
+      document.getElementById('close-shoefactory-popup').onclick = function() {
+        panel.remove();
+      };
+    }
+    // Requirements popup panel logic
+    function showRequirementsPanel(cell, project) {
+      let oldPanel = document.getElementById('requirements-popup');
+      if (oldPanel) oldPanel.remove();
+      let panel = document.createElement('div');
+      panel.id = 'requirements-popup';
+      panel.style.position = 'fixed';
+  // Stack requirements panels vertically
+  let openPanels = document.querySelectorAll('.requirements-popup');
+  let offset = 240 + openPanels.length * 40;
+  panel.style.top = offset + 'px';
+      panel.style.left = '50%';
+      panel.style.transform = 'translate(-50%, -50%)';
+      panel.style.background = '#1e293b';
+      panel.style.border = '3px solid #38bdf8';
+      panel.style.borderRadius = '16px';
+      panel.style.boxShadow = '0 8px 32px rgba(0,0,0,0.45)';
+      panel.style.padding = '32px 28px 24px 28px';
+      panel.style.zIndex = '9999';
+      panel.style.minWidth = '320px';
+      let emoji = project === 'Cabin' ? '🛖' : (project === 'House' ? '🏠' : '🏬');
+      panel.innerHTML = `
+        <div style="font-size:2em;text-align:center;justify-content:center;align-items:center;display:flex;">${emoji}</div>
+        <div style="font-size:1.2em;font-weight:700;color:#fbbf24;margin-bottom:12px;text-align:center;justify-content:center;align-items:center;display:flex;">${project} Requirements</div>
+        <div style="display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:18px;">
+          <span style='font-size:2em;'>🌳</span>
+          <span style='font-size:1.1em;color:#38bdf8;'>x 1 tree</span>
+          <button id='add-tree-btn' style='background:#fbbf24;color:#18140a;border:none;border-radius:8px;padding:8px 16px;font-weight:700;cursor:pointer;'>Use Tree</button>
+        </div>
+  <button id="close-requirements-popup" style="margin-top:8px;margin-bottom:0;background:#334155;color:#fff;border:none;border-radius:8px;padding:8px 18px;cursor:pointer;font-size:1em;float:right;position:relative;z-index:1001;">Cancel</button>
+      `;
+      document.body.appendChild(panel);
+      document.getElementById('close-requirements-popup').onclick = function() {
+        panel.remove();
+      };
+      document.getElementById('add-tree-btn').onclick = function() {
+    // Check inventory for tree and deduct
+    let raw = localStorage.getItem('inventory.state');
+    let data = raw ? JSON.parse(raw) : { inventory: Array(30).fill(null), equipment: {} };
+    let inv = data.inventory;
+    // F12 DevTools debug output
+    console.log('DEBUG: Inventory contents before tree check:', inv);
+    let treeIdx = -1;
+        for (let i = 0; i < inv.length; i++) {
+          let x = inv[i];
+          if (x && x.quantity > 0 && (
+            (x.emoji && (x.emoji === '🌳' || x.emoji === '🌲')) ||
+            (x.name && (x.name.toLowerCase() === 'wood' || x.name.toLowerCase().includes('tree')))
+          )) {
+            treeIdx = i;
+            break;
+          }
+        }
+        if (treeIdx === -1) {
+          alert('You do not have any trees in your inventory!');
+          return;
+        }
+        inv[treeIdx].quantity -= 1;
+        if (inv[treeIdx].quantity <= 0) inv[treeIdx] = null;
+        data.inventory = inv;
+        localStorage.setItem('inventory.state', JSON.stringify(data));
+        window.dispatchEvent(new Event('storage'));
+        if (window.inventorySystem && typeof window.inventorySystem.renderAll === 'function') {
+          window.inventorySystem.renderAll();
+        }
+        // Mark project as built
+        cell.setAttribute('data-built', 'true');
+        if (project === 'Warehouse') {
+          cell.querySelector('.micro-icon').style.filter = '';
+          // Remove any previous warehouse panel
+          let oldPanel = document.getElementById('warehouse-panel');
+          if (oldPanel && oldPanel.parentNode) oldPanel.parentNode.removeChild(oldPanel);
+          // Add warehouse slots as a separate panel below the tile grid and inventory panel
+          let warehousePanel = document.createElement('div');
+          warehousePanel.id = 'warehouse-panel';
+          warehousePanel.className = 'panel';
+          warehousePanel.style.marginTop = '0';
+          warehousePanel.style.background = '#0b1220';
+          warehousePanel.style.border = '2px solid #fbbf24';
+          warehousePanel.style.borderRadius = '48px';
+          warehousePanel.style.padding = '25px';
+          warehousePanel.style.maxWidth = '560px';
+          warehousePanel.style.display = 'inline-block';
+          warehousePanel.style.verticalAlign = 'top';
+            // Manual coordinate control
+            warehousePanel.style.position = 'absolute';
+            warehousePanel.style.left = '900px'; // X coordinate
+            warehousePanel.style.top = '139px';   // Y coordinate
+          // Render warehouse slots with their contents (always from localStorage)
+          function renderWarehouseSlots() {
+            let warehouseRaw2 = localStorage.getItem('warehouse.state');
+            let warehouse2 = warehouseRaw2 ? JSON.parse(warehouseRaw2) : { slots: Array(60).fill(null) };
+            warehousePanel.innerHTML = `<div style='font-size:1.3em;font-weight:700;color:#fbbf24;text-align:center;margin-bottom:10px;'>Warehouse (60 slots)</div>` +
+              `<div id='warehouseSlotsGrid' style='display:grid;grid-template-columns:repeat(10,1fr);gap:3px;'>` +
+              warehouse2.slots.map((slot,i)=>
+             `<div class='warehouse-slot' data-slot='${i}' style='width:44px;height:44px;background:${slot ? '#166534' : '#334155'};border-radius:8px;border:1px solid #38bdf8;display:flex;align-items:center;justify-content:center;color:${slot ? '#fbbf24' : '#e2e8f0'};font-size:1.65em;cursor:pointer;'>${slot ? (slot.emoji || '🌲') : (i+1)}</div>`
+              ).join('') +
+              `</div>`;
+            // Attach click handlers immediately after rendering
+            let slots = warehousePanel.querySelectorAll('.warehouse-slot');
+            slots.forEach(slot => {
+              slot.addEventListener('click', function() {
+                let slotIdx = parseInt(slot.getAttribute('data-slot'));
+                let warehouseRaw = localStorage.getItem('warehouse.state');
+                let warehouse = warehouseRaw ? JSON.parse(warehouseRaw) : { slots: Array(60).fill(null) };
+                let invRaw = localStorage.getItem('inventory.state');
+                let invData = invRaw ? JSON.parse(invRaw) : { inventory: Array(30).fill(null), equipment: {} };
+                let inv = invData.inventory;
+                // If slot is filled, withdraw to shared inventory
+                if (warehouse.slots[slotIdx]) {
+                  if (!warehouse.slots[slotIdx].fromLand) {
+                    alert('Only warehouse resources can be withdrawn');
+                    return;
+                  }
+                  let sharedRaw = localStorage.getItem('inventory.state');
+                  let sharedData = sharedRaw ? JSON.parse(sharedRaw) : { inventory: Array(30).fill(null), equipment: {} };
+                  let sharedInv = sharedData.inventory;
+                  let emptyIdx = sharedInv.findIndex(x => !x);
+                  if (emptyIdx === -1) {
+                    alert('Inventory full!');
+                    return;
+                  }
+                  sharedInv[emptyIdx] = { ...warehouse.slots[slotIdx] };
+                  warehouse.slots[slotIdx] = null;
+                  localStorage.setItem('warehouse.state', JSON.stringify(warehouse));
+                  localStorage.setItem('inventory.state', JSON.stringify(sharedData));
+                  if (window.inventorySystem && typeof window.inventorySystem.renderAll === 'function') {
+                    window.inventorySystem.renderAll();
+                  }
+                  renderWarehouseSlots();
+                  window.dispatchEvent(new Event('storage'));
+                  return;
+                }
+                  // If slot is empty, deposit any resource from inventory
+                  let resIdx = inv.findIndex(x => x && x.quantity > 0 && x.fromLand);
+                  if (resIdx === -1) {
+                    alert('No resources in inventory!');
+                    return;
+                  }
+                  let resItem = inv[resIdx];
+                  warehouse.slots[slotIdx] = { name: resItem.name, emoji: resItem.emoji, quantity: 1, fromLand: true };
+                  resItem.quantity -= 1;
+                  if (resItem.quantity <= 0) inv[resIdx] = null;
+                  localStorage.setItem('warehouse.state', JSON.stringify(warehouse));
+                  localStorage.setItem('inventory.state', JSON.stringify(invData));
+                  renderWarehouseSlots();
+              });
+            });
+          }
+          renderWarehouseSlots();
+          // Re-render warehouse slots on storage event (for refresh and sync)
+          window.addEventListener('storage', function(e) {
+            if (e.key === 'warehouse.state') {
+              renderWarehouseSlots();
+            }
+          });
+          // Find the main flex row and append the warehouse panel at the end
+          let panelRow = document.querySelector('.panel-row');
+          if (panelRow) {
+            // Insert warehouse panel after inventoryPanel for right-side placement
+            const inventoryPanel = document.getElementById('inventoryPanel');
+            if (inventoryPanel && inventoryPanel.parentNode === panelRow) {
+              panelRow.insertBefore(warehousePanel, inventoryPanel.nextSibling);
+            } else {
+              panelRow.appendChild(warehousePanel);
+            }
+          } else {
+            document.body.appendChild(warehousePanel);
+          }
+          // Make warehouse slots interactive: allow moving wood from inventory
+          setTimeout(() => {
+            let slots = warehousePanel.querySelectorAll('.warehouse-slot');
+            slots.forEach(slot => {
+              slot.addEventListener('click', function() {
+                let slotIdx = parseInt(slot.getAttribute('data-slot'));
+                let warehouseRaw = localStorage.getItem('warehouse.state');
+                let warehouse = warehouseRaw ? JSON.parse(warehouseRaw) : { slots: Array(60).fill(null) };
+                let invRaw = localStorage.getItem('inventory.state');
+                let invData = invRaw ? JSON.parse(invRaw) : { inventory: Array(30).fill(null), equipment: {} };
+                let inv = invData.inventory;
+                // If slot is filled, withdraw to shared inventory
+                if (warehouse.slots[slotIdx]) {
+                  if (!warehouse.slots[slotIdx].fromLand) {
+                    alert('Only warehouse resources can be withdrawn');
+                    return;
+                  }
+                  // Move wood to shared inventory
+                  let sharedRaw = localStorage.getItem('inventory.state');
+                  let sharedData = sharedRaw ? JSON.parse(sharedRaw) : { inventory: Array(30).fill(null), equipment: {} };
+                  let sharedInv = sharedData.inventory;
+                  let emptyIdx = sharedInv.findIndex(x => !x);
+                  if (emptyIdx === -1) {
+                    alert('Inventory full!');
+                    return;
+                  }
+                  sharedInv[emptyIdx] = { ...warehouse.slots[slotIdx] };
+                  warehouse.slots[slotIdx] = null;
+                  localStorage.setItem('warehouse.state', JSON.stringify(warehouse));
+                  localStorage.setItem('inventory.state', JSON.stringify(sharedData));
+                  // Debug: Log state after withdrawal
+                  console.log('Warehouse after withdrawal:', warehouse);
+                  console.log('Inventory after withdrawal:', sharedData);
+                  if (window.inventorySystem && typeof window.inventorySystem.renderAll === 'function') {
+                    window.inventorySystem.renderAll();
+                  }
+                  renderWarehouseSlots();
+                  // Force inventory sync event for other tabs/pages
+                  window.dispatchEvent(new Event('storage'));
+                  // Try explicit UI refresh for inventory panel
+                  const inventoryPanel = document.getElementById('inventoryPanel');
+                  if (inventoryPanel) {
+                    inventoryPanel.innerHTML = '';
+                    if (window.inventorySystem && typeof window.inventorySystem.renderAll === 'function') {
+                      window.inventorySystem.renderAll();
+                    }
+                  }
+                  return;
+                }
+                // If slot is empty, deposit wood from inventory
+                let woodIdx = inv.findIndex(x => x && x.quantity > 0 && x.fromLand && ((x.emoji && (x.emoji === '🌳' || x.emoji === '🌲')) || (x.name && (x.name.toLowerCase() === 'wood' || x.name.toLowerCase().includes('tree')))));
+                if (woodIdx === -1) {
+                  alert('No wood in inventory!');
+                  return;
+                }
+                // Move one wood to warehouse slot
+                let woodItem = inv[woodIdx];
+                warehouse.slots[slotIdx] = { name: woodItem.name, emoji: woodItem.emoji, quantity: 1, fromLand: true };
+                woodItem.quantity -= 1;
+                if (woodItem.quantity <= 0) inv[woodIdx] = null;
+                localStorage.setItem('warehouse.state', JSON.stringify(warehouse));
+                localStorage.setItem('inventory.state', JSON.stringify(invData));
+                renderWarehouseSlots();
+              });
+            });
+          }, 100);
+        }
+        panel.remove();
+      };
+    }
+    // Show warehouse slots when built
+    function showWarehouseSlots(cell) {
+      // No longer needed: warehouse slots are now rendered directly in the micro-cell
+    }
+  });
+}
+document.addEventListener('DOMContentLoaded', renderDistrictTile);
+// Reset unlocks for build options only on page refresh
+document.addEventListener('DOMContentLoaded', function() {
+  localStorage.setItem('lands.unlocks', JSON.stringify({}));
+});
+window.addEventListener('storage', function(e) {
+  if (e.key === 'lands.tiles.' + (new URLSearchParams(window.location.search).get('district') || '')) renderDistrictTile();
+});
+window.addEventListener('popstate', renderDistrictTile);
+window.addEventListener('hashchange', renderDistrictTile);
+</script>
+</body>
+</html>
