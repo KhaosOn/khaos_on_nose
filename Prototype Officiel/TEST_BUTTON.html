@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Add Account Button</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+        .test-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+        .test-section {
+            margin: 20px 0;
+            padding: 20px;
+            background: #f9f9f9;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 20px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            margin: 5px;
+        }
+        button:hover {
+            background: #2980b9;
+        }
+        .status {
+            margin-top: 15px;
+            padding: 10px;
+            background: #e8f8f5;
+            border-left: 4px solid #27ae60;
+            border-radius: 4px;
+        }
+        .error {
+            background: #fadbd8;
+            border-left-color: #e74c3c;
+        }
+        .info {
+            background: #ebf5fb;
+            border-left-color: #3498db;
+        }
+        pre {
+            background: #2c3e50;
+            color: #ecf0f1;
+            padding: 15px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 Add Account Button Test</h1>
+        
+        <div class="test-section">
+            <h2>Test 1: Open the Application</h2>
+            <p>1. Open <strong>index.html</strong> in your browser</p>
+            <p>2. Click the <strong>User Account icon</strong> in the top-right corner</p>
+            <p>3. If not logged in, create your first account using the "Quick Register" form</p>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test 2: Add Another Account</h2>
+            <p>Once logged in:</p>
+            <ol>
+                <li>The dropdown should show your current account</li>
+                <li>Look for the "All Accounts" section</li>
+                <li>Click the <strong>"+ Add Another Account"</strong> button</li>
+                <li>A prompt should appear asking for a username</li>
+                <li>Enter a username (e.g., "Player2")</li>
+                <li>Click OK</li>
+                <li>You should see a success alert</li>
+                <li>The new account should appear in the account list</li>
+            </ol>
+        </div>
+        
+        <div class="test-section">
+            <h2>Test 3: Verify Account Separation</h2>
+            <button onclick="runAccountTest()">Run Account Separation Test</button>
+            <div id="testResults"></div>
+        </div>
+        
+        <div class="test-section">
+            <h2>Debug Console</h2>
+            <p>Open the browser console (F12) and look for these messages:</p>
+            <pre>
+[DEBUG] Attaching event listener to createNewAccountBtn
+[DEBUG] Event handler attached successfully to createNewAccountBtn
+[DEBUG] Add Another Account clicked!
+[DEBUG] showCreateAccountModal called
+[DEBUG] User entered username: Player2
+[DEBUG] Creating account for: Player2
+[DEBUG] Account created successfully
+            </pre>
+        </div>
+        
+        <div class="test-section">
+            <h2>Manual Debug Commands</h2>
+            <p>Open the browser console and run these commands to debug:</p>
+            <button onclick="checkButton()">Check Button Exists</button>
+            <button onclick="checkListener()">Check Listener Attached</button>
+            <button onclick="forceAttach()">Force Attach Listener</button>
+            <button onclick="showAllAccounts()">Show All Accounts</button>
+            <div id="debugOutput"></div>
+        </div>
+    </div>
+
+    <script>
+        function runAccountTest() {
+            const results = document.getElementById('testResults');
+            results.innerHTML = '<div class="status info">Running tests...</div>';
+            
+            setTimeout(() => {
+                let html = '';
+                
+                // Check if accountManager exists
+                if (typeof accountManager !== 'undefined') {
+                    html += '<div class="status">✅ accountManager exists</div>';
+                    
+                    // Check accounts
+                    const accountCount = accountManager.accounts.size;
+                    html += `<div class="status">✅ Found ${accountCount} account(s)</div>`;
+                    
+                    // List all accounts
+                    accountManager.accounts.forEach((account, username) => {
+                        html += `<div class="status info">
+                            <strong>${username}</strong><br>
+                            Balance: ${account.balance.eth} ETH<br>
+                            Portfolio: ${JSON.stringify(account.portfolio, null, 2).substring(0, 100)}...
+                        </div>`;
+                    });
+                    
+                } else {
+                    html += '<div class="status error">❌ accountManager not found</div>';
+                }
+                
+                results.innerHTML = html;
+            }, 500);
+        }
+        
+        function checkButton() {
+            const output = document.getElementById('debugOutput');
+            const btn = document.getElementById('createNewAccountBtn');
+            
+            if (btn) {
+                output.innerHTML = `<div class="status">✅ Button found!<br>
+                    ID: ${btn.id}<br>
+                    Visible: ${btn.offsetParent !== null}<br>
+                    Listener attached: ${btn.dataset.listenerAttached || 'false'}</div>`;
+            } else {
+                output.innerHTML = '<div class="status error">❌ Button NOT found in DOM</div>';
+            }
+        }
+        
+        function checkListener() {
+            const output = document.getElementById('debugOutput');
+            const btn = document.getElementById('createNewAccountBtn');
+            
+            if (btn) {
+                const hasListener = btn.dataset.listenerAttached === 'true';
+                if (hasListener) {
+                    output.innerHTML = '<div class="status">✅ Listener is attached</div>';
+                } else {
+                    output.innerHTML = '<div class="status error">❌ Listener NOT attached</div>';
+                }
+            } else {
+                output.innerHTML = '<div class="status error">❌ Button not found</div>';
+            }
+        }
+        
+        function forceAttach() {
+            const output = document.getElementById('debugOutput');
+            
+            if (typeof landSeaApp !== 'undefined') {
+                landSeaApp.ensureCreateAccountButtonListener();
+                output.innerHTML = '<div class="status">✅ Attempted to attach listener</div>';
+            } else if (typeof window.landSeaApp !== 'undefined') {
+                window.landSeaApp.ensureCreateAccountButtonListener();
+                output.innerHTML = '<div class="status">✅ Attempted to attach listener</div>';
+            } else {
+                output.innerHTML = '<div class="status error">❌ landSeaApp not found</div>';
+            }
+        }
+        
+        function showAllAccounts() {
+            const output = document.getElementById('debugOutput');
+            
+            if (typeof accountManager !== 'undefined') {
+                let html = '<div class="status">All Accounts:<br>';
+                accountManager.accounts.forEach((acc, username) => {
+                    html += `<strong>${username}</strong>: ${acc.balance.eth} ETH<br>`;
+                });
+                html += '</div>';
+                output.innerHTML = html;
+            } else {
+                output.innerHTML = '<div class="status error">❌ accountManager not found</div>';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,83 @@
+<!-- MAIN MODAL OVERLAY -->
+<div style="position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; 
+     background: rgba(0,0,0,0.8); display: flex; align-items: center;
+     justify-content: center; z-index: 10000;">
+     
+    <!-- DASHBOARD CONTENT BOX -->
+    <div style="background: white; padding: 20px; border-radius: 10px; 
+         max-width: 900px; width: 95%; max-height: 90vh; overflow-y: auto;">
+         
+        <!-- HEADER WITH TITLE AND CLOSE BUTTON -->
+        <div style="display: flex; justify-content: space-between; align-items: center; 
+             margin-bottom: 20px; border-bottom: 2px solid #eee; padding-bottom: 10px;">
+            <h2>🎮 Investment Dashboard</h2>
+            <button id="closeBtn">✕</button>
+        </div>
+        
+        <!-- TAB NAVIGATION -->
+        <div style="display: flex; margin-bottom: 20px; border-bottom: 1px solid #ddd;">
+            <!-- Tab buttons here -->
+        </div>
+        
+        <!-- TAB CONTENT AREAS -->
+        <!-- Content divs here -->
+        
+    </div>
+</div>
+
+<!-- TAB BUTTONS -->
+<div style="display: flex; margin-bottom: 20px; border-bottom: 1px solid #ddd;">
+    <button class="dashboard-tab active" data-tab="character">Character</button>
+    <button class="dashboard-tab" data-tab="nfts">My NFTs</button>
+    <button class="dashboard-tab" data-tab="generate">Generate NFTs</button>
+    <button class="dashboard-tab" data-tab="resources">Resources</button>
+    <button class="dashboard-tab" data-tab="minting">Minting</button>
+</div>
+
+<!-- CHARACTER TAB -->
+<div id="characterTabContent" class="tab-content" style="display: block;">
+    <!-- Character info content -->
+</div>
+
+<!-- NFTS TAB -->
+<div id="nftsTabContent" class="tab-content" style="display: none;">
+    <!-- NFT collection content -->
+</div>
+
+<!-- GENERATE TAB -->
+<div id="generateTabContent" class="tab-content" style="display: none;">
+    <!-- NFT generation content -->
+</div>
+
+<!-- RESOURCES TAB -->
+<div id="resourcesTabContent" class="tab-content" style="display: none;">
+    <!-- Resource inventory content -->
+</div>
+
+<!-- MINTING TAB -->
+<div id="mintingTabContent" class="tab-content" style="display: none;">
+    <!-- NFT minting content -->
+</div>
+
+// Tab switching logic
+modal.querySelectorAll('.dashboard-tab').forEach(tab => {
+    tab.addEventListener('click', () => {
+        // Update tab styles (inactive)
+        modal.querySelectorAll('.dashboard-tab').forEach(t => {
+            t.style.background = '#f8f9fa';
+            t.style.color = '#333';
+        });
+        
+        // Active tab style
+        tab.style.background = '#007bff';
+        tab.style.color = 'white';
+        
+        // Hide all content
+        modal.querySelectorAll('.tab-content').forEach(content => {
+            content.style.display = 'none';
+        });
+        
+        // Show selected content
+        modal.querySelector(`#${tab.dataset.tab}TabContent`).style.display = 'block';
+    });
+});

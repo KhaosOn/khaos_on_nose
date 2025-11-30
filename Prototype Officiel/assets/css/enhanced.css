@@ -1,0 +1,546 @@
+/* ==========================================
+   ADDITIONAL COMPONENTS & STATES
+   Extended styling for interactive elements
+   ========================================== */
+
+/* ==========================================
+   LOADING STATES
+   ========================================== */
+.nft-grid.loading {
+    opacity: 0.6;
+    pointer-events: none;
+    position: relative;
+}
+
+.nft-grid.loading::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 40px;
+    height: 40px;
+    border: 3px solid var(--gray-300);
+    border-top-color: var(--primary-blue);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==========================================
+   EMPTY STATE
+   ========================================== */
+.empty-state {
+    text-align: center;
+    padding: var(--spacing-3xl);
+    color: var(--gray-600);
+    grid-column: 1 / -1;
+}
+
+.empty-state-icon {
+    font-size: 4rem;
+    color: var(--gray-400);
+    margin-bottom: var(--spacing-lg);
+}
+
+.empty-state h3 {
+    font-size: 1.5rem;
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-md);
+}
+
+.empty-state p {
+    font-size: 1rem;
+    margin-bottom: var(--spacing-xl);
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.clear-filters-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.clear-filters-btn:hover {
+    background: var(--primary-blue-hover);
+    transform: translateY(-1px);
+}
+
+/* ==========================================
+   ENHANCED LAND CARDS
+   ========================================== */
+.land-auction-badge {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: var(--warning);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--border-radius-sm);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+.land-resources {
+    margin: var(--spacing-md) 0;
+    display: none;
+}
+
+.resources-header {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-700);
+    margin-bottom: var(--spacing-sm);
+}
+
+.resources-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-xs);
+}
+
+.resource-badge {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: var(--border-radius-sm);
+    font-size: 0.75rem;
+    font-weight: var(--font-weight-medium);
+}
+
+.resource-badge i {
+    font-size: 0.5rem;
+}
+
+.auction-timer {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+    font-size: 0.75rem;
+    color: var(--warning);
+    margin-top: var(--spacing-xs);
+}
+
+.land-metadata {
+    display: none;
+    justify-content: space-between;
+    padding-top: var(--spacing-md);
+    border-top: var(--border-width) solid var(--gray-200);
+    font-size: 0.75rem;
+    color: var(--gray-500);
+}
+
+.metadata-item {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-xs);
+}
+
+/* ==========================================
+   WALLET CONNECTION
+   ========================================== */
+.wallet-btn.connected {
+    background: var(--success);
+    border-color: var(--success);
+}
+
+.wallet-btn.connected:hover {
+    background: #0d9488;
+}
+
+/* ==========================================
+   DETAILED LAND VIEW (MODAL)
+   ========================================== */
+.land-detail-view {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--spacing-xl);
+}
+
+@media (max-width: 768px) {
+    .land-detail-view {
+        grid-template-columns: 1fr;
+    }
+}
+
+.land-detail-image {
+    position: relative;
+}
+
+.land-detail-image img {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    border-radius: var(--border-radius-lg);
+}
+
+.image-overlay {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+}
+
+.rarity-badge {
+    padding: var(--spacing-sm) var(--spacing-md);
+    color: var(--white);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    border-radius: var(--border-radius-md);
+    text-transform: uppercase;
+}
+
+.land-detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+}
+
+.detail-section h4 {
+    font-size: 1.125rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-md);
+    border-bottom: 2px solid var(--primary-blue);
+    padding-bottom: var(--spacing-sm);
+}
+
+.detail-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--spacing-md);
+}
+
+.detail-stat {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xs);
+}
+
+.stat-label {
+    font-size: 0.75rem;
+    color: var(--gray-500);
+    text-transform: uppercase;
+    font-weight: var(--font-weight-medium);
+}
+
+.stat-value {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+}
+
+.resources-detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-md);
+}
+
+.resource-detail-item {
+    display: flex;
+    gap: var(--spacing-md);
+    padding: var(--spacing-md);
+    background: var(--gray-50);
+    border-radius: var(--border-radius-md);
+}
+
+.resource-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--white);
+}
+
+.resource-info h5 {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin-bottom: var(--spacing-xs);
+}
+
+.resource-info p {
+    font-size: 0.75rem;
+    color: var(--gray-600);
+    margin-bottom: var(--spacing-xs);
+}
+
+.resource-rarity {
+    font-size: 0.6875rem;
+    padding: 2px var(--spacing-xs);
+    background: var(--gray-200);
+    color: var(--gray-700);
+    border-radius: var(--border-radius-sm);
+    text-transform: uppercase;
+    font-weight: var(--font-weight-medium);
+}
+
+.features-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--spacing-sm);
+}
+
+.feature-tag {
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--light-blue);
+    color: var(--primary-blue);
+    border-radius: var(--border-radius-md);
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+}
+
+.purchase-info {
+    padding: var(--spacing-lg);
+    background: var(--gray-50);
+    border-radius: var(--border-radius-lg);
+    border: 2px solid var(--primary-blue);
+}
+
+.price-display {
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+}
+
+.price-eth {
+    font-size: 2rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--gray-900);
+    display: block;
+}
+
+.price-usd {
+    font-size: 1rem;
+    color: var(--gray-600);
+    margin-top: var(--spacing-xs);
+}
+
+.auction-info {
+    margin-bottom: var(--spacing-lg);
+    padding: var(--spacing-md);
+    background: var(--white);
+    border-radius: var(--border-radius-md);
+}
+
+.auction-info p {
+    margin-bottom: var(--spacing-sm);
+    font-size: 0.875rem;
+}
+
+.auction-end-time {
+    color: var(--warning);
+    font-weight: var(--font-weight-semibold);
+}
+
+.purchase-btn {
+    width: 100%;
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-lg);
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--spacing-sm);
+}
+
+.purchase-btn:hover {
+    background: var(--primary-blue-hover);
+    transform: translateY(-2px);
+}
+
+.purchase-btn.bid-btn {
+    background: var(--warning);
+}
+
+.purchase-btn.bid-btn:hover {
+    background: #d97706;
+}
+
+/* ==========================================
+   VIEW MODES
+   ========================================== */
+.nft-grid.view-list {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+}
+
+.view-list .land-card {
+    display: grid;
+    grid-template-columns: 300px 1fr;
+    gap: var(--spacing-lg);
+}
+
+.view-list .land-card-image {
+    height: 200px;
+}
+
+.view-list .land-card-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+@media (max-width: 768px) {
+    .view-list .land-card {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================
+   ANIMATIONS
+   ========================================== */
+.land-card {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all var(--transition-normal);
+}
+
+.land-card.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.hero-stats .stat {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeInUp 0.6s ease-out forwards;
+}
+
+.hero-stats .stat:nth-child(1) { animation-delay: 0.1s; }
+.hero-stats .stat:nth-child(2) { animation-delay: 0.2s; }
+.hero-stats .stat:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ==========================================
+   SCROLL ANIMATIONS
+   ========================================== */
+.filters-container {
+    opacity: 0;
+    transform: translateY(-10px);
+    transition: all var(--transition-normal);
+}
+
+.filters-container.animate-in {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* ==========================================
+   RESPONSIVE ENHANCEMENTS
+   ========================================== */
+@media (max-width: 640px) {
+    .land-detail-view {
+        gap: var(--spacing-lg);
+    }
+    
+    .detail-stats-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .features-list {
+        justify-content: center;
+    }
+    
+    .price-eth {
+        font-size: 1.5rem;
+    }
+    
+    .resource-detail-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .resource-icon {
+        align-self: center;
+    }
+}
+
+/* ==========================================
+   ACCESSIBILITY IMPROVEMENTS
+   ========================================== */
+.land-card:focus-within {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+.nav-link:focus,
+.filter-select:focus,
+.land-buy-btn:focus {
+    outline: 2px solid var(--primary-blue);
+    outline-offset: 2px;
+}
+
+/* Reduced motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    .land-card,
+    .hero-stats .stat,
+    .filters-container {
+        animation: none;
+        transition: none;
+    }
+    
+    .land-card:hover {
+        transform: none;
+    }
+    
+    .purchase-btn:hover,
+    .load-more-btn:hover {
+        transform: none;
+    }
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+@media print {
+    .navbar,
+    .hero-banner,
+    .filters-section,
+    .load-more-container,
+    .footer {
+        display: none;
+    }
+    
+    .land-card {
+        break-inside: avoid;
+        margin-bottom: var(--spacing-lg);
+    }
+    
+    .land-card-image img {
+        max-height: 150px;
+    }
+}

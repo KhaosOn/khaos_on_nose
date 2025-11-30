@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+        <!-- Initialization script moved to bottom for robust loading -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LandSea - NFT Land Trading Marketplace</title>
+    <link rel="stylesheet" href="assets/css/main.css">
+    <link rel="stylesheet" href="assets/css/components.css">
+    <link rel="stylesheet" href="assets/css/enhanced.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/map.css">
+    <link rel="stylesheet" href="assets/css/addAccountFix.css">
+    <link rel="stylesheet" href="assets/css/unlock.css">
+    <link rel="stylesheet" href="assets/css/skillsModal.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation Header -->
+    <!-- Fixed Add Account Button -->
+    <button class="add-account-fix-btn" id="addAccountFixBtn">
+        <i class="fas fa-user-plus"></i> Add Account
+    </button>
+    <!-- Fixed Switch Account Button -->
+    <button class="switch-account-fix-btn" id="switchAccountFixBtn">
+        <i class="fas fa-repeat"></i> Switch Account
+    </button>
+    <nav class="navbar">
+        <div class="nav-container">
+            <!-- Logo Section -->
+            <div class="nav-left">
+                <a href="#" class="logo">
+                    <i class="fas fa-mountain"></i>
+                    <span>LandSea</span>
+                </a>
+                
+                <!-- Primary Navigation -->
+                <div class="nav-links">
+                    <a href="#" class="nav-link active">
+                        <i class="fas fa-compass"></i>
+                        Explore
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-map"></i>
+                        Map
+                    </a>
+                    <a href="#" class="nav-link">
+                        <i class="fas fa-chart-line"></i>
+                        Stats
+                    </a>
+                    <a href="#" class="nav-link" id="sportsMenuBtn">
+                        <i class="fas fa-trophy"></i>
+                        Sports
+                    </a>
+                    <a href="#" class="nav-link" id="skillsMenuBtn">
+                        <i class="fas fa-dumbbell"></i>
+                        Skills
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Search Bar -->
+            <div class="nav-center">
+                <div class="search-container">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" placeholder="Search lands, towns, or collections..." class="search-input">
+                    <div class="search-filters">
+                        <button class="filter-btn">
+                            <i class="fas fa-filter"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- User Actions -->
+            <div class="nav-right">
+                <button class="nav-btn icon-btn" id="dashboardBtn">
+                    <i class="fas fa-chart-line"></i>
+                </button>
+                
+                <!-- User Account Dropdown -->
+                <div class="user-account-dropdown">
+                    <button class="nav-btn icon-btn user-menu-btn" id="userAccountBtn">
+                        <i class="fas fa-user"></i>
+                        <i class="fas fa-chevron-down"></i>
+                    </button>
+                    <div class="user-dropdown-menu" id="userDropdownMenu">
+                        <div class="dropdown-section" id="guestSection">
+                            <h4>Account Management</h4>
+                            
+                            <!-- Quick Login Form -->
+                            <form class="quick-auth-form" id="quickLoginForm">
+                                <h5>Login to Existing Account</h5>
+                                <input type="text" id="quickUsername" placeholder="Enter username" required>
+                                <button type="submit" class="auth-action-btn">Login</button>
+                            </form>
+                            
+                            <!-- Quick Register Form -->
+                            <form class="quick-auth-form" id="quickRegisterForm">
+                                <h5>Create New Account</h5>
+                                <input type="text" id="quickNewUsername" placeholder="Choose username" required>
+                                <button type="submit" class="auth-action-btn secondary">Create Account</button>
+                            </form>
+                            
+                            <!-- Reset Game Section -->
+                            <div class="reset-game-section">
+                                <button class="user-action-btn danger" id="resetGameGuestBtn">
+                                    <i class="fas fa-trash"></i> Reset All Data
+                                </button>
+                                <small>This will delete all accounts and game data</small>
+                            </div>
+                        </div>
+                        <div class="dropdown-section hidden" id="userInfo">
+                            <!-- Current User Info -->
+                            <div class="current-user-info">
+                                <div class="user-avatar">
+                                    <i class="fas fa-user-circle"></i>
+                                </div>
+                                <div class="user-details">
+                                    <span class="username" id="currentUsername">Guest</span>
+                                    <div class="user-stats">
+                                        <small>Towns: <span id="userTowns">0</span></small>
+                                        <small>Spent: <span id="userSpent">0</span> Crypto</small>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Account Switcher -->
+                            <div class="account-switcher">
+                                <h5><i class="fas fa-users"></i> All Accounts</h5>
+                                <div class="account-list" id="accountList">
+                                    <!-- Account items will be populated here -->
+                                </div>
+                                <button class="add-account-btn" id="createNewAccountBtn">
+                                    <i class="fas fa-plus"></i> Add Another Account
+                                </button>
+                            </div>
+                            
+                            <div class="user-actions">
+                                <button class="user-action-btn secondary" id="logoutBtn">
+                                    <i class="fas fa-sign-out-alt"></i> Sign Out
+                                </button>
+                                <button class="user-action-btn danger" id="resetGameBtn">
+                                    <i class="fas fa-trash"></i> Reset All Data
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="wallet-section">
+                    <button class="wallet-btn">
+                        <i class="fas fa-wallet"></i>
+                        Connect Wallet
+                    </button>
+                </div>
+                <button class="nav-btn mobile-menu-btn">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Banner -->
+    <section class="hero-banner">
+        <div class="hero-content">
+            <div class="hero-text">
+                <h1>Discover, Trade & Conquer</h1>
+                <p>The premier marketplace for NFT lands across mystical realms. Build your empire, trade resources, and explore new territories.</p>
+                <div class="hero-stats">
+                    <div class="stat">
+                        <span class="stat-number">2.5K+</span>
+                        <span class="stat-label">Lands Traded</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">150+</span>
+                        <span class="stat-label">Active Towns</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-number">1.2K+</span>
+                        <span class="stat-label">Landowners</span>
+                    </div>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-land-preview">
+                    <div class="featured-land">
+                        <img src="https://via.placeholder.com/300x200/4f46e5/ffffff?text=Featured+Land" alt="Featured Land">
+                        <div class="land-info">
+                            <h3>Crystal Peaks Manor</h3>
+                            <p>Rare gem-producing estate</p>
+                            <span class="price">15.5 ETH</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Filters Section -->
+
+    <!-- Skills Modal -->
+    <div id="skillsModal" class="skills-modal-overlay hidden">
+        <div class="skills-modal-content">
+            <div class="skills-modal-header">
+                <h2><i class="fas fa-trophy"></i> Player Skills & Stats</h2>
+                <button class="skills-modal-close" id="closeSkillsModal" title="Close">&times;</button>
+            </div>
+            <div class="skills-modal-body">
+                <div class="skills-tabs">
+                    <button class="skills-tab-btn active" data-tab="skillsTab"><i class="fas fa-star"></i> Skills</button>
+                    <button class="skills-tab-btn" data-tab="statsTab"><i class="fas fa-chart-bar"></i> Stats</button>
+                    <button class="skills-tab-btn" data-tab="experienceTab"><i class="fas fa-chart-line"></i> Experience</button>
+                    <button class="skills-tab-btn" data-tab="inventoryTab"><i class="fas fa-box"></i> Inventory</button>
+                </div>
+                <div class="skills-tab-content" id="skillsTab">
+                    <!-- Removed tab-header-banner for compact view -->
+                    <ul id="skillsList">
+                        <!-- Skills will be populated here -->
+                    </ul>
+                </div>
+                <div class="skills-tab-content hidden" id="statsTab">
+                    <h3>Stats</h3>
+                    <ul id="statsList">
+                        <li><strong>Strength:</strong> <span id="statStrength">10</span></li>
+                        <li><strong>Dexterity:</strong> <span id="statDexterity">10</span></li>
+                        <li><strong>Endurance:</strong> <span id="statEndurance">10</span></li>
+                        <li><strong>Intelligence:</strong> <span id="statIntelligence">10</span></li>
+                        <li><strong>Wisdom:</strong> <span id="statWisdom">10</span></li>
+                        <li><strong>Carry Capacity:</strong> <span id="statCarryCapacity">300</span></li>
+                    </ul>
+                </div>
+                <div class="skills-tab-content hidden" id="experienceTab">
+                    <h3>Experience</h3>
+                    <ul id="experienceList">
+                        <li><strong>XP:</strong> <span id="playerXP">0</span></li>
+                        <li><strong>Level:</strong> <span id="playerLevel">1</span></li>
+                        <li><strong>XP to Next Level:</strong> <span id="xpToNextLevel">100</span></li>
+                    </ul>
+                </div>
+                <div class="skills-tab-content hidden" id="inventoryTab">
+                    <h3>Inventory</h3>
+                    <ul id="inventoryList">
+                        <!-- Inventory items will be populated here -->
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+        <section class="filters-section">
+            <div class="container">
+                <div class="filters-header">
+                    <h2>Browse Lands</h2>
+                    <div class="view-controls">
+                        <button class="view-btn active" data-view="grid">
+                            <i class="fas fa-th-large"></i>
+                        </button>
+                        <button class="view-btn" data-view="list">
+                            <i class="fas fa-list"></i>
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="filters-container">
+                    <!-- Town Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Location</label>
+                        <select class="filter-select" id="locationFilter">
+                            <option value="">All Locations</option>
+                            <option value="country">Country</option>
+                            <option value="provinces">Provinces</option>
+                            <option value="towns">Towns</option>
+                            <option value="lands">Lands</option>
+                            <option value="speed">Speed</option>
+                            <option value="staking_nfts">Staking NFTs</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Land Type Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Land Type</label>
+                        <select class="filter-select" id="typeFilter">
+                            <option value="">All Types</option>
+                            <option value="forest">Forest</option>
+                            <option value="quarry">Quarry</option>
+                            <option value="mine">Mine</option>
+                            <option value="farm">Farm</option>
+                            <option value="mystical">Mystical</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Price Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Price Range</label>
+                        <select class="filter-select" id="priceFilter">
+                            <option value="">All Prices</option>
+                            <option value="0-5">0 - 5 ETH</option>
+                            <option value="5-15">5 - 15 ETH</option>
+                            <option value="15-50">15 - 50 ETH</option>
+                            <option value="50+">50+ ETH</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Status Filter -->
+                    <div class="filter-group">
+                        <label class="filter-label">Status</label>
+                        <select class="filter-select" id="statusFilter">
+                            <option value="">All Status</option>
+                            <option value="for-sale">For Sale</option>
+                            <option value="auction">Auction</option>
+                            <option value="new">New Listings</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Sort Options -->
+                    <div class="filter-group">
+                        <label class="filter-label">Sort By</label>
+                        <select class="filter-select" id="sortFilter">
+                            <option value="recently-listed">Recently Listed</option>
+                            <option value="price-low">Price: Low to High</option>
+                            <option value="price-high">Price: High to Low</option>
+                            <option value="most-favorited">Most Favorited</option>
+                            <option value="oldest">Oldest</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Show Only NFTs at My Location Toggle -->
+                    <div class="filter-group">
+                        <label class="filter-label" for="locationOnlyToggle">
+                            <input type="checkbox" id="locationOnlyToggle" style="margin-right:6px;vertical-align:middle;">
+                            Show only NFTs at my current location
+                        </label>
+                    </div>
+                    
+                    <button class="filter-reset-btn">
+                        <i class="fas fa-times"></i>
+                        Clear Filters
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Counter -->
+        <section class="results-section">
+            <div class="container">
+                <div class="results-info">
+                    <span class="results-count">Showing <strong>2,543</strong> results</span>
+                    <div class="results-actions">
+                        <button class="action-btn">
+                            <i class="fas fa-bookmark"></i>
+                            Save Search
+                        </button>
+                        <button class="action-btn">
+                            <i class="fas fa-bell"></i>
+                            Get Alerts
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- NFT Grid -->
+        <section class="nft-grid-section">
+            <div class="container">
+                <div class="nft-grid" id="nftGrid">
+                    <!-- NFT Cards will be dynamically loaded here -->
+                </div>
+                
+                <!-- Load More Button removed -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <i class="fas fa-mountain"></i>
+                        <span>LandSea</span>
+                    </div>
+                    <p>The premier destination for NFT land trading and virtual world exploration.</p>
+                    <div class="social-links">
+                        <a href="#" class="social-link"><i class="fab fa-twitter"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-discord"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-github"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Marketplace</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">All Lands</a></li>
+                        <li><a href="#">New Listings</a></li>
+                        <li><a href="#">Trending</a></li>
+                        <li><a href="#">Activity</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Game World</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Interactive Map</a></li>
+                        <li><a href="#">Town Guide</a></li>
+                        <li><a href="#">Resource Guide</a></li>
+                        <li><a href="#">Gameplay</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Community</h4>
+                    <ul class="footer-links">
+                        <li><a href="#">Discord</a></li>
+                        <li><a href="#">Forums</a></li>
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Support</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2025 LandSea. All rights reserved.</p>
+                <div class="footer-bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Cookie Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Overlay -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal" id="landModal">
+            <div class="modal-header">
+                <h3 class="modal-title">Land Details</h3>
+                <button class="modal-close" id="modalClose">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-content" id="modalContent">
+                <!-- Dynamic content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Debug output -->
+    <div id="debug" style="color: red; font-size: 1rem; font-family: monospace; margin: 1em 0;"></div>
+
+</body>
+<!-- Scripts moved to end of body to ensure DOM is fully loaded -->
+<script src="js/data/landData.js"></script>
+<script src="js/data/mapLocations.js"></script>
+<script src="js/data/sportsData.js"></script>
+<script src="js/systems/accountManager.js"></script>
+<script src="js/systems/locationManager.js"></script>
+<script src="js/systems/sportsManager.js"></script>
+<script src="js/components/landCard.js"></script>
+<script src="js/components/investmentDashboard.js"></script>
+<script src="js/components/mapModal.js"></script>
+<script src="js/components/craftOptionsPanel.js"></script>
+<script src="js/components/sportsMenu.js"></script>
+<script src="js/utils/helpers.js"></script>
+<script src="js/components/bankMenu.js"></script>
+<script src="js/app.js"></script>
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    var skillsMenuBtn = document.getElementById('skillsMenuBtn');
+    var skillsModal = document.getElementById('skillsModal');
+    var closeSkillsModal = document.getElementById('closeSkillsModal');
+    var tabButtons = document.querySelectorAll('.skills-tab-btn');
+    var tabContents = document.querySelectorAll('.skills-tab-content');
+
+    if (skillsMenuBtn && skillsModal) {
+        skillsMenuBtn.addEventListener('click', function(e) {
+            e.preventDefault();
+            skillsModal.classList.remove('hidden');
+        });
+    }
+    if (closeSkillsModal && skillsModal) {
+        closeSkillsModal.addEventListener('click', function() {
+            skillsModal.classList.add('hidden');
+        });
+    }
+    tabButtons.forEach(function(btn) {
+        btn.addEventListener('click', function() {
+            tabButtons.forEach(function(b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            var tabId = btn.getAttribute('data-tab');
+            tabContents.forEach(function(content) {
+                if (content.id === tabId) {
+                    content.classList.remove('hidden');
+                } else {
+                    content.classList.add('hidden');
+                }
+            });
+        });
+    });
+});
+</script>
+<script src="js/skillsmodal.js"></script>
+</html>

@@ -1,0 +1,1412 @@
+/* MAP MODAL STYLES */
+
+html, body {
+    min-height: 100vh !important;
+    height: 100%;
+    background: none !important;
+}
+body {
+    background: url('../map.jpg') no-repeat center center fixed !important;
+    background-size: cover !important;
+}
+
+
+
+.map-modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 10000;
+    padding: 20px;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.map-modal.active {
+    display: flex;
+    opacity: 1;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-container {
+    background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    border-radius: 12px;
+    box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+    max-width: 95vw;
+    max-height: 95vh;
+    width: 1400px;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+}
+
+.map-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 30px;
+    background: rgba(0, 0, 0, 0.3);
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    gap: 20px;
+}
+
+.map-header h2 {
+    color: #ffd700;
+    font-size: 1.8rem;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.map-resource-display {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    flex: 1;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.map-resource-display .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    color: #ffd700;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 5px 10px;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 6px;
+    border: 1px solid rgba(255, 215, 0, 0.2);
+    white-space: nowrap;
+}
+
+.map-close {
+    background: rgba(255, 0, 0, 0.2);
+    border: 2px solid rgba(255, 0, 0, 0.5);
+    color: #ff6b6b;
+    border-radius: 6px;
+    padding: 8px 15px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+    flex-shrink: 0;
+}
+
+.map-close:hover {
+    background: rgba(255, 0, 0, 0.4);
+    transform: scale(1.1);
+}
+
+.map-content {
+    display: flex;
+    height: calc(95vh - 100px);
+    overflow: hidden;
+}
+
+.map-sidebar {
+    width: 320px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    overflow-y: auto;
+    border-right: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.map-sidebar h3 {
+    color: #ffd700;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 8px;
+}
+
+.map-right-panel {
+    width: 320px;
+    background: rgba(0, 0, 0, 0.4);
+    padding: 20px;
+    overflow-y: auto;
+    border-left: 2px solid rgba(255, 215, 0, 0.2);
+}
+
+.map-right-panel h3 {
+    color: #ffd700;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 8px;
+}
+
+.map-canvas-wrapper {
+    flex: 1;
+    overflow: hidden;
+    position: relative;
+    background: #0a0a1a;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-canvas {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-image {
+    display: block;
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    pointer-events: none;
+}
+
+.map-markers {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.location-marker {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+    pointer-events: all;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 10;
+    background: rgba(0, 0, 0, 0.85);
+    border: 2px solid rgba(255, 215, 0, 0.6);
+    border-radius: 6px;
+    padding: 2px 4px;
+    backdrop-filter: blur(10px);
+    box-shadow: 
+        0 2px 8px rgba(0, 0, 0, 0.5),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    min-width: 28px;
+    width: 28px;
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.65rem;
+    font-weight: 700;
+    color: #ffd700;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+}
+
+.location-marker:hover {
+    transform: translate(-50%, -50%) scale(1.2);
+    z-index: 20;
+    background: rgba(0, 0, 0, 0.95);
+    border-color: rgba(255, 215, 0, 0.9);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.7),
+        0 0 8px rgba(255, 215, 0, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.2);
+}
+
+.location-marker.locked {
+    border-color: rgba(255, 100, 100, 0.6);
+    background: rgba(20, 0, 0, 0.85);
+    cursor: pointer;
+}
+
+.location-marker.locked:hover {
+    border-color: rgba(255, 100, 100, 0.9);
+    background: rgba(30, 0, 0, 0.95);
+    box-shadow: 
+        0 4px 12px rgba(0, 0, 0, 0.7),
+        0 0 8px rgba(255, 100, 100, 0.3),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+}
+
+/* Hide icon, label, and tier - we'll show only abbreviation */
+.marker-icon,
+.marker-label,
+.marker-tier {
+    display: none;
+}
+
+.marker-lock {
+    position: absolute;
+    top: -6px;
+    right: -6px;
+    background: linear-gradient(135deg, rgba(255, 50, 50, 0.95), rgba(200, 0, 0, 0.95));
+    color: #ffffff;
+    border: 1px solid rgba(255, 100, 100, 0.8);
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.5rem;
+    z-index: 3;
+    box-shadow: 0 1px 4px rgba(255, 0, 0, 0.5);
+    animation: lockPulse 2s infinite;
+    backdrop-filter: blur(5px);
+}
+
+@keyframes lockPulse {
+    0%, 100% { 
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(255, 0, 0, 0.5);
+    }
+    50% { 
+        transform: scale(1.1);
+        box-shadow: 0 4px 12px rgba(255, 0, 0, 0.8);
+    }
+}
+
+/* Responsive adjustments for smaller screens */
+@media (max-width: 768px) {
+    .location-marker {
+        padding: 6px;
+        min-width: 50px;
+    }
+    
+    .marker-icon {
+        font-size: 1.5rem;
+    }
+    
+    .marker-label {
+        font-size: 0.65rem;
+        padding: 1px 4px;
+    }
+    
+    .marker-tier {
+        font-size: 0.55rem;
+        padding: 1px 4px;
+        bottom: -6px;
+    }
+    
+    .marker-lock {
+        width: 20px;
+        height: 20px;
+        font-size: 0.7rem;
+        top: -6px;
+        right: -6px;
+    }
+}
+
+.location-marker.current {
+    border-color: rgba(0, 255, 0, 0.8);
+    background: rgba(0, 30, 0, 0.9);
+    box-shadow: 
+        0 4px 20px rgba(0, 0, 0, 0.5),
+        0 0 20px rgba(0, 255, 0, 0.4),
+        0 0 0 1px rgba(255, 255, 255, 0.1);
+    animation: currentLocationPulse 3s infinite;
+}
+
+/* Player-specific color rings around locations */
+.location-marker.has-players {
+    position: relative;
+}
+
+.player-ring {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: calc(45px + var(--ring-index, 0) * 12px);
+    height: calc(45px + var(--ring-index, 0) * 12px);
+    border: 3px solid var(--player-color, rgba(0, 191, 255, 0.8));
+    border-radius: 50%;
+    pointer-events: none;
+    animation: playerLocationPulse 2s infinite;
+    animation-delay: calc(var(--ring-index, 0) * 0.2s);
+    box-shadow: 
+        0 0 15px var(--player-color, rgba(0, 191, 255, 0.6)),
+        inset 0 0 10px var(--player-color, rgba(0, 191, 255, 0.3));
+    z-index: calc(10 - var(--ring-index, 0));
+}
+
+/* Legacy support - keeping the old ::before for backwards compatibility */
+.location-marker.has-players::before {
+    display: none;
+}
+
+@keyframes playerLocationPulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.8;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.3);
+        opacity: 0.4;
+    }
+}
+
+.location-marker.current .marker-icon {
+    color: #00ff00 !important;
+    animation: pulse 2s infinite;
+}
+
+.location-marker.current .marker-label {
+    background: linear-gradient(135deg, rgba(0, 255, 0, 0.3), rgba(0, 255, 0, 0.1));
+    color: #00ff88;
+    border-color: rgba(0, 255, 0, 0.5);
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+@keyframes currentLocationPulse {
+    0%, 100% { 
+        box-shadow: 
+            0 4px 20px rgba(0, 0, 0, 0.5),
+            0 0 20px rgba(0, 255, 0, 0.4),
+            0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+    50% { 
+        box-shadow: 
+            0 6px 30px rgba(0, 0, 0, 0.6),
+            0 0 30px rgba(0, 255, 0, 0.6),
+            0 0 0 2px rgba(0, 255, 0, 0.3);
+    }
+}
+
+.player-marker {
+    display: none; /* Hide individual player markers - use city color rings instead */
+    position: absolute;
+    transform: translate(-50%, -50%);
+    font-size: 2.5rem;
+    color: #00bfff;
+    z-index: 100;
+    pointer-events: none;
+    text-shadow: 0 0 20px rgba(0, 191, 255, 0.8);
+    filter: drop-shadow(0 0 10px #00bfff);
+    animation: playerPulse 3s infinite;
+}
+
+@keyframes playerPulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        filter: drop-shadow(0 0 10px #00bfff);
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.15);
+        filter: drop-shadow(0 0 20px #00bfff);
+    }
+}
+
+/* SIDEBAR STYLES */
+
+.location-card {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+    display: flex;
+    gap: 12px;
+}
+
+.location-card.current {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.1);
+}
+
+.location-icon {
+    font-size: 2rem;
+    flex-shrink: 0;
+}
+
+.location-info {
+    flex: 1;
+}
+
+.location-info h4 {
+    color: #ffd700;
+    margin: 0 0 5px 0;
+    font-size: 1.1rem;
+}
+
+.location-type, .location-tier {
+    color: #aaa;
+    font-size: 0.85rem;
+    margin: 2px 0;
+}
+
+.location-desc {
+    color: #ddd;
+    font-size: 0.9rem;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+.available-nfts {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(255, 215, 0, 0.2);
+}
+
+.available-nfts strong {
+    color: #ffd700;
+    font-size: 0.85rem;
+}
+
+.nft-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.nft-tag {
+    background: rgba(255, 215, 0, 0.2);
+    color: #ffd700;
+    padding: 3px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+/* NEARBY LOCATIONS */
+
+.nearby-locations {
+    margin-top: 25px;
+}
+
+.nearby-location {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    padding: 12px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.nearby-location:hover {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: rgba(255, 215, 0, 0.6);
+    transform: translateX(3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4), 0 0 10px rgba(255, 215, 0, 0.2);
+}
+
+.nearby-location.current {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.15);
+    box-shadow: 0 4px 12px rgba(0, 255, 0, 0.3);
+}
+
+.nearby-location.locked {
+    background: rgba(40, 0, 0, 0.5);
+    border-color: rgba(255, 100, 100, 0.3);
+    opacity: 0.8;
+    cursor: pointer;
+}
+
+.nearby-location.locked:hover {
+    background: rgba(40, 0, 0, 0.6);
+    border-color: rgba(255, 100, 100, 0.5);
+    transform: none;
+}
+
+.nearby-location .location-icon {
+    font-size: 1.8rem;
+        font-size: 1rem;
+        background: rgba(0, 0, 0, 0.4);
+        border-radius: 50%;
+        width: 22px;
+        height: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        filter: drop-shadow(0 2px 5px currentColor);
+        transition: all 0.3s ease;
+}
+
+.nearby-location:hover .location-icon {
+    transform: scale(1.1);
+    filter: drop-shadow(0 4px 8px currentColor);
+}
+
+.nearby-location h5 {
+    color: #ffd700;
+    margin: 0;
+        font-size: 0.75rem;
+        font-weight: bold;
+        text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.location-distance {
+    display: block;
+    color: #aaa;
+    font-size: 0.75rem;
+}
+
+.travel-btn {
+    background: rgba(0, 191, 255, 0.2);
+    border: 1px solid #00bfff;
+    color: #00bfff;
+    padding: 6px 12px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 0.85rem;
+    margin-left: auto;
+    transition: all 0.3s;
+}
+
+.travel-btn:hover:not(:disabled) {
+    background: rgba(0, 191, 255, 0.4);
+    transform: scale(1.05);
+}
+
+.travel-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+}
+
+.current-badge {
+    background: rgba(0, 255, 0, 0.3);
+    border: 1px solid #00ff00;
+    color: #00ff00;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    margin-left: auto;
+}
+
+/* LOCATION DETAILS */
+
+.location-details {
+    margin-top: 25px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 215, 0, 0.3);
+    border-radius: 8px;
+    padding: 15px;
+}
+
+.location-full-details {
+    color: #ddd;
+}
+
+.location-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.location-icon-large {
+    font-size: 2.5rem;
+}
+
+.tier-badge {
+    background: rgba(255, 215, 0, 0.2);
+    border: 1px solid #ffd700;
+    color: #ffd700;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.requirements {
+    margin: 15px 0;
+    padding: 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+}
+
+.requirements h4 {
+    color: #ffd700;
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+}
+
+.resource-req {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px 0;
+    font-size: 0.85rem;
+}
+
+.resource-req.met {
+    color: #00ff00;
+}
+
+.resource-req.unmet {
+    color: #ff6b6b;
+}
+
+.nft-types {
+    margin-top: 15px;
+}
+
+.nft-types h4 {
+    color: #ffd700;
+    margin: 0 0 10px 0;
+    font-size: 0.95rem;
+}
+
+.nft-badge {
+    display: inline-block;
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid #8a2be2;
+    color: #da70d6;
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    margin: 3px;
+}
+
+.current-location-badge {
+    background: rgba(0, 255, 0, 0.2);
+    border: 2px solid #00ff00;
+    color: #00ff00;
+    padding: 10px;
+    border-radius: 6px;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.travel-action-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #00bfff, #0080ff);
+    border: 2px solid #00bfff;
+    color: white;
+    padding: 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: bold;
+    margin-top: 15px;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+}
+
+.travel-action-btn:hover:not(:disabled) {
+    background: linear-gradient(135deg, #00d4ff, #0099ff);
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(0, 191, 255, 0.4);
+}
+
+.travel-action-btn:disabled {
+    background: rgba(100, 100, 100, 0.3);
+    border-color: #666;
+    color: #999;
+    cursor: not-allowed;
+}
+
+.no-locations {
+    color: #aaa;
+    font-style: italic;
+    text-align: center;
+    padding: 20px;
+}
+
+/* SCROLLBAR STYLING */
+
+.map-sidebar::-webkit-scrollbar {
+    width: 8px;
+}
+
+.map-sidebar::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+}
+
+.map-sidebar::-webkit-scrollbar-thumb {
+    background: rgba(255, 215, 0, 0.3);
+    border-radius: 4px;
+}
+
+.map-sidebar::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 215, 0, 0.5);
+}
+
+/* RESPONSIVE DESIGN */
+
+@media (max-width: 1400px) {
+    .map-container {
+        width: 100%;
+    }
+    
+    .map-canvas {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1408 / 793;
+    }
+}
+
+@media (max-width: 768px) {
+    .map-content {
+        flex-direction: column;
+    }
+    
+    .map-sidebar {
+        width: 100%;
+        height: 200px;
+        border-right: none;
+        border-bottom: 2px solid rgba(255, 215, 0, 0.2);
+    }
+    
+    .map-canvas-wrapper {
+        flex: 1;
+    }
+}
+
+/* ALL TOWNS LIST STYLES */
+
+.all-towns-list {
+    margin-top: 25px;
+}
+
+.all-towns-list h3 {
+    color: #ffd700;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+    padding-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#allTownsList {
+    max-height: 500px;
+    overflow-y: auto;
+}
+
+.tier-header {
+    background: rgba(255, 215, 0, 0.15);
+    color: #ffd700;
+    padding: 8px 12px;
+    margin: 10px 0 5px 0;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.85rem;
+    border-left: 3px solid #ffd700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.town-list-item {
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid rgba(255, 215, 0, 0.4);
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 8px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    cursor: pointer;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    position: relative;
+    overflow: hidden;
+}
+
+.town-list-item::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 215, 0, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.town-list-item:hover {
+    background: rgba(255, 215, 0, 0.15);
+    border-color: rgba(255, 215, 0, 0.7);
+    transform: translateX(5px) scale(1.02);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4), 0 0 15px rgba(255, 215, 0, 0.3);
+}
+
+.town-list-item:hover::before {
+    left: 100%;
+}
+
+.town-list-item.current-town {
+    border-color: #00ff00;
+    background: rgba(0, 255, 0, 0.15);
+    box-shadow: 0 4px 15px rgba(0, 255, 0, 0.3), 0 0 20px rgba(0, 255, 0, 0.2);
+}
+
+.town-list-item.current-town::before {
+    background: linear-gradient(90deg, transparent, rgba(0, 255, 0, 0.1), transparent);
+}
+
+.town-list-item.locked-town {
+    background: rgba(50, 0, 0, 0.6);
+    border-color: rgba(255, 100, 100, 0.4);
+    cursor: pointer;
+}
+
+.town-list-item.locked-town:hover {
+    transform: none;
+    background: rgba(50, 0, 0, 0.7);
+    border-color: rgba(255, 100, 100, 0.6);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+}
+
+.town-list-item.locked-town::before {
+    background: linear-gradient(90deg, transparent, rgba(255, 100, 100, 0.1), transparent);
+}
+
+.town-icon {
+    font-size: 1.1rem;
+    flex-shrink: 0;
+    filter: drop-shadow(0 2px 8px currentColor);
+    transition: all 0.3s ease;
+    background: rgba(0, 0, 0, 0.4);
+    border-radius: 50%;
+    width: 22px;
+    height: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.town-list-item:hover .town-icon {
+    transform: scale(1.1) rotate(5deg);
+    filter: drop-shadow(0 4px 12px currentColor);
+}
+
+.town-info {
+    flex: 1;
+    min-width: 0;
+}
+
+.town-name {
+    color: #ffd700;
+    font-weight: bold;
+    font-size: 0.75rem;
+    margin-bottom: 3px;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+
+.town-type {
+    color: #cccccc;
+    font-size: 0.65rem;
+    margin-bottom: 2px;
+    font-weight: 500;
+}
+
+.town-distance {
+    color: #aaaaaa;
+    font-size: 0.55rem;
+    font-weight: 400;
+}
+
+.town-arrow {
+    color: rgba(255, 215, 0, 0.6);
+    font-size: 0.7rem;
+    transition: all 0.3s;
+    background: rgba(255, 215, 0, 0.1);
+    border-radius: 50%;
+    width: 14px;
+    height: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid rgba(255, 215, 0, 0.3);
+}
+
+.town-list-item:hover .town-arrow {
+    color: #ffd700;
+    transform: translateX(3px) scale(1.1);
+    background: rgba(255, 215, 0, 0.2);
+    border-color: rgba(255, 215, 0, 0.5);
+}
+
+.current-badge-mini {
+    font-size: 0.5rem;
+    vertical-align: middle;
+    background: rgba(0, 255, 0, 0.3);
+    border-radius: 50%;
+    padding: 1px;
+    border: 1px solid rgba(0, 255, 0, 0.5);
+}
+
+.locked-badge-mini {
+    font-size: 0.5rem;
+    vertical-align: middle;
+    background: rgba(255, 100, 100, 0.3);
+    border-radius: 50%;
+    padding: 1px;
+    border: 1px solid rgba(255, 100, 100, 0.5);
+    animation: lockBadgePulse 2s infinite;
+}
+
+@keyframes lockBadgePulse {
+    0%, 100% { 
+        background: rgba(255, 100, 100, 0.3);
+    }
+    50% { 
+        background: rgba(255, 100, 100, 0.5);
+    }
+}
+
+/* ENHANCED LOCATION DETAILS */
+
+.location-header-detailed {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 15px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid rgba(255, 215, 0, 0.3);
+}
+
+.location-title-group {
+    flex: 1;
+}
+
+.location-title-group h4 {
+    color: #ffd700;
+    margin: 0 0 8px 0;
+    font-size: 1.3rem;
+}
+
+.location-meta {
+    display: flex;
+    gap: 8px;
+}
+
+.type-badge {
+    background: rgba(138, 43, 226, 0.2);
+    border: 1px solid #8a2be2;
+    color: #da70d6;
+    padding: 3px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    text-transform: capitalize;
+}
+
+.location-description {
+    color: #ddd;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 0.95rem;
+}
+
+.requirements-section {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 6px;
+    border-left: 3px solid rgba(255, 215, 0, 0.5);
+}
+
+.requirements-section h4 {
+    color: #ffd700;
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.requirements-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.resource-req {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 8px 10px;
+    background: rgba(0, 0, 0, 0.3);
+    border-radius: 4px;
+    font-size: 0.9rem;
+}
+
+.resource-req.met {
+    background: rgba(0, 255, 0, 0.1);
+    border-left: 3px solid #00ff00;
+}
+
+.resource-req.unmet {
+    background: rgba(255, 107, 107, 0.1);
+    border-left: 3px solid #ff6b6b;
+}
+
+.resource-name {
+    color: #ffd700;
+    font-weight: bold;
+    text-transform: capitalize;
+}
+
+.resource-amount {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.has-enough {
+    color: #00ff00;
+    font-weight: bold;
+}
+
+.needs-more {
+    color: #ff6b6b;
+    font-weight: bold;
+}
+
+.separator {
+    color: #888;
+}
+
+.required {
+    color: #aaa;
+}
+
+.warning-text {
+    color: #ff6b6b;
+    font-size: 0.85rem;
+    margin-top: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.nft-types-section {
+    margin: 15px 0;
+    padding: 15px;
+    background: rgba(138, 43, 226, 0.1);
+    border-radius: 6px;
+    border-left: 3px solid #8a2be2;
+}
+
+.nft-types-section h4 {
+    color: #da70d6;
+    margin: 0 0 12px 0;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nft-details-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+}
+
+.nft-detail-card {
+    background: rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    border-radius: 6px;
+    padding: 8px;
+    transition: all 0.3s;
+    cursor: pointer;
+}
+
+.nft-detail-card:hover {
+    border-color: #8a2be2;
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.3);
+}
+
+.nft-preview {
+    width: 100%;
+    height: 80px;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-bottom: 8px;
+}
+
+.nft-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.nft-detail-info h5 {
+    color: #ffd700;
+    font-size: 0.85rem;
+    margin: 0 0 5px 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.nft-type-badge {
+    background: rgba(138, 43, 226, 0.2);
+    color: #da70d6;
+    padding: 3px 6px;
+    border-radius: 3px;
+    font-size: 0.7rem;
+    display: inline-block;
+    margin-bottom: 4px;
+    text-transform: capitalize;
+}
+
+.nft-rarity {
+    font-size: 0.75rem;
+    padding: 2px 6px;
+    border-radius: 3px;
+    display: inline-block;
+    font-weight: bold;
+}
+
+.nft-rarity.rarity-common {
+    background: rgba(107, 114, 128, 0.3);
+    color: #9ca3af;
+}
+
+.nft-rarity.rarity-uncommon {
+    background: rgba(5, 150, 105, 0.3);
+    color: #10b981;
+}
+
+.nft-rarity.rarity-rare {
+    background: rgba(37, 99, 235, 0.3);
+    color: #3b82f6;
+}
+
+.nft-rarity.rarity-epic {
+    background: rgba(124, 58, 237, 0.3);
+    color: #8b5cf6;
+}
+
+.nft-rarity.rarity-legendary {
+    background: rgba(220, 38, 38, 0.3);
+    color: #ef4444;
+}
+
+.nft-price {
+    color: #ffd700;
+    font-size: 0.8rem;
+    font-weight: bold;
+    margin-top: 4px;
+}
+
+.nft-detail-card.placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100px;
+    background: rgba(0, 0, 0, 0.3);
+    border-style: dashed;
+}
+
+.location-actions {
+    margin-top: 20px;
+}
+
+.travel-action-btn.disabled {
+    background: rgba(100, 100, 100, 0.3) !important;
+    border-color: #666 !important;
+    color: #999 !important;
+}
+
+.location-marker.marker-small {
+    min-width: 12px;
+    padding: 0 1px;
+    border-radius: 5px;
+}
+
+.location-marker.marker-small .marker-icon {
+    font-size: 0.6rem;
+}
+
+.location-marker.marker-small .marker-label {
+    font-size: 0.3rem;
+    padding: 0 1px;
+}
+
+.location-marker.marker-small .marker-tier {
+    font-size: 0.25rem;
+    padding: 0 1px;
+    min-width: 4px;
+}
+
+.location-marker.marker-medium {
+    min-width: 22px;
+    padding: 2px 4px;
+    border-radius: 8px;
+}
+
+.location-marker.marker-medium .marker-icon {
+    font-size: 1rem;
+}
+
+.location-marker.marker-medium .marker-label {
+    font-size: 0.5rem;
+    padding: 1px 2px;
+}
+
+.location-marker.marker-medium .marker-tier {
+    font-size: 0.4rem;
+    padding: 1px 2px;
+    min-width: 8px;
+}
+
+.location-marker.marker-large {
+    min-width: 36px;
+    padding: 4px 8px;
+    border-radius: 12px;
+}
+
+.location-marker.marker-large .marker-icon {
+    font-size: 2rem;
+}
+
+.location-marker.marker-large .marker-label {
+    font-size: 0.8rem;
+    padding: 2px 6px;
+}
+
+.location-marker.marker-large .marker-tier {
+    font-size: 0.7rem;
+    padding: 2px 6px;
+    min-width: 18px;
+}
+
+/* NFT CARD STATES AND ANIMATIONS */
+.nft-detail-card {
+    position: relative;
+    overflow: hidden;
+}
+
+.nft-detail-card.nft-for-sale {
+    border: 2px solid #fbbf24;
+    box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    animation: nftPulse 2s ease-in-out infinite;
+}
+
+.nft-detail-card.nft-owned {
+    border: 2px solid #10b981;
+    box-shadow: 0 0 20px rgba(16, 185, 129, 0.3);
+}
+
+@keyframes nftPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    }
+    50% {
+        transform: scale(1.02);
+        box-shadow: 0 0 30px rgba(251, 191, 36, 0.6);
+    }
+}
+
+.nft-state-badge {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: rgba(0, 0, 0, 0.8);
+    color: white;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: bold;
+    z-index: 10;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.nft-for-sale .nft-state-badge {
+    background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+    animation: badgePulse 2s ease-in-out infinite;
+}
+
+.nft-owned .nft-state-badge {
+    background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+}
+
+@keyframes badgePulse {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.7;
+    }
+}
+
+.nft-wallet-info {
+    margin-top: 8px;
+    padding: 8px;
+    border-radius: 6px;
+    font-weight: bold;
+    font-size: 0.9rem;
+    text-align: center;
+}
+
+.nft-wallet-info.can-afford {
+    background: rgba(16, 185, 129, 0.2);
+    color: #10b981;
+    border: 1px solid #10b981;
+}
+
+.nft-wallet-info.cannot-afford {
+    background: rgba(248, 113, 113, 0.2);
+    color: #f87171;
+    border: 1px solid #f87171;
+}
+
+/* STAKING POPUP STYLES */
+#stakingPopup {
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+#stakingPopup button:hover {
+    filter: brightness(1.2);
+}
+
+#stakingPopup button:active {
+    transform: scale(0.95) !important;
+}
+
+/* Make NFT cards more clickable looking */
+.nft-detail-card[style*="cursor:pointer"]:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+    transition: all 0.3s ease;
+}

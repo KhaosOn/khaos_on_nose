@@ -1,0 +1,1987 @@
+/* Custom location actions group for map modal */
+.custom-action-group {
+    display: flex;
+    gap: 10px;
+    justify-content: flex-start;
+    margin-top: 18px;
+}
+.custom-action-group button {
+    width: 80px;
+    height: 32px;
+    font-size: 0.9rem;
+    padding: 0 !important;
+    border-radius: 7px;
+    background: #22c55e;
+    color: #fff;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 !important;
+}
+
+.custom-action-group .travel-action-btn {
+    color: #fff;
+}
+.custom-action-group .travel-action-btn:disabled {
+    color: #9ca3af !important;
+}
+
+.custom-action-group button:disabled {
+    background: #8b5cf6 !important;
+    cursor: not-allowed;
+}
+.custom-action-group button:hover:not(:disabled) {
+    background: #16a34a;
+}
+/* Sports Land Available Locations Grid */
+.available-locations-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 18px;
+    margin-bottom: 8px;
+    justify-content: flex-start;
+}
+/* Sports Land Minting Modern Styles */
+.location-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 4px 24px 0 rgba(32,129,226,0.08), 0 1.5px 6px 0 rgba(0,0,0,0.04);
+    padding: 28px 22px 22px 22px;
+    margin: 0 0 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-width: 260px;
+    max-width: 340px;
+    position: relative;
+    transition: box-shadow 0.2s, transform 0.2s;
+    border: 2px solid #e5e7eb;
+}
+.location-card:hover {
+    box-shadow: 0 8px 32px 0 rgba(32,129,226,0.16), 0 3px 12px 0 rgba(0,0,0,0.08);
+    transform: translateY(-4px) scale(1.03);
+    border-color: var(--primary-blue, #2081e2);
+}
+.location-card .location-icon {
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+.location-card h5 {
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin: 0 0 4px 0;
+    color: #1f2937;
+}
+.location-card p {
+    color: #64748b;
+    font-size: 0.98rem;
+    margin-bottom: 10px;
+}
+.location-cost {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 12px;
+    font-size: 0.95rem;
+    color: #475569;
+}
+.mint-land-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 18px;
+    background: linear-gradient(90deg, #2081e2 0%, #10b981 100%);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    font-weight: 600;
+    font-size: 1rem;
+    box-shadow: 0 2px 8px 0 rgba(32,129,226,0.10);
+    cursor: pointer;
+    margin-top: 8px;
+    margin-bottom: 2px;
+    transition: background 0.2s, box-shadow 0.2s, transform 0.2s;
+}
+.mint-land-btn:hover {
+    background: linear-gradient(90deg, #1868b7 0%, #059669 100%);
+    box-shadow: 0 4px 16px 0 rgba(32,129,226,0.18);
+    transform: translateY(-2px) scale(1.04);
+}
+.owned-badge {
+    display: inline-block;
+    background: #10b981;
+    color: #fff;
+    font-size: 0.92rem;
+    font-weight: 600;
+    border-radius: 999px;
+    padding: 5px 16px;
+    margin-top: 10px;
+    margin-bottom: 2px;
+    letter-spacing: 0.5px;
+    box-shadow: 0 1px 4px 0 rgba(16,185,129,0.10);
+}
+/* ==========================================
+   COMPONENTS.CSS - UI Components for LandSea
+   Filters, Cards, Modals, and Interactive Elements
+   ========================================== */
+
+/* ==========================================
+   FILTERS SECTION
+   ========================================== */
+.filters-section {
+    background: var(--white);
+    padding: var(--spacing-xl) 0;
+    border-bottom: var(--border-width) solid var(--gray-200);
+}
+
+.filters-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-lg);
+}
+
+.filters-header h2 {
+    font-size: 1.875rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--gray-900);
+}
+
+.view-controls {
+    display: flex;
+    gap: var(--spacing-xs);
+    background: var(--gray-100);
+    padding: var(--spacing-xs);
+    border-radius: var(--border-radius-md);
+}
+
+.view-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: transparent;
+    color: var(--gray-500);
+    border-radius: var(--border-radius-sm);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.view-btn.active,
+.view-btn:hover {
+    background: var(--white);
+    color: var(--primary-blue);
+    box-shadow: var(--shadow-sm);
+}
+
+.filters-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: var(--spacing-md);
+    align-items: end;
+}
+
+@media (min-width: 1024px) {
+    .filters-container {
+        grid-template-columns: repeat(6, 1fr) auto;
+    }
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.filter-label {
+    font-size: 0.875rem;
+    font-weight: var(--font-weight-medium);
+    color: var(--gray-700);
+}
+
+.filter-select {
+    padding: var(--spacing-sm) var(--spacing-md);
+    border: var(--border-width) solid var(--gray-300);
+    border-radius: var(--border-radius-md);
+    background: var(--white);
+    color: var(--gray-900);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.filter-select:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 3px rgba(32, 129, 226, 0.1);
+}
+
+.filter-reset-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: transparent;
+    border: var(--border-width) solid var(--gray-300);
+    color: var(--gray-600);
+    border-radius: var(--border-radius-md);
+    cursor: pointer;
+    font-size: 0.875rem;
+    transition: all var(--transition-fast);
+    white-space: nowrap;
+}
+
+.filter-reset-btn:hover {
+    border-color: var(--error);
+    color: var(--error);
+    background: rgba(239, 68, 68, 0.05);
+}
+
+/* ==========================================
+   RESULTS SECTION
+   ========================================== */
+.results-section {
+    background: var(--gray-50);
+    padding: var(--spacing-lg) 0;
+}
+
+.results-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.results-count {
+    font-size: 0.875rem;
+    color: var(--gray-600);
+}
+
+.results-count strong {
+    color: var(--gray-900);
+}
+
+.results-actions {
+    display: flex;
+    gap: var(--spacing-sm);
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-sm) var(--spacing-md);
+    background: var(--white);
+    border: var(--border-width) solid var(--gray-300);
+    color: var(--gray-600);
+    border-radius: var(--border-radius-md);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.action-btn:hover {
+    border-color: var(--primary-blue);
+    color: var(--primary-blue);
+}
+
+/* ==========================================
+   NFT GRID SECTION
+   ========================================== */
+.nft-grid-section {
+    padding: var(--spacing-xl) 0 var(--spacing-3xl);
+}
+
+.nft-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-2xl);
+}
+
+@media (min-width: 768px) {
+    .nft-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    }
+}
+
+/* ==========================================
+   NFT LAND CARD - SIMPLIFIED
+   ========================================== */
+.land-card {
+    background: var(--white);
+    border: var(--border-width) solid var(--gray-200);
+    border-radius: var(--border-radius-xl);
+    overflow: hidden;
+    transition: all var(--transition-normal);
+    cursor: pointer;
+    position: relative;
+    max-width: 280px;
+}
+
+.land-card:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-xl);
+    border-color: var(--primary-blue);
+}
+
+.land-card-image {
+    position: relative;
+    width: 100%;
+    height: 180px;
+    overflow: hidden;
+}
+
+.land-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform var(--transition-slow);
+}
+
+.land-card:hover .land-card-image img {
+    transform: scale(1.05);
+}
+
+.land-status-badge {
+    position: absolute;
+    top: var(--spacing-md);
+    left: var(--spacing-md);
+    padding: 6px 12px;
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--white);
+    font-size: 0.75rem;
+    font-weight: 700;
+    border-radius: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.land-favorite-btn {
+    position: absolute;
+    top: var(--spacing-md);
+    right: var(--spacing-md);
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.9);
+    border: none;
+    border-radius: 50%;
+    color: var(--gray-600);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+    backdrop-filter: blur(4px);
+}
+
+.land-favorite-btn:hover,
+.land-favorite-btn.favorited {
+    color: var(--error);
+    background: var(--white);
+}
+
+.land-location-badge {
+    position: absolute;
+    bottom: var(--spacing-md);
+    left: var(--spacing-md);
+    padding: var(--spacing-xs) var(--spacing-sm);
+    background: rgba(0, 191, 255, 0.9);
+    color: white;
+    font-size: 0.7rem;
+    font-weight: var(--font-weight-bold);
+    border-radius: var(--border-radius-sm);
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    box-shadow: 0 2px 8px rgba(0, 191, 255, 0.3);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(4px);
+}
+
+.land-location-badge i {
+    font-size: 0.8rem;
+}
+
+.land-card-content {
+    padding: var(--spacing-md);
+}
+
+.land-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: var(--spacing-xs);
+}
+
+.land-name {
+    font-size: 1rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.land-town {
+    display: none;
+}
+
+.land-type {
+    display: none;
+}
+
+.land-description {
+    display: none;
+}
+
+.land-stats {
+    display: none;
+}
+
+.land-stat {
+    display: none;
+}
+
+.land-stat-label {
+    display: none;
+}
+
+.land-stat-value {
+    display: none;
+}
+
+.land-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: var(--spacing-sm);
+    border-top: var(--border-width) solid var(--gray-200);
+}
+
+.land-price {
+    display: flex;
+    flex-direction: column;
+}
+
+.land-price-label {
+    font-size: 0.7rem;
+    color: var(--gray-500);
+    margin-bottom: 2px;
+}
+
+.land-price-value {
+    font-size: 1rem;
+    font-weight: var(--font-weight-bold);
+    color: var(--gray-900);
+}
+
+.land-price-eth {
+    font-size: 0.75rem;
+    color: var(--gray-600);
+}
+
+.land-buy-btn {
+    padding: var(--spacing-xs) var(--spacing-md);
+    background: var(--primary-blue);
+    color: var(--white);
+    border: none;
+    border-radius: var(--border-radius-md);
+    font-weight: var(--font-weight-medium);
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: all var(--transition-fast);
+    min-height: 40px;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    font-size: 0.8rem;
+}
+
+.land-buy-btn:hover {
+    background: var(--primary-blue-hover);
+    transform: translateY(-1px);
+}
+
+.land-buy-btn:disabled {
+    background: var(--gray-300);
+    color: var(--gray-500);
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* ==========================================
+   LOAD MORE
+   ========================================== */
+.load-more-container {
+    text-align: center;
+}
+
+.load-more-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    padding: var(--spacing-md) var(--spacing-xl);
+    background: transparent;
+    border: 2px solid var(--primary-blue);
+    color: var(--primary-blue);
+    border-radius: var(--border-radius-lg);
+    font-weight: var(--font-weight-medium);
+    cursor: pointer;
+    transition: all var(--transition-fast);
+}
+
+.load-more-btn:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+/* ==========================================
+   FOOTER
+   ========================================== */
+.footer {
+    background: var(--gray-900);
+    color: var(--gray-300);
+    padding: var(--spacing-3xl) 0 var(--spacing-xl);
+    margin-top: var(--spacing-3xl);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: var(--spacing-2xl);
+    margin-bottom: var(--spacing-2xl);
+}
+
+.footer-section h4 {
+    color: var(--white);
+    font-weight: var(--font-weight-semibold);
+    margin-bottom: var(--spacing-md);
+}
+
+.footer-logo {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-sm);
+    margin-bottom: var(--spacing-md);
+    color: var(--white);
+    font-size: 1.5rem;
+    font-weight: var(--font-weight-bold);
+}
+
+.footer-logo i {
+    color: var(--primary-blue);
+}
+
+.footer-section p {
+    margin-bottom: var(--spacing-lg);
+    line-height: 1.6;
+}
+
+.social-links {
+    display: flex;
+    gap: var(--spacing-md);
+}
+
+.social-link {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: var(--gray-800);
+    color: var(--gray-400);
+    border-radius: 50%;
+    text-decoration: none;
+    transition: all var(--transition-fast);
+}
+
+.social-link:hover {
+    background: var(--primary-blue);
+    color: var(--white);
+    transform: translateY(-2px);
+}
+
+.footer-links {
+    list-style: none;
+}
+
+.footer-links li {
+    margin-bottom: var(--spacing-sm);
+}
+
+.footer-links a {
+    color: var(--gray-400);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+.footer-links a:hover {
+    color: var(--primary-blue);
+}
+
+.footer-bottom {
+    border-top: var(--border-width) solid var(--gray-800);
+    padding-top: var(--spacing-lg);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: var(--spacing-md);
+}
+
+.footer-bottom-links {
+    display: flex;
+    gap: var(--spacing-lg);
+}
+
+.footer-bottom-links a {
+    color: var(--gray-400);
+    text-decoration: none;
+    font-size: 0.875rem;
+    transition: color var(--transition-fast);
+}
+
+.footer-bottom-links a:hover {
+    color: var(--primary-blue);
+}
+
+/* ==========================================
+   MODAL
+   ========================================== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.75);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: var(--z-modal-backdrop);
+    opacity: 0;
+    visibility: hidden;
+    transition: all var(--transition-normal);
+    padding: var(--spacing-md);
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background: var(--white);
+    border-radius: var(--border-radius-xl);
+    max-width: 800px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.95) translateY(20px);
+    transition: all var(--transition-normal);
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1) translateY(0);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--spacing-lg);
+    border-bottom: var(--border-width) solid var(--gray-200);
+}
+
+.modal-title {
+    font-size: 1.25rem;
+    font-weight: var(--font-weight-semibold);
+    color: var(--gray-900);
+    margin: 0;
+}
+
+.modal-close {
+    width: 36px;
+    height: 36px;
+    border: none;
+    background: var(--gray-100);
+    color: var(--gray-600);
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all var(--transition-fast);
+}
+
+.modal-close:hover {
+    background: var(--gray-200);
+    color: var(--gray-900);
+}
+
+.modal-content {
+    padding: var(--spacing-lg);
+}
+
+/* ==========================================
+   SPORTS SYSTEM COMPONENTS
+   ========================================== */
+
+/* Sports Modal */
+.sports-modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sports-modal-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.sports-modal-content {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    max-width: 1200px;
+    width: 95%;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.sports-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+    z-index: 10;
+}
+
+.sports-close-btn:hover {
+    color: #000;
+}
+
+/* Sports Header */
+.sports-header {
+    padding: 30px;
+    border-bottom: 2px solid #e5e7eb;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sports-header h2 {
+    font-size: 32px;
+    margin: 0;
+    color: #1f2937;
+}
+
+.sports-coins-display {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.sport-coin-display {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    background: #f9fafb;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+.coin-icon {
+    font-size: 20px;
+}
+
+.coin-balance {
+    color: #000;
+}
+
+/* Sports Navigation */
+.sports-navigation {
+    display: flex;
+    padding: 15px 30px;
+    gap: 10px;
+    border-bottom: 1px solid #e5e7eb;
+    overflow-x: auto;
+    background: #f9fafb;
+}
+
+.sports-nav-btn {
+    padding: 10px 20px;
+    border: none;
+    background: white;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+    font-weight: 500;
+    transition: all 0.2s;
+}
+
+.sports-nav-btn:hover {
+    background: #e5e7eb;
+}
+
+.sports-nav-btn.active {
+    background: #3b82f6;
+    color: white;
+}
+
+/* Sports Content Area */
+.sports-content-area {
+    padding: 30px;
+    min-height: 400px;
+}
+
+/* Overview */
+.sports-overview h3 {
+    font-size: 24px;
+    margin-bottom: 20px;
+    color: #1f2937;
+}
+
+.overview-stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.overview-stat-card {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    padding: 25px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.overview-stat-card .stat-icon {
+    font-size: 40px;
+    opacity: 0.8;
+}
+
+.overview-stat-card .stat-value {
+    font-size: 36px;
+    font-weight: 700;
+}
+
+.overview-stat-card .stat-label {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* Sports Categories */
+.sports-categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+    margin-bottom: 40px;
+}
+
+.sport-category-card {
+    background: white;
+    border: 3px solid;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+    transition: transform 0.2s;
+}
+
+.sport-category-card:hover {
+    transform: translateY(-5px);
+}
+
+.sport-icon {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 40px;
+    margin: 0 auto 15px;
+    color: white;
+}
+
+.sport-category-card h4 {
+    margin: 10px 0;
+    font-size: 20px;
+}
+
+.sport-stats {
+    display: flex;
+    justify-content: space-around;
+    margin-top: 15px;
+    font-size: 14px;
+    color: #666;
+}
+
+/* Quick Actions */
+.quick-actions {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+.action-btn {
+    padding: 12px 24px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.action-btn:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+}
+
+.action-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Sports Lands */
+.lands-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.land-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    transition: all 0.2s;
+}
+
+.land-card:hover {
+    border-color: #3b82f6;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.land-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.land-sport-badge {
+    padding: 4px 12px;
+    background: #f3f4f6;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+.available-locations-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.location-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.location-card.owned {
+    opacity: 0.6;
+}
+
+.location-icon {
+    font-size: 48px;
+    margin-bottom: 10px;
+}
+
+.location-cost {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    justify-content: center;
+    margin: 15px 0;
+    font-size: 12px;
+}
+
+.mint-land-btn {
+    padding: 10px 20px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.mint-land-btn:hover {
+    background: #059669;
+}
+
+.owned-badge {
+    color: #10b981;
+    font-weight: 600;
+}
+
+/* Players */
+.players-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.player-card {
+    background: white;
+    border: 3px solid;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s;
+}
+
+.player-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.player-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.player-position {
+    font-size: 12px;
+    background: #f3f4f6;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+.player-rarity {
+    font-weight: 700;
+    margin: 5px 0;
+}
+
+.player-league {
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.player-stats-mini {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+    margin: 15px 0;
+    font-size: 14px;
+}
+
+.player-record {
+    text-align: center;
+    padding: 10px;
+    background: #f9fafb;
+    border-radius: 6px;
+    margin: 10px 0;
+}
+
+.view-player-btn {
+    width: 100%;
+    padding: 10px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+.view-player-btn:hover {
+    background: #2563eb;
+}
+
+/* Sport Tabs */
+.sport-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.sport-tab-btn {
+    padding: 10px 20px;
+    border: 2px solid;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.sport-tab-btn:hover {
+    transform: translateY(-2px);
+}
+
+.sport-tab-btn.active {
+    background: currentColor;
+    color: white;
+}
+
+/* Mint Player Form */
+.mint-player-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.form-control {
+    padding: 10px 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 6px;
+    font-size: 14px;
+    min-width: 200px;
+}
+
+.form-control:focus {
+    outline: none;
+    border-color: #3b82f6;
+}
+
+/* Player Details Dialog */
+.player-details-dialog,
+.sport-selection-dialog {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 20000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.dialog-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7);
+}
+
+.dialog-content {
+    position: relative;
+    background: white;
+    border-radius: 12px;
+    padding: 30px;
+    max-width: 600px;
+    width: 90%;
+    max-height: 80vh;
+    overflow-y: auto;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+}
+
+.dialog-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    cursor: pointer;
+    color: #666;
+}
+
+.player-detail-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stats-detailed {
+    margin: 20px 0;
+}
+
+.stat-bar {
+    margin-bottom: 15px;
+}
+
+.stat-label {
+    font-weight: 600;
+    margin-bottom: 5px;
+}
+
+.stat-bar-bg {
+    width: 100%;
+    height: 20px;
+    background: #e5e7eb;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.stat-bar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    transition: width 0.3s;
+}
+
+.player-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.for-sale-badge {
+    padding: 10px 20px;
+    background: #fbbf24;
+    color: #78350f;
+    border-radius: 6px;
+    font-weight: 600;
+}
+
+/* Sport Selection */
+.sport-selection-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.sport-select-btn {
+    padding: 20px;
+    border: 3px solid;
+    background: white;
+    border-radius: 12px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.sport-select-btn:hover {
+    transform: scale(1.05);
+}
+
+.cancel-btn {
+    width: 100%;
+    padding: 10px;
+    background: #ef4444;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin-top: 15px;
+}
+
+/* Arenas */
+.arenas-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.arena-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.arena-location {
+    color: #6b7280;
+    font-size: 14px;
+    margin: 5px 0;
+}
+
+.arena-info {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.arena-info div {
+    margin: 5px 0;
+}
+
+.arena-revenue {
+    font-weight: 700;
+    color: #10b981;
+    margin-top: 10px;
+}
+
+.build-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.arena-types-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.arena-type-card {
+    background: #f9fafb;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.arena-stats {
+    margin-top: 15px;
+    font-size: 14px;
+}
+
+.arena-stats div {
+    margin: 5px 0;
+}
+
+/* Training */
+.training-interface {
+    margin: 20px 0;
+}
+
+.training-player-details {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    margin-top: 20px;
+}
+
+.training-stat-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    border-bottom: 1px solid #e5e7eb;
+}
+
+.stat-info {
+    flex: 1;
+}
+
+.stat-progress-bar {
+    width: 100%;
+    height: 8px;
+    background: #e5e7eb;
+    border-radius: 4px;
+    overflow: hidden;
+    margin-top: 5px;
+}
+
+.stat-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #10b981, #3b82f6);
+    transition: width 0.3s;
+}
+
+.train-stat-btn {
+    padding: 10px 20px;
+    background: #3b82f6;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.train-stat-btn:hover:not(:disabled) {
+    background: #2563eb;
+}
+
+.train-stat-btn:disabled {
+    background: #9ca3af;
+    cursor: not-allowed;
+}
+
+.player-progress {
+    margin-top: 20px;
+    padding: 20px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.player-progress div {
+    margin: 8px 0;
+}
+
+/* Staking */
+.stakes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.stake-card {
+    background: white;
+    border: 2px solid #e5e7eb;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.stake-coin {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.stake-amount {
+    font-size: 24px;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.stake-period,
+.stake-apy,
+.stake-reward {
+    margin: 8px 0;
+    font-size: 14px;
+}
+
+.stake-time {
+    margin: 15px 0;
+    padding: 10px;
+    background: #f9fafb;
+    border-radius: 6px;
+}
+
+.ready-badge {
+    color: #10b981;
+    font-weight: 700;
+}
+
+.claim-stake-btn {
+    width: 100%;
+    padding: 12px;
+    background: #10b981;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    margin-top: 10px;
+}
+
+.claim-stake-btn:hover {
+    background: #059669;
+}
+
+.stake-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.history-list {
+    margin-top: 20px;
+}
+
+.history-item {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+/* Teams */
+.teams-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.team-card {
+    background: white;
+    border: 3px solid;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.team-sport {
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.team-record,
+.team-roster,
+.team-coach,
+.no-coach {
+    margin: 8px 0;
+}
+
+.team-finances {
+    margin-top: 15px;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+}
+
+.team-finances div {
+    margin: 5px 0;
+}
+
+.create-team-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+/* Calendar & Matches */
+.calendar-view {
+    padding: 20px 0;
+}
+
+.calendar-info {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.calendar-info p {
+    margin: 8px 0;
+}
+
+.sport-filter-tabs {
+    display: flex;
+    gap: 10px;
+    margin: 20px 0;
+    flex-wrap: wrap;
+}
+
+.sport-filter-btn {
+    padding: 12px 24px;
+    border: 3px solid;
+    background: white;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.sport-filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+.sport-filter-btn.active {
+    background: currentColor;
+    color: white;
+}
+
+.matches-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+    gap: 20px;
+    margin-top: 20px;
+}
+
+.match-card {
+    background: white;
+    border: 3px solid;
+    border-radius: 12px;
+    padding: 20px;
+    transition: transform 0.2s;
+}
+
+.match-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.match-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.match-header h5 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.match-league {
+    padding: 4px 12px;
+    color: white;
+    border-radius: 6px;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.match-time,
+.match-time-until {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.match-stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 15px 0;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    font-size: 14px;
+}
+
+.match-players {
+    margin: 15px 0;
+    padding: 15px;
+    background: #f3f4f6;
+    border-radius: 8px;
+    min-height: 60px;
+}
+
+.match-player-item {
+    padding: 8px;
+    background: white;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+.match-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 15px;
+}
+
+.register-match-btn {
+    background: #10b981;
+}
+
+.register-match-btn:hover {
+    background: #059669;
+}
+
+.bet-match-btn {
+    background: #f59e0b;
+}
+
+.bet-match-btn:hover {
+    background: #d97706;
+}
+
+.simulate-match-btn {
+    background: #8b5cf6;
+}
+
+.simulate-match-btn:hover {
+    background: #7c3aed;
+}
+
+/* Tickets */
+.tickets-view {
+    padding: 20px 0;
+}
+
+.tickets-info {
+    background: #f9fafb;
+    padding: 20px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+
+.tickets-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 20px 0;
+}
+
+.ticket-card {
+    background: white;
+    border: 3px solid;
+    border-radius: 12px;
+    padding: 20px;
+    text-align: center;
+}
+
+.ticket-sport {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.ticket-type {
+    background: #f3f4f6;
+    padding: 8px 16px;
+    border-radius: 6px;
+    margin: 10px 0;
+    font-weight: 600;
+}
+
+.ticket-expires,
+.ticket-games,
+.ticket-match,
+.ticket-time {
+    margin: 8px 0;
+    font-size: 14px;
+    color: #6b7280;
+}
+
+.buy-ticket-form {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+/* Betting */
+.bet-players-list {
+    margin: 20px 0;
+}
+
+.bet-player-option {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+}
+
+.select-player-bet-btn.active {
+    background: #10b981;
+}
+
+.bets-list {
+    margin-top: 20px;
+}
+
+.bet-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px;
+    background: #f9fafb;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border-left: 4px solid #9ca3af;
+}
+
+.bet-item.won {
+    border-left-color: #10b981;
+    background: #ecfdf5;
+}
+
+.bet-item.lost {
+    border-left-color: #ef4444;
+    background: #fef2f2;
+}
+
+.bet-item.pending {
+    border-left-color: #f59e0b;
+    background: #fffbeb;
+}
+
+.bet-status {
+    font-weight: 700;
+    text-align: right;
+}
+
+.bet-item.won .bet-status {
+    color: #10b981;
+}
+
+.bet-item.lost .bet-status {
+    color: #ef4444;
+}
+
+.bet-item.pending .bet-status {
+    color: #f59e0b;
+}
+
+/* Utility Classes */
+.no-items {
+    text-align: center;
+    padding: 40px;
+    color: #6b7280;
+    font-style: italic;
+}
+
+/* Sections */
+.owned-lands-section,
+.mint-land-section,
+.owned-arenas-section,
+.build-arena-section,
+.arena-types-info,
+.mint-player-section,
+.owned-teams-section,
+.create-team-section,
+.active-stakes-section,
+.new-stake-section,
+.staking-history,
+.training-info,
+.staking-info,
+.teams-info,
+.season-tickets-section,
+.buy-season-ticket-section,
+.game-tickets-section,
+.betting-history-section {
+    margin-bottom: 40px;
+}
+
+.owned-lands-section h4,
+.mint-land-section h4,
+.owned-arenas-section h4,
+.build-arena-section h4,
+.arena-types-info h4,
+.mint-player-section h4,
+.owned-teams-section h4,
+.create-team-section h4,
+.active-stakes-section h4,
+.new-stake-section h4,
+.staking-history h4,
+.training-info h4,
+.staking-info h4,
+.teams-info h4,
+.season-tickets-section h4,
+.buy-season-ticket-section h4,
+.game-tickets-section h4,
+.betting-history-section h4 {
+    font-size: 20px;
+    margin-bottom: 15px;
+    color: #1f2937;
+}
+
+/* ==========================================
+   RESPONSIVE DESIGN
+   ========================================== */
+@media (max-width: 768px) {
+    .nav-center {
+        display: none;
+    }
+    
+    .hero-text h1 {
+        font-size: 2rem;
+    }
+    
+    .filters-container {
+        grid-template-columns: 1fr;
+    }
+    
+    .nft-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .results-info {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .sports-modal-content {
+        width: 98%;
+        max-height: 95vh;
+    }
+    
+    .sports-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 15px;
+    }
+    
+    .sports-coins-display {
+        width: 100%;
+    }
+    
+    .overview-stats-grid,
+    .sports-categories-grid,
+    .lands-grid,
+    .available-locations-grid,
+    .players-grid,
+    .arenas-grid,
+    .arena-types-grid,
+    .stakes-grid,
+    .teams-grid,
+    .matches-grid,
+    .tickets-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .player-detail-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .mint-player-form,
+    .build-form,
+    .stake-form,
+    .create-team-form,
+    .buy-ticket-form {
+        flex-direction: column;
+    }
+    
+    .form-control {
+        width: 100%;
+    }
+    
+    .match-actions,
+    .bet-item {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}

@@ -1,0 +1,196 @@
+/* Add Account Fix Button Styles */
+.add-account-fix-btn {
+  position: fixed;
+  bottom: 32px;
+  right: 32px;
+  z-index: 10050;
+  background: #2d8f2d;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 16px #0002;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.add-account-fix-btn:hover {
+  background: #217021;
+}
+.add-account-fix-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10051;
+}
+.add-account-fix-modal-content {
+  background: #fff;
+  padding: 32px 24px;
+  border-radius: 12px;
+  min-width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 2px 16px #0002;
+}
+.add-account-fix-modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+.add-account-fix-modal-content label {
+  display: block;
+  margin-bottom: 6px;
+  font-weight: 600;
+}
+.add-account-fix-modal-content input {
+  width: 100%;
+  padding: 8px;
+  margin-bottom: 16px;
+}
+.add-account-fix-modal-content .modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.add-account-fix-modal-content button {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+}
+.add-account-fix-modal-content .cancel-btn {
+  background: #eee;
+  color: #333;
+}
+.add-account-fix-modal-content .create-btn {
+  background: #2d8f2d;
+  color: #fff;
+}
+.add-account-fix-modal-content .create-btn:hover {
+  background: #217021;
+}
+
+/* Switch Account Fix Button Styles */
+.switch-account-fix-btn {
+  position: fixed;
+  bottom: 96px; /* Position above the Add Account button */
+  right: 32px;
+  z-index: 10050;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 50px;
+  padding: 16px 32px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  box-shadow: 0 2px 16px #0002;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.switch-account-fix-btn:hover {
+  background: #1d4ed8;
+}
+.switch-account-fix-modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10051;
+}
+.switch-account-fix-modal-content {
+  background: #fff;
+  padding: 32px 24px;
+  border-radius: 12px;
+  min-width: 400px;
+  max-width: 90vw;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 2px 16px #0002;
+}
+.switch-account-fix-modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 16px;
+}
+.switch-account-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+.switch-account-item {
+  padding: 16px;
+  border: 2px solid #e5e7eb;
+  border-radius: 8px;
+  background: #f9fafb;
+  cursor: pointer;
+  transition: all 0.2s;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.switch-account-item:hover {
+  border-color: #2563eb;
+  background: #eff6ff;
+}
+.switch-account-item.current {
+  border-color: #2d8f2d;
+  background: #f0fdf4;
+}
+.player-color-indicator {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 2px solid rgba(0, 0, 0, 0.2);
+  box-shadow: 0 0 8px rgba(0, 0, 0, 0.3);
+}
+.switch-account-item-info {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+.switch-account-item-name {
+  font-weight: 600;
+  font-size: 1.1rem;
+  color: #111;
+}
+.switch-account-item-details {
+  font-size: 0.9rem;
+  color: #666;
+  margin-top: 4px;
+}
+.switch-account-item-badge {
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+.switch-account-item-badge.current-badge {
+  background: #2d8f2d;
+  color: #fff;
+}
+.switch-account-fix-modal-content .modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+}
+.switch-account-fix-modal-content button.close-btn {
+  padding: 8px 16px;
+  border: none;
+  border-radius: 4px;
+  font-weight: 600;
+  background: #eee;
+  color: #333;
+  cursor: pointer;
+}

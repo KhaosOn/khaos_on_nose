@@ -1,0 +1,21 @@
+/* Unlock Town Button Styling */
+.styled-unlock {
+  background: linear-gradient(90deg, #4e9a06 0%, #8fd400 100%);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  padding: 10px 22px;
+  font-size: 1.1em;
+  font-weight: bold;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+  margin: 12px 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.styled-unlock:hover {
+  background: linear-gradient(90deg, #8fd400 0%, #4e9a06 100%);
+  transform: scale(1.04);
+}
